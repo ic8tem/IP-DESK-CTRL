@@ -733,5 +733,6 @@
  "Media": "Medium",
  "Bassa (connessioni lente)": "Low (slow connections)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "that PC has a different key from previous times: it may be someone impersonating it, connection stopped",
- "troppe richieste: riprova tra qualche minuto": "too many requests: try again in a few minutes"
+ "troppe richieste: riprova tra qualche minuto": "too many requests: try again in a few minutes",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dragging from the remote PC: drop it on the Desktop or in a folder, the files will land there…"
 }

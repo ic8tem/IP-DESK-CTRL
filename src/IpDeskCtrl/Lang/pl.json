@@ -733,5 +733,6 @@
  "Media": "Średnia",
  "Bassa (connessioni lente)": "Niska (wolne połączenia)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "ten komputer ma inny klucz niż wcześniej: ktoś może się pod niego podszywać, połączenie przerwane",
- "troppe richieste: riprova tra qualche minuto": "zbyt wiele żądań: spróbuj ponownie za kilka minut"
+ "troppe richieste: riprova tra qualche minuto": "zbyt wiele żądań: spróbuj ponownie za kilka minut",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Przeciąganie z komputera zdalnego: upuść na pulpicie lub w folderze, pliki trafią tam…"
 }

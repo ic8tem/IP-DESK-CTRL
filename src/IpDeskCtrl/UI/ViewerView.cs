@@ -115,6 +115,8 @@ namespace IpDeskCtrl.UI
         // ---- file negli appunti, nei due versi, come con il testo
         /// <summary>Oltre questa dimensione i file copiati sul PC remoto non arrivano da soli: si prendono dal menu File.</summary>
         private const long AutoFetchMax = 2L << 30;
+        private Task<string?>? _dropPlace;     // trascinamento portato fuori dalla finestra: dove viene lasciato (Windows)
+        private long _dropPlaceAt;
         private List<string> _localClipFiles = new();
         private bool _clipErrLogged;      // file negli appunti di questo PC (letti ogni 1,5 s)
         private List<string> _exchangedFiles = new();      // ultimi file passati da un PC all'altro: non si rimandano
@@ -364,7 +366,12 @@ namespace IpDeskCtrl.UI
                 if (s == null) return;
                 SessionLog.Write("TRASCINAMENTO portato fuori dalla finestra del PC remoto: chiedo i file trascinati");
                 s.DragOut();
-                ShowNote(L.T("Trascinamento dal PC remoto: se erano file, arrivano qui in Scaricati e negli appunti (incollali con Ctrl+V)…"));
+                // dove viene lasciato su questo PC: Scrivania o cartella di Esplora file → i file vanno lì
+                _dropPlace = OperatingSystem.IsWindows() ? DropPlace.WatchAsync() : null;
+                _dropPlaceAt = Environment.TickCount64;
+                ShowNote(OperatingSystem.IsWindows()
+                    ? L.T("Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…")
+                    : L.T("Trascinamento dal PC remoto: se erano file, arrivano qui in Scaricati e negli appunti (incollali con Ctrl+V)…"));
             };
             _drawBtn.IsCheckedChanged += (_, _) => SetDrawMode(_drawBtn.IsChecked == true);
 
@@ -1574,8 +1581,26 @@ namespace IpDeskCtrl.UI
                 s.AccessChanged += () => Dispatcher.UIThread.Post(() => OnAccessChanged(s));
                 s.TransferChanged += t => Dispatcher.UIThread.Post(() => OnTransfer(t));
                 s.RemoteFilesChanged += (count, bytes, first) => Dispatcher.UIThread.Post(() => AutoFetch(s, count, bytes, first));
-                s.FilesReceived += (folder, items, onClip) => Dispatcher.UIThread.Post(() =>
+                s.FilesReceived += (folder, items, onClip) => Dispatcher.UIThread.Post(async () =>
                 {
+                    // arrivati da un trascinamento portato fuori dalla finestra: vanno dove è stato lasciato
+                    var place = _dropPlace;
+                    if (place != null && Environment.TickCount64 - _dropPlaceAt < 180_000)
+                    {
+                        _dropPlace = null;
+                        string? target = null;
+                        try { target = await place; } catch { }
+                        if (target != null)
+                        {
+                            var moved = await Task.Run(() => DropPlace.MoveInto(items, target));
+                            SessionLog.Write($"TRASCINAMENTO {moved.Count} elementi messi in {target}");
+                            bool clip2 = false;
+                            try { if (Platform.Clipboard != null) clip2 = await Platform.Clipboard.SetFilesAsync(moved, false); } catch { }
+                            if (clip2) { _exchangedFiles = new List<string>(moved); _localClipFiles = new List<string>(moved); }
+                            ShowNote((moved.Count == 1 ? L.T("1 elemento ricevuto") : L.F("{0} elementi ricevuti", moved.Count)) + L.F(" in {0}", target) + ".", true, target);
+                            return;
+                        }
+                    }
                     if (onClip) { _exchangedFiles = new List<string>(items); _localClipFiles = new List<string>(items); }
                     ShowNote((items.Count == 1 ? L.T("1 elemento ricevuto") : L.F("{0} elementi ricevuti", items.Count)) + L.F(" in {0}", folder) +
                              (onClip ? (Platform.IsMobile ? "." : L.T(": sono negli appunti, incollali con Ctrl+V dove vuoi.")) : "."), true);

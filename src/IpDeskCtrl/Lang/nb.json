@@ -733,5 +733,6 @@
  "Media": "Middels",
  "Bassa (connessioni lente)": "Lav (trege forbindelser)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "den PC-en har en annen nøkkel enn tidligere: noen kan utgi seg for å være den, tilkoblingen avbrutt",
- "troppe richieste: riprova tra qualche minuto": "for mange forespørsler: prøv igjen om noen minutter"
+ "troppe richieste: riprova tra qualche minuto": "for mange forespørsler: prøv igjen om noen minutter",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dra fra den eksterne PC-en: slipp på skrivebordet eller i en mappe, filene havner der…"
 }

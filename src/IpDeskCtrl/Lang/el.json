@@ -733,5 +733,6 @@
  "Media": "Μεσαία",
  "Bassa (connessioni lente)": "Χαμηλή (αργές συνδέσεις)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "αυτός ο υπολογιστής έχει διαφορετικό κλειδί από άλλες φορές: ίσως κάποιος προσποιείται ότι είναι αυτός, η σύνδεση διακόπηκε",
- "troppe richieste: riprova tra qualche minuto": "πάρα πολλά αιτήματα: δοκιμάστε ξανά σε λίγα λεπτά"
+ "troppe richieste: riprova tra qualche minuto": "πάρα πολλά αιτήματα: δοκιμάστε ξανά σε λίγα λεπτά",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Μεταφορά από τον απομακρυσμένο υπολογιστή: αφήστε το στην Επιφάνεια εργασίας ή σε φάκελο, τα αρχεία θα έρθουν εκεί…"
 }
