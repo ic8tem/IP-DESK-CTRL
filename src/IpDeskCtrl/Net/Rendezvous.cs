@@ -50,12 +50,15 @@ namespace IpDeskCtrl.Net
         // host → fino a quando usare la porta in chiaro, perché quella cifrata non ha risposto (rete che la blocca,
         // certificati di sistema vecchi come su Windows 7…)
         private static readonly ConcurrentDictionary<string, DateTime> PlainUntil = new();
+        // host → fallimenti di fila della porta cifrata: l'attesa prima di riprovarla raddoppia (30 min, 1 h, 2 h… fino a 12 h)
+        private static readonly ConcurrentDictionary<string, int> TlsFails = new();
 
         /// <summary>
         /// Collegamento al broker: cifrato con TLS quando l'indirizzo lo chiede; se la porta cifrata non risponde
-        /// entro 5 secondi si ripiega sulla 1883 in chiaro dello stesso broker (per 30 minuti). I messaggi di
-        /// IP-DESK-CTRL restano comunque firmati e cifrati da un PC all'altro: il TLS nasconde in più gli argomenti
-        /// e gli indirizzi a chi osserva la rete. Chi è in chiaro e chi è cifrato si parlano lo stesso, sugli stessi argomenti.
+        /// entro 8 secondi si ripiega sulla 1883 in chiaro dello stesso broker (per 30 minuti, poi sempre più a lungo
+        /// se continua a non rispondere: un broker che da quella rete non passa mai non viene riprovato ogni mezz'ora).
+        /// I messaggi di IP-DESK-CTRL restano comunque firmati e cifrati da un PC all'altro: il TLS nasconde in più gli
+        /// argomenti e gli indirizzi a chi osserva la rete. Chi è in chiaro e chi è cifrato si parlano lo stesso.
         /// </summary>
         public static async Task ConnectAsync(IMqttClient c, string broker, string clientId, CancellationToken ct, int keepAliveSeconds = 30)
         {
@@ -65,14 +68,20 @@ namespace IpDeskCtrl.Net
                 try
                 {
                     using var t = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                    t.CancelAfter(TimeSpan.FromSeconds(5));
+                    t.CancelAfter(TimeSpan.FromSeconds(8));
                     await c.ConnectAsync(Options(broker, clientId, keepAliveSeconds), t.Token);
+                    if (TlsFails.TryRemove(host, out int was) && was > 1)
+                        SessionLog.Write($"MQTT {host}:{port} cifrato di nuovo raggiungibile");
                     return;
                 }
                 catch when (!ct.IsCancellationRequested)
                 {
-                    PlainUntil[host] = DateTime.UtcNow.AddMinutes(30);
-                    SessionLog.Write($"MQTT {host}:{port} cifrato non raggiungibile: uso la 1883 in chiaro per 30 minuti (i messaggi restano firmati e cifrati)");
+                    int n = TlsFails.AddOrUpdate(host, 1, (_, v) => v + 1);
+                    int minutes = Math.Min(30 << Math.Min(n - 1, 5), 720);
+                    PlainUntil[host] = DateTime.UtcNow.AddMinutes(minutes);
+                    if (n <= 2 || (n & (n - 1)) == 0)   // nel registro solo le prime volte e poi di rado
+                        SessionLog.Write($"MQTT {host}:{port} cifrato non raggiungibile" + (n > 1 ? $" ({n} volte di fila)" : "") +
+                            $": uso la 1883 in chiaro per {(minutes < 60 ? minutes + " minuti" : minutes == 60 ? "1 ora" : minutes / 60 + " ore")} (i messaggi restano firmati e cifrati)");
                     try { await c.DisconnectAsync(); } catch { }
                 }
             }

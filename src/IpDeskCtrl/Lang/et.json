@@ -733,5 +733,6 @@
  "Media": "Keskmine",
  "Bassa (connessioni lente)": "Madal (aeglased ühendused)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "sellel arvutil on teine võti kui varem: keegi võib end selle arvutina esitleda, ühendus katkestatud",
- "troppe richieste: riprova tra qualche minuto": "liiga palju päringuid: proovi mõne minuti pärast uuesti"
+ "troppe richieste: riprova tra qualche minuto": "liiga palju päringuid: proovi mõne minuti pärast uuesti",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Lohistamine kaugarvutist: lase lahti töölaual või kaustas, failid jõuavad sinna…"
 }

@@ -733,5 +733,6 @@
  "Media": "Moyenne",
  "Bassa (connessioni lente)": "Basse (connexions lentes)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "ce PC a une clé différente des fois précédentes : quelqu'un se fait peut-être passer pour lui, connexion interrompue",
- "troppe richieste: riprova tra qualche minuto": "trop de demandes : réessayez dans quelques minutes"
+ "troppe richieste: riprova tra qualche minuto": "trop de demandes : réessayez dans quelques minutes",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Glisser depuis le PC distant : déposez-le sur le Bureau ou dans un dossier, les fichiers y arriveront…"
 }

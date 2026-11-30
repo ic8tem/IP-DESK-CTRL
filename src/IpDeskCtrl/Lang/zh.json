@@ -733,5 +733,6 @@
  "Media": "中",
  "Bassa (connessioni lente)": "低（慢速连接）",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "该电脑的密钥与以往不同：可能有人冒充它，连接已中断",
- "troppe richieste: riprova tra qualche minuto": "请求过多：请几分钟后再试"
+ "troppe richieste: riprova tra qualche minuto": "请求过多：请几分钟后再试",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "从远程电脑拖动：放到桌面或某个文件夹，文件就会到那里…"
 }

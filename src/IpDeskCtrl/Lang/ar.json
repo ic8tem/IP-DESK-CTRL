@@ -733,5 +733,6 @@
  "Media": "متوسطة",
  "Bassa (connessioni lente)": "منخفضة (اتصالات بطيئة)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "هذا الحاسوب لديه مفتاح مختلف عن المرات السابقة: قد يكون هناك من ينتحل صفته، تم قطع الاتصال",
- "troppe richieste: riprova tra qualche minuto": "طلبات كثيرة جدًا: أعد المحاولة بعد بضع دقائق"
+ "troppe richieste: riprova tra qualche minuto": "طلبات كثيرة جدًا: أعد المحاولة بعد بضع دقائق",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "سحب من الحاسوب البعيد: أفلته على سطح المكتب أو في مجلد، وستصل الملفات إلى هناك…"
 }

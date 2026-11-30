@@ -733,5 +733,6 @@
  "Media": "Среднее",
  "Bassa (connessioni lente)": "Низкое (медленные соединения)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "у этого ПК другой ключ, чем раньше: возможно, кто-то выдаёт себя за него, соединение прервано",
- "troppe richieste: riprova tra qualche minuto": "слишком много запросов: повторите через несколько минут"
+ "troppe richieste: riprova tra qualche minuto": "слишком много запросов: повторите через несколько минут",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Перетаскивание с удалённого ПК: отпустите на рабочем столе или в папке, файлы окажутся там…"
 }

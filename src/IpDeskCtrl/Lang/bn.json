@@ -733,5 +733,6 @@
  "Media": "মাঝারি",
  "Bassa (connessioni lente)": "নিম্ন (ধীর সংযোগ)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "ওই পিসির কী আগের থেকে আলাদা: কেউ হয়তো এর ছদ্মবেশ ধরছে, সংযোগ বন্ধ করা হয়েছে",
- "troppe richieste: riprova tra qualche minuto": "অনেক বেশি অনুরোধ: কয়েক মিনিট পরে আবার চেষ্টা করুন"
+ "troppe richieste: riprova tra qualche minuto": "অনেক বেশি অনুরোধ: কয়েক মিনিট পরে আবার চেষ্টা করুন",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "দূরবর্তী পিসি থেকে টানা: ডেস্কটপে বা কোনো ফোল্ডারে ছাড়ুন, ফাইলগুলো সেখানে পৌঁছাবে…"
 }

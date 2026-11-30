@@ -733,5 +733,6 @@
  "Media": "Medel",
  "Bassa (connessioni lente)": "Låg (långsamma anslutningar)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "den datorn har en annan nyckel än tidigare: någon kan utge sig för att vara den, anslutningen avbröts",
- "troppe richieste: riprova tra qualche minuto": "för många förfrågningar: försök igen om några minuter"
+ "troppe richieste: riprova tra qualche minuto": "för många förfrågningar: försök igen om några minuter",
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dra från fjärrdatorn: släpp på skrivbordet eller i en mapp, filerna hamnar där…"
 }

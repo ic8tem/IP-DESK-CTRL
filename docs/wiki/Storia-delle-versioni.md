@@ -3,6 +3,12 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.5.41 — 30 novembre 2026
+- **Trascinare dal PC remoto verso il proprio PC, fino in fondo**: lasciando il trascinamento sulla Scrivania o in una cartella aperta in Esplora file (anche nella scheda giusta di Windows 11), i file arrivano proprio lì, come un normale trascinamento; prima finivano in Scaricati con l'invito a incollarli. Su un'altra finestra restano in Scaricati e negli appunti come prima.
+- **Registro più preciso sul consumo**: la riga «SCHERMO ultimo minuto» conta anche il processore del processo che cattura lo schermo e di ffmpeg che codifica il video (prima solo il servizio, la parte più leggera).
+- **Broker MQTT cifrati**: se la porta cifrata di un broker da quella rete non risponde mai, la si riprova sempre più di rado (30 minuti, poi 1, 2, 4… fino a 12 ore) invece di ogni mezz'ora, e il registro non si riempie dello stesso avviso; attesa per il collegamento cifrato portata a 8 secondi.
+- Chiudendo una sessione in modo video non compare più l'avviso «codificatore fermo, torno ai riquadri».
+
 ## 0.5.40 — 28 novembre 2026
 - **Meno lavoro per processore e memoria, stessa qualità**: il visore in modo video usa sempre lo stesso spazio per ogni fotogramma decodificato (prima ne creava uno nuovo da 8 MB a fotogramma Full HD, circa 200 MB al secondo da far ripulire); in modo riquadri i blocchi temporanei vengono presi in prestito e restituiti; a schermo fermo il PC comandato non copia più l'immagine di riferimento e non la rimpicciolisce di nuovo.
 - **Processore e memoria nel registro**: ogni minuto la riga «SCHERMO ultimo minuto» riporta anche il processore usato dal programma (in % del PC), la memoria occupata e quella di ffmpeg.

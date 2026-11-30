@@ -1177,6 +1177,10 @@ namespace IpDeskCtrl.Core
             {
                 if (_video != null && _video.Failed && !_videoRestart)
                 {
+                    // sessione che si chiude: ffmpeg si ferma con lei, non è un guasto da segnalare
+                    // (ffmpeg fermato senza errore: di solito la chiusura è già in corso, si aspetta un attimo per saperlo)
+                    if (_video.Error.Length == 0 && !Cts.IsCancellationRequested) Cts.Token.WaitHandle.WaitOne(1500);
+                    if (Cts.IsCancellationRequested) { StopVideo(); return false; }
                     SessionLog.Write("VIDEO codificatore fermo: " + _video.Error);
                     Note("Video compresso non disponibile (" + (_video.Error.Length > 0 ? _video.Error.Split('\n')[0] : "ffmpeg si è fermato") + "): torno ai riquadri.");
                     StopVideo();
