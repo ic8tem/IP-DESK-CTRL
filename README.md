@@ -134,6 +134,9 @@ Nella cartella dei dati (Impostazioni › Apri cartella dati): `sessioni.log`, u
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+### 0.5.42 — 2 dicembre 2026
+- **Android, schermo sempre acceso anche quando si guarda**: con il telefono o il tablet che guarda un altro PC lo schermo non va più in standby finché la finestra del collegamento è aperta (prima restava acceso solo quando era il telefono a farsi vedere, e in standby il collegamento cadeva). Vale anche dopo una rotazione o un ritorno all'app.
+
 ### 0.5.41 — 30 novembre 2026
 - **Trascinare dal PC remoto verso il proprio PC, fino in fondo**: lasciando il trascinamento sulla Scrivania o in una cartella aperta in Esplora file (anche nella scheda giusta di Windows 11), i file arrivano proprio lì, come un normale trascinamento; prima finivano in Scaricati con l'invito a incollarli. Su un'altra finestra restano in Scaricati e negli appunti come prima.
 - **Registro più preciso sul consumo**: la riga «SCHERMO ultimo minuto» conta anche il processore del processo che cattura lo schermo e di ffmpeg che codifica il video (prima solo il servizio, la parte più leggera).
