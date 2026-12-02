@@ -1,0 +1,15 @@
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/bin/Release/net8.0/IpDeskCtrl.deps.json
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/bin/Release/net8.0/IpDeskCtrl.dll
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/bin/Release/net8.0/IpDeskCtrl.pdb
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/IpDeskCtrl.csproj.AssemblyReference.cache
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/Avalonia/Resources.Inputs.cache
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/Avalonia/resources
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/IpDeskCtrl.GeneratedMSBuildEditorConfig.editorconfig
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/IpDeskCtrl.AssemblyInfoInputs.cache
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/IpDeskCtrl.AssemblyInfo.cs
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/IpDeskCtrl.csproj.CoreCompileInputs.cache
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/IpDeskCtrl.sourcelink.json
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/Avalonia/IpDeskCtrl.dll
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/Avalonia/IpDeskCtrl.pdb
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/refint/Avalonia/IpDeskCtrl.dll
+/home/runner/work/IP-DESK-CTRL/IP-DESK-CTRL/src/IpDeskCtrl/obj/Release/net8.0/ref/IpDeskCtrl.dll

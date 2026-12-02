@@ -1,0 +1,2 @@
+/tmp/tmp.KU1cftuyKJ/.prova-linux-arm64/IpDeskCtrl.pdb
+/tmp/tmp.KU1cftuyKJ/.prova-linux-arm64/IP-DESK-CTRL
