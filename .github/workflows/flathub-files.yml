@@ -1,0 +1,34 @@
+# File per la richiesta di inserimento su Flathub (manifest dal tag e pacchetti NuGet), messi nel ramo flathub-files
+name: flathub-files
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: versione (es. 0.5.41)
+        required: true
+permissions:
+  contents: write
+jobs:
+  files:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ inputs.version }}
+      - name: Strumenti
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq flatpak flatpak-builder >/dev/null
+      - name: Manifest dal tag e pacchetti NuGet
+        run: |
+          C="$(git rev-parse HEAD)"
+          packaging/flathub/make-flathub.sh "${{ inputs.version }}" "$C" "$RUNNER_TEMP/fh"
+          ls -la "$RUNNER_TEMP/fh"
+      - name: Ramo flathub-files
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan flathub-files
+          git rm -rfq . >/dev/null
+          cp "$RUNNER_TEMP"/fh/* .
+          git add -A && git commit -qm "File per Flathub: IP-DESK-CTRL ${{ inputs.version }}"
+          git push -f origin HEAD:flathub-files
