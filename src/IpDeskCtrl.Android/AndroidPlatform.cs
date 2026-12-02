@@ -69,9 +69,10 @@ namespace IpDeskCtrl.Android
                 var act = MainActivity.Current;
                 if (act == null) return;
                 CaptureService.Stop(act);
-                act.KeepAwake(false);
+                if (_hostAwake) { _hostAwake = false; Awake(false); }
             };
             Platform.FullScreen = on => MainActivity.Current?.SetImmersive(on);
+            Platform.KeepAwake = Awake;
             Platform.ScanQr = () => MainActivity.Current?.ScanQrAsync() ?? Task.FromResult<string?>(null);
             Platform.Open = path =>
             {
@@ -91,6 +92,18 @@ namespace IpDeskCtrl.Android
             };
         }
 
+        // schermo sempre acceso: lo tengono la sessione in arrivo e ogni visore aperto
+        private static int _awakeCount;
+        private static bool _hostAwake;
+        private static void Awake(bool on)
+        {
+            int n = System.Threading.Interlocked.Add(ref _awakeCount, on ? 1 : -1);
+            if (n < 0) { System.Threading.Interlocked.Exchange(ref _awakeCount, 0); n = 0; }
+            MainActivity.Current?.KeepAwake(n > 0);
+        }
+
+        public static void ReapplyAwake() => MainActivity.Current?.KeepAwake(System.Threading.Interlocked.CompareExchange(ref _awakeCount, 0, 0) > 0);
+
         public static void OnProjectionStopped() => SessionLog.Write("ANDROID cattura dello schermo fermata dal sistema o dall'utente");
 
         /// <summary>Prima di farsi vedere: consenso alla cattura, servizio in primo piano, permesso audio, accessibilità.</summary>
@@ -103,7 +116,7 @@ namespace IpDeskCtrl.Android
             if (code != Result.Ok || data == null) return L.T("L'utente del telefono non ha autorizzato la cattura dello schermo.");
             var mp = await CaptureService.StartAsync(act, code, data);
             if (mp == null) return L.T("Sul telefono la cattura dello schermo non è partita.");
-            act.KeepAwake(true);
+            if (!_hostAwake) { _hostAwake = true; Awake(true); }
             if (InputService.Current == null)
             {
                 act.RunOnUiThread(() =>

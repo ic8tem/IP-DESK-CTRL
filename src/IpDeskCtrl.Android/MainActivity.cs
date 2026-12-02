@@ -55,6 +55,13 @@ namespace IpDeskCtrl.Android
                 RequestPermissions(new[] { global::Android.Manifest.Permission.PostNotifications }, RequestPerms + 1);
         }
 
+        protected override void OnResume()
+        {
+            base.OnResume();
+            // dopo una rotazione o un ritorno all'app la finestra è nuova: si rimette lo schermo sempre acceso se serve
+            AndroidPlatform.ReapplyAwake();
+        }
+
         protected override void OnDestroy()
         {
             try { _multicast?.Release(); } catch { }

@@ -44,6 +44,9 @@ namespace IpDeskCtrl.Core
         public static Func<Task<string>>? PrepareHost { get; set; }
         /// <summary>Fine della sessione in arrivo (Android: chiude la cattura e il servizio).</summary>
         public static Action? HostEnded { get; set; }
+        /// <summary>Schermo sempre acceso (Android): chi lo chiede lo chiede con true e lo restituisce con false;
+        /// resta acceso finché qualcuno lo tiene (sessione in arrivo o visore aperto).</summary>
+        public static Action<bool>? KeepAwake { get; set; }
         /// <summary>Schermo intero dell'intera app (Android: modalità immersiva).</summary>
         public static Action<bool>? FullScreen { get; set; }
         /// <summary>Lettura di un codice QR con la fotocamera (Android); null = non disponibile.</summary>

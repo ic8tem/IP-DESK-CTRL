@@ -207,9 +207,19 @@ namespace IpDeskCtrl.UI
         protected override void OnAttachedToVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
         {
             base.OnAttachedToVisualTree(e);
+            // telefono o tablet che guarda un altro PC: lo schermo non si spegne (in standby il collegamento cade)
+            if (!_awake) { _awake = true; Platform.KeepAwake?.Invoke(true); }
             var top = TopLevel.GetTopLevel(this);
             if (top != null && !Platform.IsMobile)
                 Dispatcher.UIThread.Post(() => NativeDrop.Attach(top, (paths, pt) => OnNativeDrop(paths, pt)), DispatcherPriority.Background);
+        }
+
+        private bool _awake;
+
+        protected override void OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
+        {
+            base.OnDetachedFromVisualTree(e);
+            if (_awake) { _awake = false; Platform.KeepAwake?.Invoke(false); }
         }
 
         private Control Build()
