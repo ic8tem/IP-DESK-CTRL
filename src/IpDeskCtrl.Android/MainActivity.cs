@@ -41,6 +41,14 @@ namespace IpDeskCtrl.Android
         protected override void OnCreate(Bundle? savedInstanceState)
         {
             Current = this;
+            // (miglioria di Claude) un errore che arriva fino ad Android chiude l'app senza lasciare traccia: lo si
+            // scrive prima in errori.log, che poi si manda con «Condividi il registro»
+            if (!_crashHook)
+            {
+                _crashHook = true;
+                global::Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser += (_, e) => { try { ErrorLog.Write("ARRESTO: " + e.Exception); } catch { } };
+                AppDomain.CurrentDomain.UnhandledException += (_, e) => { try { ErrorLog.Write("ARRESTO: " + e.ExceptionObject); } catch { } };
+            }
             base.OnCreate(savedInstanceState);
             try
             {
@@ -55,11 +63,13 @@ namespace IpDeskCtrl.Android
                 RequestPermissions(new[] { global::Android.Manifest.Permission.PostNotifications }, RequestPerms + 1);
         }
 
+        private static bool _crashHook;
+
         protected override void OnResume()
         {
             base.OnResume();
             // dopo una rotazione o un ritorno all'app la finestra è nuova: si rimette lo schermo sempre acceso se serve
-            AndroidPlatform.ReapplyAwake();
+            try { AndroidPlatform.ReapplyAwake(); } catch (Exception ex) { ErrorLog.Write("ReapplyAwake: " + ex); }
         }
 
         protected override void OnDestroy()

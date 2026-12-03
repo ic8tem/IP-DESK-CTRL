@@ -30,7 +30,6 @@ namespace IpDeskCtrl.Android
         {
             Platform.IsMobile = true;
             try { Platform.IsTablet = (a.Resources?.Configuration?.SmallestScreenWidthDp ?? 0) >= 600; } catch { }
-            NetWatch.Start(a);
             Platform.DataFolder = Path.Combine(a.FilesDir!.AbsolutePath, "IP-DESK-CTRL");
             Platform.ReceiveFolder = Path.Combine((a.GetExternalFilesDir(null) ?? a.FilesDir!).AbsolutePath, "Ricevuti");
             Platform.Screen = () => new AndroidScreen();
@@ -75,6 +74,7 @@ namespace IpDeskCtrl.Android
             };
             Platform.FullScreen = on => MainActivity.Current?.SetImmersive(on);
             Platform.KeepAwake = Awake;
+            NetWatch.Start(a);
             Platform.ScanQr = () => MainActivity.Current?.ScanQrAsync() ?? Task.FromResult<string?>(null);
             Platform.Open = path =>
             {
@@ -597,8 +597,12 @@ namespace IpDeskCtrl.Android
 
         public override void OnAvailable(global::Android.Net.Network network)
         {
-            base.OnAvailable(network);
-            string id = network.ToString();
+            try { Changed(network); } catch (Exception ex) { IpDeskCtrl.Core.ErrorLog.Write("NetWatch: " + ex.Message); }
+        }
+
+        private void Changed(global::Android.Net.Network network)
+        {
+            string id = network.ToString() ?? "";
             if (_current != null && _current != id)
             {
                 IpDeskCtrl.Core.SessionLog.Write("RETE cambiata sul telefono: controllo i collegamenti aperti");
@@ -609,8 +613,8 @@ namespace IpDeskCtrl.Android
 
         public override void OnLost(global::Android.Net.Network network)
         {
-            base.OnLost(network);
-            if (_current == network.ToString()) { _current = "-"; IpDeskCtrl.Core.Platform.RaiseNetworkChanged(); }
+            try { if (_current == network.ToString()) { _current = "-"; IpDeskCtrl.Core.Platform.RaiseNetworkChanged(); } }
+            catch (Exception ex) { IpDeskCtrl.Core.ErrorLog.Write("NetWatch: " + ex.Message); }
         }
     }
 }
