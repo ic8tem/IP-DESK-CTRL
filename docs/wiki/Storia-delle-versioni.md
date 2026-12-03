@@ -3,6 +3,11 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.5.43 — 3 dicembre 2026
+- **Accessi a questo PC**: nuovo pulsante accanto ai collegamenti precedenti con l'elenco di chi si è collegato a questo PC, quando, per quanto e da dove (UDP, TCP o relè), e di chi è stato rifiutato e perché; ricerca, solo i rifiutati, totali. Tiene l'ultimo anno; si riempie da questa versione.
+- **Android, tocco diretto di base sui tablet**: sui tablet si parte con «si clicca dove si tocca», sui telefoni resta il touchpad; la scelta fatta con il pulsante ✋ resta quella.
+- **Android, ricollegamento al cambio di rete**: quando il telefono passa da Wi-Fi a dati mobili o cambia rete, il collegamento si controlla subito e, se non risponde, si ricollega in pochi secondi invece di restare appeso.
+
 ## 0.5.42 — 2 dicembre 2026
 - **Android, schermo sempre acceso anche quando si guarda**: con il telefono o il tablet che guarda un altro PC lo schermo non va più in standby finché la finestra del collegamento è aperta (prima restava acceso solo quando era il telefono a farsi vedere, e in standby il collegamento cadeva). Vale anche dopo una rotazione o un ritorno all'app.
 
