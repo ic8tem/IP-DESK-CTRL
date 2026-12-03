@@ -134,6 +134,10 @@ Nella cartella dei dati (Impostazioni › Apri cartella dati): `sessioni.log`, u
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+### 0.5.45 — 4 dicembre 2026
+- **Android, l'app si chiudeva da sola dopo pochi secondi (0.5.43–0.5.44)**: il controllo del cambio di rete non può più far chiudere l'app e parte solo a programma avviato.
+- **Android, errori che chiudono l'app**: l'app prova a restare aperta, annota l'errore e al riavvio propone di condividerne il dettaglio («L'app si è chiusa per un errore» → Condividi il registro).
+
 ### 0.5.44 — 3 dicembre 2026
 - **Windows su ARM (Snapdragon)**: l'installatore della versione x64 si accorge di essere su un PC ARM, avvisa e propone la versione arm64 giusta (in emulazione la x64 non cattura bene lo schermo e non comanda); chi ha già la x64 su un PC ARM passa da solo alla arm64 con il prossimo aggiornamento automatico.
 
