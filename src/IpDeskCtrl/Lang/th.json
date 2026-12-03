@@ -747,5 +747,8 @@
  "rifiutato": "ถูกปฏิเสธ",
  "non concluso": "ไม่เสร็จสิ้น",
  "accettato (osservatore)": "ยอมรับแล้ว (ผู้สังเกต)",
- "la rete di questo dispositivo è cambiata": "เครือข่ายของอุปกรณ์นี้เปลี่ยนไป"
+ "la rete di questo dispositivo è cambiata": "เครือข่ายของอุปกรณ์นี้เปลี่ยนไป",
+ "L'app si è chiusa per un errore": "แอปปิดลงเพราะข้อผิดพลาด",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "ครั้งก่อน IP-DESK-CTRL ปิดลงเอง ส่งรายละเอียดนี้ให้ผู้พัฒนา เพื่อใช้แก้ไขข้อผิดพลาด",
+ "arresto": "แครช"
 }

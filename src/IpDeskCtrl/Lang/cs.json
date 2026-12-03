@@ -747,5 +747,8 @@
  "rifiutato": "odmítnuto",
  "non concluso": "nedokončeno",
  "accettato (osservatore)": "přijato (pozorovatel)",
- "la rete di questo dispositivo è cambiata": "síť tohoto zařízení se změnila"
+ "la rete di questo dispositivo è cambiata": "síť tohoto zařízení se změnila",
+ "L'app si è chiusa per un errore": "Aplikace se zavřela kvůli chybě",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Minule se IP-DESK-CTRL zavřel sám. Pošlete tento detail autorovi: je potřeba k opravě chyby.",
+ "arresto": "pád"
 }

@@ -747,5 +747,8 @@
  "rifiutato": "απορρίφθηκε",
  "non concluso": "μη ολοκληρωμένο",
  "accettato (osservatore)": "αποδεκτό (παρατηρητής)",
- "la rete di questo dispositivo è cambiata": "το δίκτυο αυτής της συσκευής άλλαξε"
+ "la rete di questo dispositivo è cambiata": "το δίκτυο αυτής της συσκευής άλλαξε",
+ "L'app si è chiusa per un errore": "Η εφαρμογή έκλεισε λόγω σφάλματος",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Την προηγούμενη φορά το IP-DESK-CTRL έκλεισε μόνο του. Στείλτε αυτή τη λεπτομέρεια στον δημιουργό: χρειάζεται για να διορθωθεί το σφάλμα.",
+ "arresto": "κατάρρευση"
 }

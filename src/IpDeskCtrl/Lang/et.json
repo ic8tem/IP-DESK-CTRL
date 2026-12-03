@@ -747,5 +747,8 @@
  "rifiutato": "tagasi lükatud",
  "non concluso": "lõpetamata",
  "accettato (osservatore)": "lubatud (vaatleja)",
- "la rete di questo dispositivo è cambiata": "selle seadme võrk muutus"
+ "la rete di questo dispositivo è cambiata": "selle seadme võrk muutus",
+ "L'app si è chiusa per un errore": "Rakendus suleti vea tõttu",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Eelmisel korral sulgus IP-DESK-CTRL ise. Saada see teave autorile: seda on vaja vea parandamiseks.",
+ "arresto": "krahh"
 }

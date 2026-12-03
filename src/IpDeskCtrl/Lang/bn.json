@@ -747,5 +747,8 @@
  "rifiutato": "প্রত্যাখ্যাত",
  "non concluso": "সম্পূর্ণ হয়নি",
  "accettato (osservatore)": "গৃহীত (পর্যবেক্ষক)",
- "la rete di questo dispositivo è cambiata": "এই ডিভাইসের নেটওয়ার্ক বদলেছে"
+ "la rete di questo dispositivo è cambiata": "এই ডিভাইসের নেটওয়ার্ক বদলেছে",
+ "L'app si è chiusa per un errore": "একটি ত্রুটির কারণে অ্যাপ বন্ধ হয়ে গেছে",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "গতবার IP-DESK-CTRL নিজে থেকে বন্ধ হয়ে গিয়েছিল। এই বিবরণ লেখককে পাঠান: ত্রুটি সারাতে এটি দরকার।",
+ "arresto": "ক্র্যাশ"
 }

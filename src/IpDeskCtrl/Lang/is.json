@@ -747,5 +747,8 @@
  "rifiutato": "hafnað",
  "non concluso": "ekki lokið",
  "accettato (osservatore)": "samþykkt (áhorfandi)",
- "la rete di questo dispositivo è cambiata": "net tækisins breyttist"
+ "la rete di questo dispositivo è cambiata": "net tækisins breyttist",
+ "L'app si è chiusa per un errore": "Appið lokaðist vegna villu",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Síðast lokaðist IP-DESK-CTRL af sjálfu sér. Sendu höfundinum þessar upplýsingar: þær þarf til að laga villuna.",
+ "arresto": "hrun"
 }

@@ -747,5 +747,8 @@
  "rifiutato": "거부됨",
  "non concluso": "완료되지 않음",
  "accettato (osservatore)": "승인됨(관찰자)",
- "la rete di questo dispositivo è cambiata": "이 기기의 네트워크가 바뀌었습니다"
+ "la rete di questo dispositivo è cambiata": "이 기기의 네트워크가 바뀌었습니다",
+ "L'app si è chiusa per un errore": "오류로 앱이 종료되었습니다",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "지난번에 IP-DESK-CTRL이 스스로 종료되었습니다. 이 내용을 작성자에게 보내 주세요. 오류를 고치는 데 필요합니다.",
+ "arresto": "충돌"
 }

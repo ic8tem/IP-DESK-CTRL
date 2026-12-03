@@ -747,5 +747,8 @@
  "rifiutato": "geweigerd",
  "non concluso": "niet voltooid",
  "accettato (osservatore)": "geaccepteerd (waarnemer)",
- "la rete di questo dispositivo è cambiata": "het netwerk van dit apparaat is gewijzigd"
+ "la rete di questo dispositivo è cambiata": "het netwerk van dit apparaat is gewijzigd",
+ "L'app si è chiusa per un errore": "De app is gesloten door een fout",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "De vorige keer sloot IP-DESK-CTRL vanzelf. Stuur dit detail naar de auteur: het is nodig om de fout te verhelpen.",
+ "arresto": "crash"
 }

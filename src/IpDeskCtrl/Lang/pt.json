@@ -747,5 +747,8 @@
  "rifiutato": "recusado",
  "non concluso": "não concluído",
  "accettato (osservatore)": "aceite (observador)",
- "la rete di questo dispositivo è cambiata": "a rede deste dispositivo mudou"
+ "la rete di questo dispositivo è cambiata": "a rede deste dispositivo mudou",
+ "L'app si è chiusa per un errore": "A app fechou por causa de um erro",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Da última vez o IP-DESK-CTRL fechou sozinho. Envie este detalhe ao autor: serve para corrigir o erro.",
+ "arresto": "falha"
 }

@@ -747,5 +747,8 @@
  "rifiutato": "atmestas",
  "non concluso": "nebaigtas",
  "accettato (osservatore)": "priimtas (stebėtojas)",
- "la rete di questo dispositivo è cambiata": "šio įrenginio tinklas pasikeitė"
+ "la rete di questo dispositivo è cambiata": "šio įrenginio tinklas pasikeitė",
+ "L'app si è chiusa per un errore": "Programa užsidarė dėl klaidos",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Praėjusį kartą IP-DESK-CTRL užsidarė pats. Nusiųskite šią informaciją autoriui: jos reikia klaidai ištaisyti.",
+ "arresto": "strigtis"
 }

@@ -747,5 +747,8 @@
  "rifiutato": "noraidīts",
  "non concluso": "nav pabeigts",
  "accettato (osservatore)": "pieņemts (novērotājs)",
- "la rete di questo dispositivo è cambiata": "šīs ierīces tīkls ir mainījies"
+ "la rete di questo dispositivo è cambiata": "šīs ierīces tīkls ir mainījies",
+ "L'app si è chiusa per un errore": "Lietotne aizvērās kļūdas dēļ",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Pagājušo reizi IP-DESK-CTRL aizvērās pats. Nosūtiet šo informāciju autoram: tā vajadzīga kļūdas labošanai.",
+ "arresto": "avārija"
 }

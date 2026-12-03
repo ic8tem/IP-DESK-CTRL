@@ -747,5 +747,8 @@
  "rifiutato": "refuzat",
  "non concluso": "neîncheiat",
  "accettato (osservatore)": "acceptat (observator)",
- "la rete di questo dispositivo è cambiata": "rețeaua acestui dispozitiv s-a schimbat"
+ "la rete di questo dispositivo è cambiata": "rețeaua acestui dispozitiv s-a schimbat",
+ "L'app si è chiusa per un errore": "Aplicația s-a închis din cauza unei erori",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Data trecută IP-DESK-CTRL s-a închis singur. Trimite acest detaliu autorului: e necesar pentru corectarea erorii.",
+ "arresto": "blocare"
 }

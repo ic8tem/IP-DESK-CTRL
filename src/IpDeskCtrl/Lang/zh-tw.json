@@ -747,5 +747,8 @@
  "rifiutato": "已拒絕",
  "non concluso": "未完成",
  "accettato (osservatore)": "已接受（觀察者）",
- "la rete di questo dispositivo è cambiata": "此裝置的網路已改變"
+ "la rete di questo dispositivo è cambiata": "此裝置的網路已改變",
+ "L'app si è chiusa per un errore": "應用程式因錯誤而關閉",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "上次 IP-DESK-CTRL 自行關閉了。請把這些資訊傳給作者：用於修正錯誤。",
+ "arresto": "當機"
 }

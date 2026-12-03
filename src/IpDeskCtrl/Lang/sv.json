@@ -747,5 +747,8 @@
  "rifiutato": "nekad",
  "non concluso": "ej slutförd",
  "accettato (osservatore)": "godkänd (observatör)",
- "la rete di questo dispositivo è cambiata": "enhetens nätverk har ändrats"
+ "la rete di questo dispositivo è cambiata": "enhetens nätverk har ändrats",
+ "L'app si è chiusa per un errore": "Appen stängdes på grund av ett fel",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Förra gången stängdes IP-DESK-CTRL av sig själv. Skicka detta till författaren: det behövs för att rätta felet.",
+ "arresto": "krasch"
 }

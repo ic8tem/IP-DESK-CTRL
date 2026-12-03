@@ -747,5 +747,8 @@
  "rifiutato": "відхилено",
  "non concluso": "не завершено",
  "accettato (osservatore)": "прийнято (спостерігач)",
- "la rete di questo dispositivo è cambiata": "мережа цього пристрою змінилася"
+ "la rete di questo dispositivo è cambiata": "мережа цього пристрою змінилася",
+ "L'app si è chiusa per un errore": "Застосунок закрився через помилку",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Минулого разу IP-DESK-CTRL закрився сам. Надішліть ці відомості автору: вони потрібні, щоб виправити помилку.",
+ "arresto": "збій"
 }

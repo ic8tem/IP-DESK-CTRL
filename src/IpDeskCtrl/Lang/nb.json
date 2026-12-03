@@ -747,5 +747,8 @@
  "rifiutato": "avvist",
  "non concluso": "ikke fullført",
  "accettato (osservatore)": "godtatt (observatør)",
- "la rete di questo dispositivo è cambiata": "nettverket til denne enheten er endret"
+ "la rete di questo dispositivo è cambiata": "nettverket til denne enheten er endret",
+ "L'app si è chiusa per un errore": "Appen ble lukket på grunn av en feil",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Forrige gang lukket IP-DESK-CTRL seg selv. Send denne detaljen til forfatteren: den trengs for å rette feilen.",
+ "arresto": "krasj"
 }

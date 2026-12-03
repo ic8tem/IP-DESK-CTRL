@@ -46,8 +46,8 @@ namespace IpDeskCtrl.Android
             if (!_crashHook)
             {
                 _crashHook = true;
-                global::Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser += (_, e) => { try { ErrorLog.Write("ARRESTO: " + e.Exception); } catch { } };
-                AppDomain.CurrentDomain.UnhandledException += (_, e) => { try { ErrorLog.Write("ARRESTO: " + e.ExceptionObject); } catch { } };
+                global::Android.Runtime.AndroidEnvironment.UnhandledExceptionRaiser += (_, e) => { Crash(e.Exception?.ToString()); e.Handled = true; };
+                AppDomain.CurrentDomain.UnhandledException += (_, e) => Crash(e.ExceptionObject?.ToString());
             }
             base.OnCreate(savedInstanceState);
             try
@@ -64,6 +64,18 @@ namespace IpDeskCtrl.Android
         }
 
         private static bool _crashHook;
+
+        /// <summary>Errore che chiuderebbe l'app: nel registro e in arresto.txt, che al prossimo avvio viene proposto da condividere.</summary>
+        private static void Crash(string? text)
+        {
+            try
+            {
+                ErrorLog.Write("ARRESTO: " + text);
+                System.IO.File.WriteAllText(System.IO.Path.Combine(IpDeskCtrl.Core.DataPaths.Shared, "arresto.txt"),
+                    DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " · IP-DESK-CTRL " + AppVersion.Text + " · Android " + Build.VERSION.Release + " · " + Build.Manufacturer + " " + Build.Model + "\n\n" + text);
+            }
+            catch { }
+        }
 
         protected override void OnResume()
         {

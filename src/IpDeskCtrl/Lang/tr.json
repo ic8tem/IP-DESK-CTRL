@@ -747,5 +747,8 @@
  "rifiutato": "reddedildi",
  "non concluso": "tamamlanmadı",
  "accettato (osservatore)": "kabul edildi (gözlemci)",
- "la rete di questo dispositivo è cambiata": "bu cihazın ağı değişti"
+ "la rete di questo dispositivo è cambiata": "bu cihazın ağı değişti",
+ "L'app si è chiusa per un errore": "Uygulama bir hata nedeniyle kapandı",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Geçen sefer IP-DESK-CTRL kendiliğinden kapandı. Bu ayrıntıyı yazara gönderin: hatayı düzeltmek için gerekli.",
+ "arresto": "çökme"
 }

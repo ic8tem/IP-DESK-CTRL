@@ -747,5 +747,8 @@
  "rifiutato": "refused",
  "non concluso": "not completed",
  "accettato (osservatore)": "accepted (observer)",
- "la rete di questo dispositivo è cambiata": "this device's network changed"
+ "la rete di questo dispositivo è cambiata": "this device's network changed",
+ "L'app si è chiusa per un errore": "The app closed because of an error",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Last time IP-DESK-CTRL closed by itself. Send this detail to the author: it is needed to fix the error.",
+ "arresto": "crash"
 }

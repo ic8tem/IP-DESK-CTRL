@@ -747,5 +747,8 @@
  "rifiutato": "refusé",
  "non concluso": "non abouti",
  "accettato (osservatore)": "accepté (observateur)",
- "la rete di questo dispositivo è cambiata": "le réseau de cet appareil a changé"
+ "la rete di questo dispositivo è cambiata": "le réseau de cet appareil a changé",
+ "L'app si è chiusa per un errore": "L'app s'est fermée à cause d'une erreur",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "La dernière fois, IP-DESK-CTRL s'est fermé tout seul. Envoyez ce détail à l'auteur : il sert à corriger l'erreur.",
+ "arresto": "plantage"
 }

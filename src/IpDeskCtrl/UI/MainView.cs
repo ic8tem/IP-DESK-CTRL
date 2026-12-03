@@ -73,6 +73,8 @@ namespace IpDeskCtrl.UI
             if (!Platform.IsMobile) Platform.CatchDrop ??= (x, y) => Dispatcher.UIThread.InvokeAsync(() => DropCatcher.CatchAsync(x, y));
             Content = Build();
             AttachedToVisualTree += (_, _) => EnsureStarted();
+            // (miglioria di Claude) l'app si è chiusa per un errore la volta prima: si propone di mandare il dettaglio
+            AttachedToVisualTree += (_, _) => Dispatcher.UIThread.Post(Dialogs.LastCrash, DispatcherPriority.Background);
         }
 
         /// <summary>Avvio della rete (una volta sola), anche con la finestra nascosta.</summary>

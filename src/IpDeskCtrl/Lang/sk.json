@@ -747,5 +747,8 @@
  "rifiutato": "odmietnuté",
  "non concluso": "nedokončené",
  "accettato (osservatore)": "prijaté (pozorovateľ)",
- "la rete di questo dispositivo è cambiata": "sieť tohto zariadenia sa zmenila"
+ "la rete di questo dispositivo è cambiata": "sieť tohto zariadenia sa zmenila",
+ "L'app si è chiusa per un errore": "Aplikácia sa zatvorila kvôli chybe",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Minule sa IP-DESK-CTRL zatvoril sám. Pošlite tento detail autorovi: je potrebný na opravu chyby.",
+ "arresto": "pád"
 }

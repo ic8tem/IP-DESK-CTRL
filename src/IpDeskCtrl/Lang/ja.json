@@ -747,5 +747,8 @@
  "rifiutato": "拒否",
  "non concluso": "未完了",
  "accettato (osservatore)": "承認（オブザーバー）",
- "la rete di questo dispositivo è cambiata": "このデバイスのネットワークが変わりました"
+ "la rete di questo dispositivo è cambiata": "このデバイスのネットワークが変わりました",
+ "L'app si è chiusa per un errore": "エラーによりアプリが終了しました",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "前回 IP-DESK-CTRL が自動的に終了しました。この詳細を作者に送ってください。エラーの修正に必要です。",
+ "arresto": "クラッシュ"
 }

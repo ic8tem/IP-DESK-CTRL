@@ -747,5 +747,8 @@
  "rifiutato": "נדחה",
  "non concluso": "לא הושלם",
  "accettato (osservatore)": "התקבל (צופה)",
- "la rete di questo dispositivo è cambiata": "הרשת של המכשיר הזה השתנתה"
+ "la rete di questo dispositivo è cambiata": "הרשת של המכשיר הזה השתנתה",
+ "L'app si è chiusa per un errore": "האפליקציה נסגרה בגלל שגיאה",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "בפעם הקודמת IP-DESK-CTRL נסגר מעצמו. שלח את הפרט הזה למחבר: הוא נחוץ לתיקון השגיאה.",
+ "arresto": "קריסה"
 }

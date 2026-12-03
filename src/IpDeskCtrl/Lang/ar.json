@@ -747,5 +747,8 @@
  "rifiutato": "مرفوض",
  "non concluso": "غير مكتمل",
  "accettato (osservatore)": "مقبول (مراقب)",
- "la rete di questo dispositivo è cambiata": "تغيّرت شبكة هذا الجهاز"
+ "la rete di questo dispositivo è cambiata": "تغيّرت شبكة هذا الجهاز",
+ "L'app si è chiusa per un errore": "أُغلق التطبيق بسبب خطأ",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "في المرة السابقة أُغلق IP-DESK-CTRL من تلقاء نفسه. أرسل هذه التفاصيل إلى المؤلف: إنها ضرورية لإصلاح الخطأ.",
+ "arresto": "انهيار"
 }

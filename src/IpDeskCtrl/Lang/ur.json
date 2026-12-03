@@ -747,5 +747,8 @@
  "rifiutato": "رد",
  "non concluso": "مکمل نہیں",
  "accettato (osservatore)": "قبول (مشاہد)",
- "la rete di questo dispositivo è cambiata": "اس آلے کا نیٹ ورک بدل گیا"
+ "la rete di questo dispositivo è cambiata": "اس آلے کا نیٹ ورک بدل گیا",
+ "L'app si è chiusa per un errore": "ایپ ایک خرابی کی وجہ سے بند ہو گئی",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "پچھلی بار IP-DESK-CTRL خود بند ہو گیا۔ یہ تفصیل مصنف کو بھیجیں: خرابی درست کرنے کے لیے ضروری ہے۔",
+ "arresto": "کریش"
 }

@@ -747,5 +747,8 @@
  "rifiutato": "tinanggihan",
  "non concluso": "hindi natapos",
  "accettato (osservatore)": "tinanggap (tagamasid)",
- "la rete di questo dispositivo è cambiata": "nagbago ang network ng device na ito"
+ "la rete di questo dispositivo è cambiata": "nagbago ang network ng device na ito",
+ "L'app si è chiusa per un errore": "Nagsara ang app dahil sa isang error",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Noong nakaraan, kusang nagsara ang IP-DESK-CTRL. Ipadala ang detalyeng ito sa may-akda: kailangan ito para ayusin ang error.",
+ "arresto": "pag-crash"
 }

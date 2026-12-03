@@ -747,5 +747,8 @@
  "rifiutato": "odrzucony",
  "non concluso": "nieukończony",
  "accettato (osservatore)": "przyjęty (obserwator)",
- "la rete di questo dispositivo è cambiata": "sieć tego urządzenia się zmieniła"
+ "la rete di questo dispositivo è cambiata": "sieć tego urządzenia się zmieniła",
+ "L'app si è chiusa per un errore": "Aplikacja zamknęła się z powodu błędu",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Ostatnio IP-DESK-CTRL zamknął się sam. Wyślij te szczegóły autorowi: są potrzebne do poprawienia błędu.",
+ "arresto": "awaria"
 }

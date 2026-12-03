@@ -747,5 +747,8 @@
  "rifiutato": "elutasítva",
  "non concluso": "nem fejeződött be",
  "accettato (osservatore)": "elfogadva (megfigyelő)",
- "la rete di questo dispositivo è cambiata": "az eszköz hálózata megváltozott"
+ "la rete di questo dispositivo è cambiata": "az eszköz hálózata megváltozott",
+ "L'app si è chiusa per un errore": "Az alkalmazás hiba miatt bezárult",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Legutóbb az IP-DESK-CTRL magától bezárult. Küldje el ezt a részletet a szerzőnek: ez kell a hiba javításához.",
+ "arresto": "összeomlás"
 }

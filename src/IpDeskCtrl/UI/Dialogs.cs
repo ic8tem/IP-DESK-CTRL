@@ -132,6 +132,32 @@ namespace IpDeskCtrl.UI
             close.Click += (_, _) => h.Close();
         }
 
+        private static bool _crashShown;
+
+        /// <summary>Se l'app si è chiusa per un errore (arresto.txt), lo mostra una volta e permette di condividerlo.</summary>
+        public static void LastCrash()
+        {
+            if (_crashShown) return;
+            _crashShown = true;
+            string f = System.IO.Path.Combine(DataPaths.Shared, "arresto.txt"), text;
+            try { if (!System.IO.File.Exists(f)) return; text = System.IO.File.ReadAllText(f); System.IO.File.Delete(f); } catch { return; }
+            var box = new TextBox { Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, AcceptsReturn = true, FontSize = 11, Height = 220 };
+            var share = Ui.Btn(L.T("Condividi il registro"), true);
+            share.IsVisible = Platform.ShareText != null;
+            var close = Ui.Btn(L.T("Chiudi"));
+            var content = Ui.Col(8, Ui.H1(L.T("L'app si è chiusa per un errore")),
+                Ui.Sub(L.T("La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.")),
+                box, Ui.Row(10, share, close));
+            var h = Shell.Current.ShowDialog(L.T("L'app si è chiusa per un errore"), content, 560, false);
+            share.Click += (_, _) =>
+            {
+                string log = "";
+                try { log = System.IO.File.ReadAllText(SessionLog.FilePath); if (log.Length > 60000) log = log[^60000..]; } catch { }
+                Platform.ShareText?.Invoke("IP-DESK-CTRL " + AppVersion.Text + " · " + L.T("arresto"), text + "\n\n===== sessioni.log =====\n" + log);
+            };
+            close.Click += (_, _) => h.Close();
+        }
+
         /// <summary>Registro degli accessi a questo PC (accessi.csv), dal più recente, con filtro e totali.</summary>
         public static void Accesses()
         {

@@ -747,5 +747,8 @@
  "rifiutato": "ditolak",
  "non concluso": "tidak selesai",
  "accettato (osservatore)": "diterima (pengamat)",
- "la rete di questo dispositivo è cambiata": "jaringan perangkat ini berubah"
+ "la rete di questo dispositivo è cambiata": "jaringan perangkat ini berubah",
+ "L'app si è chiusa per un errore": "Aplikasi tertutup karena kesalahan",
+ "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Terakhir kali IP-DESK-CTRL tertutup sendiri. Kirim detail ini ke pembuatnya: diperlukan untuk memperbaiki kesalahan.",
+ "arresto": "crash"
 }
