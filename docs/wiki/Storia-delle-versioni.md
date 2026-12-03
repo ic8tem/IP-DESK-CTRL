@@ -3,6 +3,9 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.5.44 — 3 dicembre 2026
+- **Windows su ARM (Snapdragon)**: l'installatore della versione x64 si accorge di essere su un PC ARM, avvisa e propone la versione arm64 giusta (in emulazione la x64 non cattura bene lo schermo e non comanda); chi ha già la x64 su un PC ARM passa da solo alla arm64 con il prossimo aggiornamento automatico.
+
 ## 0.5.43 — 3 dicembre 2026
 - **Accessi a questo PC**: nuovo pulsante accanto ai collegamenti precedenti con l'elenco di chi si è collegato a questo PC, quando, per quanto e da dove (UDP, TCP o relè), e di chi è stato rifiutato e perché; ricerca, solo i rifiutati, totali. Tiene l'ultimo anno; si riempie da questa versione.
 - **Android, tocco diretto di base sui tablet**: sui tablet si parte con «si clicca dove si tocca», sui telefoni resta il touchpad; la scelta fatta con il pulsante ✋ resta quella.
