@@ -76,7 +76,11 @@ namespace IpDeskCtrl.Core
             catch { return false; }
         }
 
-        private static string Rid() => RuntimeInformation.ProcessArchitecture switch
+        // (miglioria di Claude) Windows su ARM (Snapdragon) fa girare anche la versione x64 in emulazione, ma lì cattura
+        // dello schermo, comandi e ffmpeg vanno male: chi l'ha installata per sbaglio, al prossimo aggiornamento passa da
+        // solo alla versione arm64. Su Windows 7 la versione arm64 non esiste e si resta come si è.
+        private static string Rid() => OperatingSystem.IsWindows() && RuntimeInformation.OSArchitecture == Architecture.Arm64
+                && !Compat.Windows7Build ? "arm64" : RuntimeInformation.ProcessArchitecture switch
         {
             Architecture.X86 => "x86",
             Architecture.Arm64 => "arm64",

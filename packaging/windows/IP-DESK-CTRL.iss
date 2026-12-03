@@ -96,6 +96,29 @@ Filename: "{sys}\sc.exe"; Parameters: "delete IPDeskCtrl"; Flags: runhidden; Run
 Type: files; Name: "{app}\ffmpeg.exe"
 
 [Code]
+#if Arch == "x64"
+// (miglioria di Claude) PC con Windows su ARM (Snapdragon): la versione x64 si installa ma in emulazione non funziona
+// bene (cattura dello schermo, comandi, ffmpeg). Si avvisa e si propone la versione arm64 giusta.
+function InitializeSetup(): Boolean;
+var
+  Code: Integer;
+begin
+  Result := True;
+  if IsArm64 and not WizardSilent then
+  begin
+    if MsgBox('Questo PC ha un processore ARM (Windows su ARM, per esempio Snapdragon).' + #13#10 +
+              'Questa è la versione per PC Intel/AMD (x64): su ARM gira in emulazione e lo schermo remoto e i comandi possono non funzionare.' + #13#10#13#10 +
+              'Scaricare invece la versione giusta (IP-DESK-CTRL-...-win-arm64-setup.exe)?' + #13#10#13#10 +
+              'This PC has an ARM processor: this is the x64 (Intel/AMD) version. Download the arm64 version instead?',
+              mbConfirmation, MB_YESNO) = IDYES then
+    begin
+      ShellExec('open', 'https://github.com/ic8tem/IP-DESK-CTRL/releases/latest', '', '', SW_SHOWNORMAL, ewNoWait, Code);
+      Result := False;
+    end;
+  end;
+end;
+#endif
+
 function NoFfmpeg(): Boolean;
 begin
   Result := not FileExists(ExpandConstant('{app}\ffmpeg.exe'));
