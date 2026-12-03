@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "নিম্ন (ধীর সংযোগ)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "ওই পিসির কী আগের থেকে আলাদা: কেউ হয়তো এর ছদ্মবেশ ধরছে, সংযোগ বন্ধ করা হয়েছে",
  "troppe richieste: riprova tra qualche minuto": "অনেক বেশি অনুরোধ: কয়েক মিনিট পরে আবার চেষ্টা করুন",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "দূরবর্তী পিসি থেকে টানা: ডেস্কটপে বা কোনো ফোল্ডারে ছাড়ুন, ফাইলগুলো সেখানে পৌঁছাবে…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "দূরবর্তী পিসি থেকে টানা: ডেস্কটপে বা কোনো ফোল্ডারে ছাড়ুন, ফাইলগুলো সেখানে পৌঁছাবে…",
+ "Accessi a questo PC": "এই পিসিতে প্রবেশ",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "কে এই পিসিতে কখন, কতক্ষণ এবং কোথা থেকে যুক্ত হয়েছে, আর কাকে প্রত্যাখ্যান করা হয়েছে (গত এক বছর)।",
+ "Cerca per numero, nome o esito": "নম্বর, নাম বা ফলাফল দিয়ে খুঁজুন",
+ "Solo i rifiutati": "শুধু প্রত্যাখ্যাত",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "এখনও কোনো প্রবেশ নথিভুক্ত হয়নি। এই সংস্করণ থেকে এই পিসিতে প্রতিটি সংযোগ এখানে লেখা থাকে।",
+ "Nessun accesso corrisponde alla ricerca.": "কোনো প্রবেশ অনুসন্ধানের সাথে মেলে না।",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0}টি গৃহীত প্রবেশ (মোট {1}), {2}টি প্রত্যাখ্যাত, {3}টি ভিন্ন পিসি থেকে।",
+ "Apri il file": "ফাইল খুলুন",
+ "accettato": "গৃহীত",
+ "rifiutato": "প্রত্যাখ্যাত",
+ "non concluso": "সম্পূর্ণ হয়নি",
+ "accettato (osservatore)": "গৃহীত (পর্যবেক্ষক)",
+ "la rete di questo dispositivo è cambiata": "এই ডিভাইসের নেটওয়ার্ক বদলেছে"
 }

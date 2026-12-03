@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Låg (långsamma anslutningar)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "den datorn har en annan nyckel än tidigare: någon kan utge sig för att vara den, anslutningen avbröts",
  "troppe richieste: riprova tra qualche minuto": "för många förfrågningar: försök igen om några minuter",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dra från fjärrdatorn: släpp på skrivbordet eller i en mapp, filerna hamnar där…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dra från fjärrdatorn: släpp på skrivbordet eller i en mapp, filerna hamnar där…",
+ "Accessi a questo PC": "Åtkomst till denna dator",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Vem som anslöt till datorn, när, hur länge och varifrån, och vem som nekades (senaste året).",
+ "Cerca per numero, nome o esito": "Sök på nummer, namn eller utfall",
+ "Solo i rifiutati": "Endast nekade",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Ingen åtkomst registrerad än. Från och med denna version noteras varje anslutning till datorn här.",
+ "Nessun accesso corrisponde alla ricerca.": "Ingen åtkomst matchar sökningen.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} godkända åtkomster ({1} totalt), {2} nekade, från {3} olika datorer.",
+ "Apri il file": "Öppna filen",
+ "accettato": "godkänd",
+ "rifiutato": "nekad",
+ "non concluso": "ej slutförd",
+ "accettato (osservatore)": "godkänd (observatör)",
+ "la rete di questo dispositivo è cambiata": "enhetens nätverk har ändrats"
 }

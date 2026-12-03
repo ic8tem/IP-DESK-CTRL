@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "低（慢速連線）",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "該電腦的金鑰與以往不同：可能有人冒充它，連線已中斷",
  "troppe richieste: riprova tra qualche minuto": "要求過多：請幾分鐘後再試",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "從遠端電腦拖曳：放到桌面或某個資料夾，檔案就會到那裡…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "從遠端電腦拖曳：放到桌面或某個資料夾，檔案就會到那裡…",
+ "Accessi a questo PC": "此電腦的存取紀錄",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "誰連線過此電腦、何時、多久、從哪裡，以及誰被拒絕（最近一年）。",
+ "Cerca per numero, nome o esito": "依號碼、名稱或結果搜尋",
+ "Solo i rifiutati": "僅顯示被拒絕",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "尚無存取紀錄。從此版本起，每次連線此電腦都會記錄在這裡。",
+ "Nessun accesso corrisponde alla ricerca.": "沒有符合搜尋的存取。",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "已接受 {0} 次存取（共 {1}），拒絕 {2} 次，來自 {3} 台不同電腦。",
+ "Apri il file": "開啟檔案",
+ "accettato": "已接受",
+ "rifiutato": "已拒絕",
+ "non concluso": "未完成",
+ "accettato (osservatore)": "已接受（觀察者）",
+ "la rete di questo dispositivo è cambiata": "此裝置的網路已改變"
 }

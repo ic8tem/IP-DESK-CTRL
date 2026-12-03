@@ -13,6 +13,11 @@ namespace IpDeskCtrl.Core
     {
         /// <summary>"touchpad" = il dito sposta il puntatore di quanto si muove; "diretto" = si clicca dove si tocca.</summary>
         public string Mode { get; set; } = "touchpad";
+        /// <summary>Il modo l'ha scelto l'utente: finché è false, sui tablet si parte da «diretto», sui telefoni da «touchpad».</summary>
+        public bool ModeChosen { get; set; }
+        /// <summary>Il modo in uso: quello scelto, oppure «diretto» sui tablet e «touchpad» sui telefoni.</summary>
+        [System.Text.Json.Serialization.JsonIgnore]
+        public bool IsDirect => ModeChosen || Mode == "diretto" ? Mode == "diretto" : Platform.IsTablet;
         public string Preset { get; set; } = "sofatap";
         /// <summary>Gesto → azione (chiavi in <see cref="TouchGestures"/>, valori in <see cref="TouchActions"/>).</summary>
         public Dictionary<string, string> Map { get; set; } = TouchPresets.Get("sofatap");

@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Zema (lēni savienojumi)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "šim datoram ir cita atslēga nekā iepriekš: kāds varētu uzdoties par to, savienojums pārtraukts",
  "troppe richieste: riprova tra qualche minuto": "pārāk daudz pieprasījumu: mēģiniet vēlreiz pēc dažām minūtēm",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Vilkšana no attālā datora: nometiet uz darbvirsmas vai mapē, faili nonāks tur…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Vilkšana no attālā datora: nometiet uz darbvirsmas vai mapē, faili nonāks tur…",
+ "Accessi a questo PC": "Piekļuves šim datoram",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Kas pieslēdzās datoram, kad, cik ilgi un no kurienes, un kurš tika noraidīts (pēdējais gads).",
+ "Cerca per numero, nome o esito": "Meklēt pēc numura, vārda vai iznākuma",
+ "Solo i rifiutati": "Tikai noraidītie",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Vēl nav reģistrētu piekļuvju. No šīs versijas katrs savienojums ar šo datoru tiek atzīmēts šeit.",
+ "Nessun accesso corrisponde alla ricerca.": "Neviena piekļuve neatbilst meklēšanai.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} pieņemtas piekļuves (kopā {1}), {2} noraidītas, no {3} dažādiem datoriem.",
+ "Apri il file": "Atvērt failu",
+ "accettato": "pieņemts",
+ "rifiutato": "noraidīts",
+ "non concluso": "nav pabeigts",
+ "accettato (osservatore)": "pieņemts (novērotājs)",
+ "la rete di questo dispositivo è cambiata": "šīs ierīces tīkls ir mainījies"
 }

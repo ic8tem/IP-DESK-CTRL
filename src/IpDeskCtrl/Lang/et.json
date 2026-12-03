@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Madal (aeglased ühendused)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "sellel arvutil on teine võti kui varem: keegi võib end selle arvutina esitleda, ühendus katkestatud",
  "troppe richieste: riprova tra qualche minuto": "liiga palju päringuid: proovi mõne minuti pärast uuesti",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Lohistamine kaugarvutist: lase lahti töölaual või kaustas, failid jõuavad sinna…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Lohistamine kaugarvutist: lase lahti töölaual või kaustas, failid jõuavad sinna…",
+ "Accessi a questo PC": "Juurdepääsud sellele arvutile",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Kes sellega ühendus, millal, kui kaua ja kust, ning kes lükati tagasi (viimane aasta).",
+ "Cerca per numero, nome o esito": "Otsi numbri, nime või tulemuse järgi",
+ "Solo i rifiutati": "Ainult tagasi lükatud",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Juurdepääse pole veel. Sellest versioonist alates märgitakse siia iga ühendus selle arvutiga.",
+ "Nessun accesso corrisponde alla ricerca.": "Ükski juurdepääs ei vasta otsingule.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} lubatud juurdepääsu (kokku {1}), {2} tagasi lükatud, {3} erinevast arvutist.",
+ "Apri il file": "Ava fail",
+ "accettato": "lubatud",
+ "rifiutato": "tagasi lükatud",
+ "non concluso": "lõpetamata",
+ "accettato (osservatore)": "lubatud (vaatleja)",
+ "la rete di questo dispositivo è cambiata": "selle seadme võrk muutus"
 }

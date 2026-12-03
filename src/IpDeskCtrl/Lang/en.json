@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Low (slow connections)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "that PC has a different key from previous times: it may be someone impersonating it, connection stopped",
  "troppe richieste: riprova tra qualche minuto": "too many requests: try again in a few minutes",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dragging from the remote PC: drop it on the Desktop or in a folder, the files will land there…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dragging from the remote PC: drop it on the Desktop or in a folder, the files will land there…",
+ "Accessi a questo PC": "Access to this PC",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Who connected to this PC, when, for how long and from where, and who was refused (last year).",
+ "Cerca per numero, nome o esito": "Search by number, name or outcome",
+ "Solo i rifiutati": "Refused only",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "No access recorded yet. From this version on, every connection to this PC is noted here.",
+ "Nessun accesso corrisponde alla ricerca.": "No access matches the search.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} accepted accesses ({1} in total), {2} refused, from {3} different PCs.",
+ "Apri il file": "Open the file",
+ "accettato": "accepted",
+ "rifiutato": "refused",
+ "non concluso": "not completed",
+ "accettato (osservatore)": "accepted (observer)",
+ "la rete di questo dispositivo è cambiata": "this device's network changed"
 }

@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "נמוכה (חיבורים איטיים)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "למחשב הזה יש מפתח שונה מבפעמים הקודמות: ייתכן שמישהו מתחזה אליו, החיבור נותק",
  "troppe richieste: riprova tra qualche minuto": "יותר מדי בקשות: נסה שוב בעוד כמה דקות",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "גרירה מהמחשב המרוחק: שחרר על שולחן העבודה או בתיקייה, הקבצים יגיעו לשם…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "גרירה מהמחשב המרוחק: שחרר על שולחן העבודה או בתיקייה, הקבצים יגיעו לשם…",
+ "Accessi a questo PC": "גישות למחשב זה",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "מי התחבר למחשב זה, מתי, לכמה זמן וממקום, ומי נדחה (השנה האחרונה).",
+ "Cerca per numero, nome o esito": "חיפוש לפי מספר, שם או תוצאה",
+ "Solo i rifiutati": "נדחו בלבד",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "עדיין אין גישות רשומות. מגרסה זו כל חיבור למחשב זה נרשם כאן.",
+ "Nessun accesso corrisponde alla ricerca.": "אין גישה שתואמת לחיפוש.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} גישות שהתקבלו ({1} בסך הכול), {2} נדחו, מ-{3} מחשבים שונים.",
+ "Apri il file": "פתח את הקובץ",
+ "accettato": "התקבל",
+ "rifiutato": "נדחה",
+ "non concluso": "לא הושלם",
+ "accettato (osservatore)": "התקבל (צופה)",
+ "la rete di questo dispositivo è cambiata": "הרשת של המכשיר הזה השתנתה"
 }

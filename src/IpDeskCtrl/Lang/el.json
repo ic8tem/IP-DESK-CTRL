@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Χαμηλή (αργές συνδέσεις)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "αυτός ο υπολογιστής έχει διαφορετικό κλειδί από άλλες φορές: ίσως κάποιος προσποιείται ότι είναι αυτός, η σύνδεση διακόπηκε",
  "troppe richieste: riprova tra qualche minuto": "πάρα πολλά αιτήματα: δοκιμάστε ξανά σε λίγα λεπτά",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Μεταφορά από τον απομακρυσμένο υπολογιστή: αφήστε το στην Επιφάνεια εργασίας ή σε φάκελο, τα αρχεία θα έρθουν εκεί…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Μεταφορά από τον απομακρυσμένο υπολογιστή: αφήστε το στην Επιφάνεια εργασίας ή σε φάκελο, τα αρχεία θα έρθουν εκεί…",
+ "Accessi a questo PC": "Προσβάσεις σε αυτόν τον υπολογιστή",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Ποιος συνδέθηκε σε αυτόν τον υπολογιστή, πότε, για πόσο και από πού, και ποιος απορρίφθηκε (τελευταίο έτος).",
+ "Cerca per numero, nome o esito": "Αναζήτηση με αριθμό, όνομα ή αποτέλεσμα",
+ "Solo i rifiutati": "Μόνο οι απορριφθέντες",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Δεν έχουν καταγραφεί ακόμη προσβάσεις. Από αυτή την έκδοση κάθε σύνδεση σε αυτόν τον υπολογιστή σημειώνεται εδώ.",
+ "Nessun accesso corrisponde alla ricerca.": "Καμία πρόσβαση δεν ταιριάζει με την αναζήτηση.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} αποδεκτές προσβάσεις ({1} συνολικά), {2} απορρίφθηκαν, από {3} διαφορετικούς υπολογιστές.",
+ "Apri il file": "Άνοιγμα αρχείου",
+ "accettato": "αποδεκτό",
+ "rifiutato": "απορρίφθηκε",
+ "non concluso": "μη ολοκληρωμένο",
+ "accettato (osservatore)": "αποδεκτό (παρατηρητής)",
+ "la rete di questo dispositivo è cambiata": "το δίκτυο αυτής της συσκευής άλλαξε"
 }

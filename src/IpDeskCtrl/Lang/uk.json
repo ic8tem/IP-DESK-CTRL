@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Низька (повільні з'єднання)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "цей ПК має інший ключ, ніж раніше: можливо, хтось видає себе за нього, з'єднання перервано",
  "troppe richieste: riprova tra qualche minuto": "забагато запитів: спробуйте ще раз за кілька хвилин",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Перетягування з віддаленого ПК: відпустіть на робочому столі або в папці, файли опиняться там…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Перетягування з віддаленого ПК: відпустіть на робочому столі або в папці, файли опиняться там…",
+ "Accessi a questo PC": "Доступи до цього ПК",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Хто підключався до цього ПК, коли, як довго і звідки, і кому відмовили (останній рік).",
+ "Cerca per numero, nome o esito": "Пошук за номером, іменем або результатом",
+ "Solo i rifiutati": "Лише відхилені",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Доступів поки немає. Починаючи з цієї версії, кожне підключення до цього ПК записується тут.",
+ "Nessun accesso corrisponde alla ricerca.": "Жоден доступ не відповідає пошуку.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} прийнятих доступів (загалом {1}), {2} відхилено, з {3} різних ПК.",
+ "Apri il file": "Відкрити файл",
+ "accettato": "прийнято",
+ "rifiutato": "відхилено",
+ "non concluso": "не завершено",
+ "accettato (osservatore)": "прийнято (спостерігач)",
+ "la rete di questo dispositivo è cambiata": "мережа цього пристрою змінилася"
 }

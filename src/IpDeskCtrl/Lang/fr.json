@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Basse (connexions lentes)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "ce PC a une clé différente des fois précédentes : quelqu'un se fait peut-être passer pour lui, connexion interrompue",
  "troppe richieste: riprova tra qualche minuto": "trop de demandes : réessayez dans quelques minutes",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Glisser depuis le PC distant : déposez-le sur le Bureau ou dans un dossier, les fichiers y arriveront…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Glisser depuis le PC distant : déposez-le sur le Bureau ou dans un dossier, les fichiers y arriveront…",
+ "Accessi a questo PC": "Accès à ce PC",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Qui s'est connecté à ce PC, quand, combien de temps et d'où, et qui a été refusé (dernière année).",
+ "Cerca per numero, nome o esito": "Rechercher par numéro, nom ou résultat",
+ "Solo i rifiutati": "Refusés seulement",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Aucun accès enregistré pour l'instant. À partir de cette version, chaque connexion à ce PC est notée ici.",
+ "Nessun accesso corrisponde alla ricerca.": "Aucun accès ne correspond à la recherche.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} accès acceptés ({1} au total), {2} refusés, depuis {3} PC différents.",
+ "Apri il file": "Ouvrir le fichier",
+ "accettato": "accepté",
+ "rifiutato": "refusé",
+ "non concluso": "non abouti",
+ "accettato (osservatore)": "accepté (observateur)",
+ "la rete di questo dispositivo è cambiata": "le réseau de cet appareil a changé"
 }

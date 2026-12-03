@@ -29,6 +29,8 @@ namespace IpDeskCtrl.Android
         public static void Install(MainActivity a)
         {
             Platform.IsMobile = true;
+            try { Platform.IsTablet = (a.Resources?.Configuration?.SmallestScreenWidthDp ?? 0) >= 600; } catch { }
+            NetWatch.Start(a);
             Platform.DataFolder = Path.Combine(a.FilesDir!.AbsolutePath, "IP-DESK-CTRL");
             Platform.ReceiveFolder = Path.Combine((a.GetExternalFilesDir(null) ?? a.FilesDir!).AbsolutePath, "Ricevuti");
             Platform.Screen = () => new AndroidScreen();
@@ -564,6 +566,51 @@ namespace IpDeskCtrl.Android
             _q.CompleteAdding();
             try { _track?.Stop(); } catch { }
             try { _track?.Release(); } catch { }
+        }
+    }
+}
+
+
+namespace IpDeskCtrl.Android
+{
+    /// <summary>
+    /// Avvisa quando cambia la rete in uso (Wi-Fi ↔ dati mobili, un'altra rete Wi-Fi): i collegamenti aperti sulla rete
+    /// di prima di solito restano appesi finché non scadono, così invece il visore se ne accorge subito e si ricollega.
+    /// </summary>
+    internal sealed class NetWatch : global::Android.Net.ConnectivityManager.NetworkCallback
+    {
+        private static NetWatch? _cb;
+        private string? _current;
+
+        public static void Start(global::Android.Content.Context c)
+        {
+            if (_cb != null || !OperatingSystem.IsAndroidVersionAtLeast(24)) return;
+            try
+            {
+                var cm = (global::Android.Net.ConnectivityManager?)c.ApplicationContext!.GetSystemService(global::Android.Content.Context.ConnectivityService);
+                if (cm == null) return;
+                _cb = new NetWatch();
+                cm.RegisterDefaultNetworkCallback(_cb);
+            }
+            catch (Exception ex) { IpDeskCtrl.Core.ErrorLog.Write("NetWatch: " + ex); }
+        }
+
+        public override void OnAvailable(global::Android.Net.Network network)
+        {
+            base.OnAvailable(network);
+            string id = network.ToString();
+            if (_current != null && _current != id)
+            {
+                IpDeskCtrl.Core.SessionLog.Write("RETE cambiata sul telefono: controllo i collegamenti aperti");
+                IpDeskCtrl.Core.Platform.RaiseNetworkChanged();
+            }
+            _current = id;
+        }
+
+        public override void OnLost(global::Android.Net.Network network)
+        {
+            base.OnLost(network);
+            if (_current == network.ToString()) { _current = "-"; IpDeskCtrl.Core.Platform.RaiseNetworkChanged(); }
         }
     }
 }

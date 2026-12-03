@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "منخفضة (اتصالات بطيئة)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "هذا الحاسوب لديه مفتاح مختلف عن المرات السابقة: قد يكون هناك من ينتحل صفته، تم قطع الاتصال",
  "troppe richieste: riprova tra qualche minuto": "طلبات كثيرة جدًا: أعد المحاولة بعد بضع دقائق",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "سحب من الحاسوب البعيد: أفلته على سطح المكتب أو في مجلد، وستصل الملفات إلى هناك…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "سحب من الحاسوب البعيد: أفلته على سطح المكتب أو في مجلد، وستصل الملفات إلى هناك…",
+ "Accessi a questo PC": "الوصول إلى هذا الحاسوب",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "من اتصل بهذا الحاسوب، ومتى، ولكم من الوقت، ومن أين، ومن رُفض (آخر سنة).",
+ "Cerca per numero, nome o esito": "البحث بالرقم أو الاسم أو النتيجة",
+ "Solo i rifiutati": "المرفوضة فقط",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "لا يوجد وصول مسجّل بعد. ابتداءً من هذا الإصدار يُسجَّل هنا كل اتصال بهذا الحاسوب.",
+ "Nessun accesso corrisponde alla ricerca.": "لا يوجد وصول يطابق البحث.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} وصول مقبول ({1} إجمالاً)، {2} مرفوض، من {3} حواسيب مختلفة.",
+ "Apri il file": "فتح الملف",
+ "accettato": "مقبول",
+ "rifiutato": "مرفوض",
+ "non concluso": "غير مكتمل",
+ "accettato (osservatore)": "مقبول (مراقب)",
+ "la rete di questo dispositivo è cambiata": "تغيّرت شبكة هذا الجهاز"
 }

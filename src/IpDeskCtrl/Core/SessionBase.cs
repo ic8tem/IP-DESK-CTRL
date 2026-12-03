@@ -70,6 +70,24 @@ namespace IpDeskCtrl.Core
 
         protected void Send(byte[] msg) => _ = SendAsync(msg);
 
+        /// <summary>Ultimo messaggio arrivato dall'altro PC (qualsiasi tipo).</summary>
+        public DateTime LastReceivedAt { get; private set; } = DateTime.UtcNow;
+
+        /// <summary>
+        /// La rete di questo dispositivo è cambiata: si manda un ping e, se entro qualche secondo dall'altro PC non arriva
+        /// più niente, il collegamento si considera caduto (così parte subito il ricollegamento invece di aspettare i timeout).
+        /// </summary>
+        public async Task CheckAfterNetworkChangeAsync()
+        {
+            if (IsClosed) return;
+            var since = DateTime.UtcNow;
+            Send(new MsgWriter(Msg.Ping).I64(DateTime.UtcNow.Ticks).Build());
+            try { await Task.Delay(4000, Cts.Token); } catch { return; }
+            if (IsClosed || LastReceivedAt > since) return;
+            Dropped = true;
+            Close(L.T("la rete di questo dispositivo è cambiata"));
+        }
+
         /// <summary>Ciclo di ricezione; finisce quando il collegamento si chiude.</summary>
         protected async Task ReceiveLoopAsync()
         {
@@ -81,6 +99,7 @@ namespace IpDeskCtrl.Core
                 {
                     byte[]? m = await Link.ReceiveAsync(Cts.Token);
                     if (m == null || m.Length == 0) break;
+                    LastReceivedAt = DateTime.UtcNow;
                     var r = new MsgReader(m);
                     switch (r.Type)
                     {
@@ -128,6 +147,7 @@ namespace IpDeskCtrl.Core
                 Link.SendAsync(new MsgWriter(Msg.Bye).Str(reason).Build(), t.Token).Wait(1000);
             }
             catch { }
+            CloseReason = reason;
             Cts.Cancel();
             AbortTransfers();
             try { OnClosing(); } catch (Exception ex) { ErrorLog.Write(ex.ToString()); }
@@ -137,6 +157,9 @@ namespace IpDeskCtrl.Core
             SessionLog.Write($"SESSIONE fine con {Identity.Format(PeerNumber)}: {reason}");
             Closed?.Invoke(reason);
         }
+
+        /// <summary>Il motivo della chiusura, già pronto quando si chiama OnClosing.</summary>
+        protected string CloseReason { get; private set; } = "";
 
         protected virtual void OnClosing() { }
 

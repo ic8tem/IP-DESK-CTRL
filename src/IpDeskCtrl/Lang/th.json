@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "ต่ำ (การเชื่อมต่อช้า)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "พีซีเครื่องนั้นมีคีย์ต่างจากครั้งก่อน: อาจมีคนแอบอ้างเป็นเครื่องนั้น ยกเลิกการเชื่อมต่อแล้ว",
  "troppe richieste: riprova tra qualche minuto": "คำขอมากเกินไป: ลองใหม่ในอีกไม่กี่นาที",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "ลากจากพีซีระยะไกล: วางบนเดสก์ท็อปหรือในโฟลเดอร์ ไฟล์จะไปอยู่ที่นั่น…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "ลากจากพีซีระยะไกล: วางบนเดสก์ท็อปหรือในโฟลเดอร์ ไฟล์จะไปอยู่ที่นั่น…",
+ "Accessi a questo PC": "การเข้าถึงพีซีเครื่องนี้",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "ใครเชื่อมต่อพีซีเครื่องนี้ เมื่อไร นานเท่าไร และจากที่ใด และใครถูกปฏิเสธ (ปีล่าสุด)",
+ "Cerca per numero, nome o esito": "ค้นหาตามหมายเลข ชื่อ หรือผลลัพธ์",
+ "Solo i rifiutati": "เฉพาะที่ถูกปฏิเสธ",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "ยังไม่มีการเข้าถึงที่บันทึกไว้ ตั้งแต่เวอร์ชันนี้ทุกการเชื่อมต่อกับพีซีเครื่องนี้จะถูกบันทึกที่นี่",
+ "Nessun accesso corrisponde alla ricerca.": "ไม่มีการเข้าถึงที่ตรงกับการค้นหา",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "ยอมรับ {0} ครั้ง (รวม {1}) ปฏิเสธ {2} ครั้ง จากพีซี {3} เครื่อง",
+ "Apri il file": "เปิดไฟล์",
+ "accettato": "ยอมรับแล้ว",
+ "rifiutato": "ถูกปฏิเสธ",
+ "non concluso": "ไม่เสร็จสิ้น",
+ "accettato (osservatore)": "ยอมรับแล้ว (ผู้สังเกต)",
+ "la rete di questo dispositivo è cambiata": "เครือข่ายของอุปกรณ์นี้เปลี่ยนไป"
 }

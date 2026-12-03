@@ -208,7 +208,7 @@ namespace IpDeskCtrl.UI
         {
             base.OnAttachedToVisualTree(e);
             // telefono o tablet che guarda un altro PC: lo schermo non si spegne (in standby il collegamento cade)
-            if (!_awake) { _awake = true; Platform.KeepAwake?.Invoke(true); }
+            if (!_awake) { _awake = true; Platform.KeepAwake?.Invoke(true); Platform.NetworkChanged += OnNetworkChanged; }
             var top = TopLevel.GetTopLevel(this);
             if (top != null && !Platform.IsMobile)
                 Dispatcher.UIThread.Post(() => NativeDrop.Attach(top, (paths, pt) => OnNativeDrop(paths, pt)), DispatcherPriority.Background);
@@ -219,8 +219,15 @@ namespace IpDeskCtrl.UI
         protected override void OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
         {
             base.OnDetachedFromVisualTree(e);
-            if (_awake) { _awake = false; Platform.KeepAwake?.Invoke(false); }
+            if (_awake) { _awake = false; Platform.KeepAwake?.Invoke(false); Platform.NetworkChanged -= OnNetworkChanged; }
         }
+
+        /// <summary>Cambio di rete (telefono da Wi-Fi a dati mobili e simili): se il collegamento non risponde più, si ricollega subito.</summary>
+        private void OnNetworkChanged() => Dispatcher.UIThread.Post(() =>
+        {
+            var s = _session;
+            if (s != null && s.State == AcceptState.Accepted) _ = s.CheckAfterNetworkChangeAsync();
+        });
 
         private Control Build()
         {
@@ -1783,7 +1790,7 @@ namespace IpDeskCtrl.UI
                     string verWarn = AppVersion.Compare(s.PeerVersion);
                     if (!s.InputAllowed) ShowNote(L.T("L'altro PC ha concesso solo la visione: mouse, tastiera e file non arrivano."));
                     else if (verWarn.Length > 0) ShowNote(verWarn);
-                    else if (Platform.IsMobile) ShowNote(_peer.S.TouchInput.Mode == "diretto"
+                    else if (Platform.IsMobile) ShowNote(_peer.S.TouchInput.IsDirect
                         ? L.T("Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante ✋.")
                         : L.T("Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante ✋; due dita allargate = zoom."));
                     break;

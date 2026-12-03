@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Laag (stadige verbindings)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "daardie rekenaar het 'n ander sleutel as voorheen: dalk gee iemand voor dat hy dit is, verbinding gestaak",
  "troppe richieste: riprova tra qualche minuto": "te veel versoeke: probeer oor 'n paar minute weer",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Sleep van die afgeleë rekenaar: los dit op die Werkskerm of in 'n vouer, die lêers kom daar aan…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Sleep van die afgeleë rekenaar: los dit op die Werkskerm of in 'n vouer, die lêers kom daar aan…",
+ "Accessi a questo PC": "Toegang tot hierdie rekenaar",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Wie aan hierdie rekenaar gekoppel het, wanneer, hoe lank en vanwaar, en wie geweier is (laaste jaar).",
+ "Cerca per numero, nome o esito": "Soek volgens nommer, naam of uitslag",
+ "Solo i rifiutati": "Slegs geweier",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Nog geen toegang aangeteken nie. Vanaf hierdie weergawe word elke verbinding met hierdie rekenaar hier aangeteken.",
+ "Nessun accesso corrisponde alla ricerca.": "Geen toegang pas by die soektog nie.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} aanvaarde toegange ({1} altesaam), {2} geweier, vanaf {3} verskillende rekenaars.",
+ "Apri il file": "Maak die lêer oop",
+ "accettato": "aanvaar",
+ "rifiutato": "geweier",
+ "non concluso": "nie voltooi nie",
+ "accettato (osservatore)": "aanvaar (waarnemer)",
+ "la rete di questo dispositivo è cambiata": "hierdie toestel se netwerk het verander"
 }

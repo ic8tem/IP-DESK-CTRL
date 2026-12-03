@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Düşük (yavaş bağlantılar)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "bu bilgisayarın anahtarı önceki seferlerden farklı: biri onun kılığına girmiş olabilir, bağlantı kesildi",
  "troppe richieste: riprova tra qualche minuto": "çok fazla istek: birkaç dakika sonra yeniden deneyin",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Uzak bilgisayardan sürükleme: Masaüstüne veya bir klasöre bırakın, dosyalar oraya gelir…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Uzak bilgisayardan sürükleme: Masaüstüne veya bir klasöre bırakın, dosyalar oraya gelir…",
+ "Accessi a questo PC": "Bu bilgisayara erişimler",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Bu bilgisayara kim, ne zaman, ne kadar süreyle ve nereden bağlandı, kim reddedildi (son bir yıl).",
+ "Cerca per numero, nome o esito": "Numara, ad veya sonuca göre ara",
+ "Solo i rifiutati": "Yalnızca reddedilenler",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Henüz kayıtlı erişim yok. Bu sürümden itibaren bu bilgisayara her bağlantı buraya not edilir.",
+ "Nessun accesso corrisponde alla ricerca.": "Aramaya uyan erişim yok.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} kabul edilen erişim (toplam {1}), {2} reddedilen, {3} farklı bilgisayardan.",
+ "Apri il file": "Dosyayı aç",
+ "accettato": "kabul edildi",
+ "rifiutato": "reddedildi",
+ "non concluso": "tamamlanmadı",
+ "accettato (osservatore)": "kabul edildi (gözlemci)",
+ "la rete di questo dispositivo è cambiata": "bu cihazın ağı değişti"
 }

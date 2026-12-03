@@ -454,7 +454,7 @@ namespace IpDeskCtrl.UI
         // zoom con due dita (solo con «Adatta»): fattore e angolo in alto a sinistra dell'immagine ingrandita
         private double _pinch = 1, _zx, _zy;
 
-        private bool Direct => Touch.Mode == "diretto";
+        private bool Direct => Touch.IsDirect;
         private double ViewScale => Dest().Width / Math.Max(1, _w);
 
         /// <summary>Riporta l'immagine intera (fine dello zoom con due dita).</summary>

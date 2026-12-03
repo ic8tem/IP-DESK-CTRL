@@ -177,6 +177,7 @@ namespace IpDeskCtrl.Core
                 if (d.AlwaysAllow && !entry.AllowUnattended) { entry.AllowUnattended = true; P.S.Save(); }
                 if (d.AlwaysAllow) P.S.SetTrusted(PeerNumber, keyHex, true);
                 _accepted = true;
+                _acceptedAt = DateTime.UtcNow;
                 await SendAsync(new MsgWriter(Msg.Accept).U8((byte)AcceptState.Accepted).Str(_allowInput ? "" : L.T("solo visione")).Build());
                 Activated?.Invoke();
                 if (Observer) Note(L.F("Su questo PC c'è anche {0}: mouse e tastiera li usate insieme.", Identity.Format(ControllerNumber)));
@@ -248,8 +249,14 @@ namespace IpDeskCtrl.Core
             return PwResult.Cancel;
         }
 
+        private DateTime _acceptedAt;
+        private bool _refused;
+        private readonly DateTime _arrivedAt = DateTime.UtcNow;
+
         private async Task Refuse(AcceptState s, string why)
         {
+            _refused = true;
+            try { AccessLog.Add(new AccessLog.Entry(_arrivedAt, DateTime.UtcNow, PeerNumber, PeerName, PeerOs, "rifiutato", 0, Route, why)); } catch { }
             await SendAsync(new MsgWriter(Msg.Accept).U8((byte)s).Str(why).Build());
             await Task.Delay(300);
             Close(why);
@@ -1008,6 +1015,16 @@ namespace IpDeskCtrl.Core
 
         protected override void OnClosing()
         {
+            try
+            {
+                var now = DateTime.UtcNow;
+                if (_acceptedAt != default)
+                    AccessLog.Add(new AccessLog.Entry(_acceptedAt, now, PeerNumber, PeerName, PeerOs, Observer ? "accettato (osservatore)" : "accettato",
+                        (int)(now - _acceptedAt).TotalSeconds, Route, CloseReason));
+                else if (!_refused && PeerNumber.Length > 0)
+                    AccessLog.Add(new AccessLog.Entry(_arrivedAt, now, PeerNumber, PeerName, PeerOs, "non concluso", 0, Route, CloseReason));
+            }
+            catch { }
             _accepted = false;
             if (_input != null) { _pressed.ReleaseAll(_input); _input.Dispose(); }
             _audio?.Dispose();

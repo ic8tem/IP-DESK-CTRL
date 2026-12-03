@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Низкое (медленные соединения)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "у этого ПК другой ключ, чем раньше: возможно, кто-то выдаёт себя за него, соединение прервано",
  "troppe richieste: riprova tra qualche minuto": "слишком много запросов: повторите через несколько минут",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Перетаскивание с удалённого ПК: отпустите на рабочем столе или в папке, файлы окажутся там…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Перетаскивание с удалённого ПК: отпустите на рабочем столе или в папке, файлы окажутся там…",
+ "Accessi a questo PC": "Доступы к этому ПК",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Кто подключался к этому ПК, когда, как долго и откуда, и кому было отказано (последний год).",
+ "Cerca per numero, nome o esito": "Поиск по номеру, имени или результату",
+ "Solo i rifiutati": "Только отклонённые",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Доступов пока нет. Начиная с этой версии, каждое подключение к этому ПК записывается здесь.",
+ "Nessun accesso corrisponde alla ricerca.": "Ни один доступ не соответствует поиску.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} принятых доступов (всего {1}), {2} отклонено, с {3} разных ПК.",
+ "Apri il file": "Открыть файл",
+ "accettato": "принят",
+ "rifiutato": "отклонён",
+ "non concluso": "не завершён",
+ "accettato (osservatore)": "принят (наблюдатель)",
+ "la rete di questo dispositivo è cambiata": "сеть этого устройства изменилась"
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.IO;
 using System.Reflection;
 using Avalonia;
@@ -128,6 +129,54 @@ namespace IpDeskCtrl.UI
                 text,
                 Ui.Row(10, log, share, support, close));
             var h = Shell.Current.ShowDialog(L.T("Informazioni e licenze"), content, 640, false);
+            close.Click += (_, _) => h.Close();
+        }
+
+        /// <summary>Registro degli accessi a questo PC (accessi.csv), dal più recente, con filtro e totali.</summary>
+        public static void Accesses()
+        {
+            var all = AccessLog.Read();
+            var filter = new TextBox { Watermark = "🔍 " + L.T("Cerca per numero, nome o esito") };
+            var only = new CheckBox { Content = L.T("Solo i rifiutati") };
+            var list = new StackPanel { Spacing = 4 };
+            var sum = Ui.Sub("", 12);
+            static string Dur(int s) => s >= 3600 ? $"{s / 3600} h {s % 3600 / 60:00} min" : s >= 60 ? $"{s / 60} min {s % 60:00} s" : $"{s} s";
+            void Fill()
+            {
+                list.Children.Clear();
+                string q = (filter.Text ?? "").Trim(), qd = Identity.Clean(q);
+                var shown = all.Where(e => (!only.IsChecked.GetValueOrDefault() || e.Outcome == "rifiutato")
+                    && (q.Length == 0 || e.Name.Contains(q, StringComparison.OrdinalIgnoreCase) || e.Outcome.Contains(q, StringComparison.OrdinalIgnoreCase)
+                        || e.Note.Contains(q, StringComparison.OrdinalIgnoreCase) || (qd.Length > 0 && e.Number.Contains(qd)))).Take(500).ToList();
+                foreach (var e in shown)
+                {
+                    bool ok = e.Outcome.StartsWith("accettato");
+                    string who = Identity.Format(e.Number) + (e.Name.Length > 0 ? "  ·  " + e.Name : "") + (e.Os.Length > 0 ? "  ·  " + e.Os : "");
+                    string when = e.Start.ToLocalTime().ToString("dd/MM/yyyy HH:mm") + (ok ? "  →  " + e.End.ToLocalTime().ToString("HH:mm") + "  (" + Dur(e.Seconds) + ")" : "");
+                    string what = L.T(e.Outcome) + (e.Route.Length > 0 ? "  ·  " + e.Route : "") + (e.Note.Length > 0 ? "  ·  " + e.Note : "");
+                    list.Children.Add(new Border
+                    {
+                        Padding = new Thickness(8, 5), CornerRadius = new CornerRadius(6),
+                        Background = new SolidColorBrush(ok ? Color.FromArgb(28, 60, 180, 90) : Color.FromArgb(34, 220, 60, 60)),
+                        Child = Ui.Col(1, new TextBlock { Text = (ok ? "✔ " : "✖ ") + who, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
+                            Ui.Sub(when, 12), Ui.Sub(what, 12)),
+                    });
+                }
+                if (shown.Count == 0) list.Children.Add(Ui.Sub(all.Count == 0 ? L.T("Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.") : L.T("Nessun accesso corrisponde alla ricerca.")));
+                int acc = all.Count(e => e.Outcome.StartsWith("accettato")), rej = all.Count(e => e.Outcome == "rifiutato");
+                long tot = all.Where(e => e.Outcome.StartsWith("accettato")).Sum(e => (long)e.Seconds);
+                sum.Text = L.F("{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.", acc, Dur((int)Math.Min(int.MaxValue, tot)), rej, all.Select(e => e.Number).Distinct().Count());
+            }
+            filter.TextChanged += (_, _) => Fill();
+            only.IsCheckedChanged += (_, _) => Fill();
+            Fill();
+            var open = Ui.Btn(L.T("Apri il file"));
+            open.IsVisible = !Platform.IsMobile;
+            open.Click += (_, _) => MainView.OpenPath(AccessLog.FilePath);
+            var close = Ui.Btn(L.T("Chiudi"), true);
+            var content = Ui.Col(8, Ui.H1(L.T("Accessi a questo PC")), sum, Ui.Row(10, filter, only),
+                new ScrollViewer { Content = list, MaxHeight = 460 }, Ui.Row(10, open, close));
+            var h = Shell.Current.ShowDialog(L.T("Accessi a questo PC"), content, 680, false);
             close.Click += (_, _) => h.Close();
         }
 

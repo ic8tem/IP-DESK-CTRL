@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "낮음(느린 연결)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "이 PC의 키가 이전과 다릅니다: 누군가 이 PC를 사칭하고 있을 수 있어 연결을 중단했습니다",
  "troppe richieste: riprova tra qualche minuto": "요청이 너무 많습니다: 몇 분 후에 다시 시도하세요",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "원격 PC에서 끌어오기: 바탕 화면이나 폴더에 놓으면 파일이 그곳으로 갑니다…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "원격 PC에서 끌어오기: 바탕 화면이나 폴더에 놓으면 파일이 그곳으로 갑니다…",
+ "Accessi a questo PC": "이 PC 접속 기록",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "누가 언제, 얼마 동안, 어디에서 이 PC에 접속했는지, 누가 거부되었는지 (최근 1년).",
+ "Cerca per numero, nome o esito": "번호, 이름 또는 결과로 검색",
+ "Solo i rifiutati": "거부된 것만",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "아직 기록된 접속이 없습니다. 이 버전부터 이 PC에 대한 모든 연결이 여기에 기록됩니다.",
+ "Nessun accesso corrisponde alla ricerca.": "검색과 일치하는 접속이 없습니다.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "승인 {0}건(총 {1}), 거부 {2}건, 서로 다른 PC {3}대에서.",
+ "Apri il file": "파일 열기",
+ "accettato": "승인됨",
+ "rifiutato": "거부됨",
+ "non concluso": "완료되지 않음",
+ "accettato (osservatore)": "승인됨(관찰자)",
+ "la rete di questo dispositivo è cambiata": "이 기기의 네트워크가 바뀌었습니다"
 }

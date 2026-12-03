@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Scăzută (conexiuni lente)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "acel PC are o cheie diferită față de alte dăți: poate fi cineva care se dă drept el, conexiune întreruptă",
  "troppe richieste: riprova tra qualche minuto": "prea multe cereri: reîncercați peste câteva minute",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Tragere de pe PC-ul la distanță: lăsați-l pe Desktop sau într-un dosar, fișierele ajung acolo…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Tragere de pe PC-ul la distanță: lăsați-l pe Desktop sau într-un dosar, fișierele ajung acolo…",
+ "Accessi a questo PC": "Accese la acest PC",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Cine s-a conectat la acest PC, când, cât timp și de unde, și cine a fost refuzat (ultimul an).",
+ "Cerca per numero, nome o esito": "Caută după număr, nume sau rezultat",
+ "Solo i rifiutati": "Doar refuzații",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Încă nu există accese înregistrate. De la această versiune, fiecare conexiune la acest PC este notată aici.",
+ "Nessun accesso corrisponde alla ricerca.": "Niciun acces nu corespunde căutării.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} accese acceptate ({1} în total), {2} refuzate, de la {3} PC-uri diferite.",
+ "Apri il file": "Deschide fișierul",
+ "accettato": "acceptat",
+ "rifiutato": "refuzat",
+ "non concluso": "neîncheiat",
+ "accettato (osservatore)": "acceptat (observator)",
+ "la rete di questo dispositivo è cambiata": "rețeaua acestui dispozitiv s-a schimbat"
 }

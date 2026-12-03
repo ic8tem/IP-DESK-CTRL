@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "کم (سست کنکشن)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "اس پی سی کی کلید پچھلی بار سے مختلف ہے: ہو سکتا ہے کوئی اس کا روپ دھار رہا ہو، رابطہ منقطع",
  "troppe richieste: riprova tra qualche minuto": "بہت زیادہ درخواستیں: چند منٹ بعد دوبارہ کوشش کریں",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "ریموٹ پی سی سے گھسیٹنا: ڈیسک ٹاپ یا کسی فولڈر میں چھوڑیں، فائلیں وہیں پہنچ جائیں گی…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "ریموٹ پی سی سے گھسیٹنا: ڈیسک ٹاپ یا کسی فولڈر میں چھوڑیں، فائلیں وہیں پہنچ جائیں گی…",
+ "Accessi a questo PC": "اس پی سی تک رسائیاں",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "کس نے اس پی سی سے کب، کتنی دیر اور کہاں سے رابطہ کیا، اور کسے رد کیا گیا (پچھلا سال)۔",
+ "Cerca per numero, nome o esito": "نمبر، نام یا نتیجے سے تلاش کریں",
+ "Solo i rifiutati": "صرف رد شدہ",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "ابھی کوئی رسائی درج نہیں۔ اس ورژن سے اس پی سی سے ہر رابطہ یہاں درج ہوتا ہے۔",
+ "Nessun accesso corrisponde alla ricerca.": "کوئی رسائی تلاش سے میل نہیں کھاتی۔",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} قبول شدہ رسائیاں (کل {1})، {2} رد، {3} مختلف پی سی سے۔",
+ "Apri il file": "فائل کھولیں",
+ "accettato": "قبول",
+ "rifiutato": "رد",
+ "non concluso": "مکمل نہیں",
+ "accettato (osservatore)": "قبول (مشاہد)",
+ "la rete di questo dispositivo è cambiata": "اس آلے کا نیٹ ورک بدل گیا"
 }

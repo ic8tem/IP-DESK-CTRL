@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Mababa (mabagal na koneksyon)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "iba ang susi ng PC na iyon kaysa dati: baka may nagpapanggap na siya, itinigil ang koneksyon",
  "troppe richieste: riprova tra qualche minuto": "napakaraming kahilingan: subukan ulit pagkalipas ng ilang minuto",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Pag-drag mula sa remote PC: bitawan sa Desktop o sa isang folder, doon mapupunta ang mga file…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Pag-drag mula sa remote PC: bitawan sa Desktop o sa isang folder, doon mapupunta ang mga file…",
+ "Accessi a questo PC": "Mga pag-access sa PC na ito",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Sino ang kumonekta sa PC na ito, kailan, gaano katagal at mula saan, at sino ang tinanggihan (nakaraang taon).",
+ "Cerca per numero, nome o esito": "Maghanap ayon sa numero, pangalan o resulta",
+ "Solo i rifiutati": "Mga tinanggihan lamang",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Wala pang naitalang pag-access. Mula sa bersyong ito, bawat koneksyon sa PC na ito ay itinatala rito.",
+ "Nessun accesso corrisponde alla ricerca.": "Walang pag-access na tumutugma sa paghahanap.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} tinanggap na pag-access ({1} kabuuan), {2} tinanggihan, mula sa {3} magkakaibang PC.",
+ "Apri il file": "Buksan ang file",
+ "accettato": "tinanggap",
+ "rifiutato": "tinanggihan",
+ "non concluso": "hindi natapos",
+ "accettato (osservatore)": "tinanggap (tagamasid)",
+ "la rete di questo dispositivo è cambiata": "nagbago ang network ng device na ito"
 }

@@ -14,6 +14,11 @@ namespace IpDeskCtrl.Core
     public static class Platform
     {
         public static bool IsMobile { get; set; }
+        /// <summary>Tablet (Android con lato corto da 600 dp in su): schermo grande, il tocco diretto è più comodo.</summary>
+        public static bool IsTablet { get; set; }
+        /// <summary>La rete del dispositivo è cambiata (Wi-Fi ↔ dati mobili, nuova rete): i collegamenti aperti vanno verificati.</summary>
+        public static event Action? NetworkChanged;
+        public static void RaiseNetworkChanged() { try { NetworkChanged?.Invoke(); } catch { } }
         public static string? DataFolder { get; set; }
         /// <summary>Cartella dove salvare i file ricevuti (null = Scaricati/IP-DESK-CTRL).</summary>
         public static string? ReceiveFolder { get; set; }

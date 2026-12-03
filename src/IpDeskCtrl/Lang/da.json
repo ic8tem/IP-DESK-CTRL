@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Lav (langsomme forbindelser)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "den pc har en anden nøgle end tidligere: nogen udgiver sig måske for at være den, forbindelsen afbrudt",
  "troppe richieste: riprova tra qualche minuto": "for mange anmodninger: prøv igen om et par minutter",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Træk fra fjern-pc'en: slip på skrivebordet eller i en mappe, filerne lander der…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Træk fra fjern-pc'en: slip på skrivebordet eller i en mappe, filerne lander der…",
+ "Accessi a questo PC": "Adgang til denne pc",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Hvem der har forbundet til pc'en, hvornår, hvor længe og hvorfra, og hvem der blev afvist (seneste år).",
+ "Cerca per numero, nome o esito": "Søg efter nummer, navn eller udfald",
+ "Solo i rifiutati": "Kun afviste",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Ingen adgang registreret endnu. Fra denne version noteres hver forbindelse til pc'en her.",
+ "Nessun accesso corrisponde alla ricerca.": "Ingen adgang matcher søgningen.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} godkendte adgange ({1} i alt), {2} afvist, fra {3} forskellige pc'er.",
+ "Apri il file": "Åbn filen",
+ "accettato": "godkendt",
+ "rifiutato": "afvist",
+ "non concluso": "ikke gennemført",
+ "accettato (osservatore)": "godkendt (observatør)",
+ "la rete di questo dispositivo è cambiata": "enhedens netværk er ændret"
 }

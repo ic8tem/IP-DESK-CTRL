@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Rendah (koneksi lambat)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "PC itu punya kunci yang berbeda dari sebelumnya: mungkin ada yang menyamar sebagai PC itu, koneksi dihentikan",
  "troppe richieste: riprova tra qualche minuto": "terlalu banyak permintaan: coba lagi beberapa menit lagi",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Menyeret dari PC jarak jauh: lepaskan di Desktop atau di folder, file akan sampai di sana…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Menyeret dari PC jarak jauh: lepaskan di Desktop atau di folder, file akan sampai di sana…",
+ "Accessi a questo PC": "Akses ke PC ini",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Siapa yang terhubung ke PC ini, kapan, berapa lama dan dari mana, serta siapa yang ditolak (setahun terakhir).",
+ "Cerca per numero, nome o esito": "Cari berdasarkan nomor, nama, atau hasil",
+ "Solo i rifiutati": "Hanya yang ditolak",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Belum ada akses yang tercatat. Mulai versi ini, setiap koneksi ke PC ini dicatat di sini.",
+ "Nessun accesso corrisponde alla ricerca.": "Tidak ada akses yang cocok dengan pencarian.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} akses diterima (total {1}), {2} ditolak, dari {3} PC berbeda.",
+ "Apri il file": "Buka file",
+ "accettato": "diterima",
+ "rifiutato": "ditolak",
+ "non concluso": "tidak selesai",
+ "accettato (osservatore)": "diterima (pengamat)",
+ "la rete di questo dispositivo è cambiata": "jaringan perangkat ini berubah"
 }

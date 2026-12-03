@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "निम्न (धीमे कनेक्शन)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "उस पीसी की कुंजी पिछली बार से अलग है: हो सकता है कोई उसका रूप धारण कर रहा हो, कनेक्शन रोका गया",
  "troppe richieste: riprova tra qualche minuto": "बहुत अधिक अनुरोध: कुछ मिनट बाद फिर कोशिश करें",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "रिमोट पीसी से खींचना: डेस्कटॉप या किसी फ़ोल्डर में छोड़ें, फ़ाइलें वहीं पहुँचेंगी…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "रिमोट पीसी से खींचना: डेस्कटॉप या किसी फ़ोल्डर में छोड़ें, फ़ाइलें वहीं पहुँचेंगी…",
+ "Accessi a questo PC": "इस पीसी तक पहुँच",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "किसने इस पीसी से कब, कितनी देर और कहाँ से कनेक्ट किया, और किसे अस्वीकार किया गया (पिछला वर्ष)।",
+ "Cerca per numero, nome o esito": "नंबर, नाम या परिणाम से खोजें",
+ "Solo i rifiutati": "केवल अस्वीकृत",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "अभी कोई पहुँच दर्ज नहीं। इस संस्करण से इस पीसी से हर कनेक्शन यहाँ दर्ज होता है।",
+ "Nessun accesso corrisponde alla ricerca.": "कोई पहुँच खोज से मेल नहीं खाती।",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} स्वीकृत पहुँच (कुल {1}), {2} अस्वीकृत, {3} अलग पीसी से।",
+ "Apri il file": "फ़ाइल खोलें",
+ "accettato": "स्वीकृत",
+ "rifiutato": "अस्वीकृत",
+ "non concluso": "पूरा नहीं",
+ "accettato (osservatore)": "स्वीकृत (पर्यवेक्षक)",
+ "la rete di questo dispositivo è cambiata": "इस डिवाइस का नेटवर्क बदल गया"
 }

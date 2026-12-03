@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "低（低速回線）",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "このPCの鍵が前回までと異なります。なりすましの可能性があるため、接続を中止しました",
  "troppe richieste: riprova tra qualche minuto": "リクエストが多すぎます。数分後にもう一度お試しください",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "リモートPCからドラッグ中：デスクトップかフォルダーにドロップすると、ファイルはそこに届きます…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "リモートPCからドラッグ中：デスクトップかフォルダーにドロップすると、ファイルはそこに届きます…",
+ "Accessi a questo PC": "このPCへのアクセス",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "誰がいつ、どれくらいの時間、どこからこのPCに接続したか、誰が拒否されたか（過去1年）。",
+ "Cerca per numero, nome o esito": "番号、名前、結果で検索",
+ "Solo i rifiutati": "拒否のみ",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "まだアクセスの記録はありません。このバージョンから、このPCへの接続はすべてここに記録されます。",
+ "Nessun accesso corrisponde alla ricerca.": "検索に一致するアクセスはありません。",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "承認 {0} 件（合計 {1}）、拒否 {2} 件、{3} 台のPCから。",
+ "Apri il file": "ファイルを開く",
+ "accettato": "承認",
+ "rifiutato": "拒否",
+ "non concluso": "未完了",
+ "accettato (osservatore)": "承認（オブザーバー）",
+ "la rete di questo dispositivo è cambiata": "このデバイスのネットワークが変わりました"
 }

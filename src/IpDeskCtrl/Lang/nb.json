@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Lav (trege forbindelser)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "den PC-en har en annen nøkkel enn tidligere: noen kan utgi seg for å være den, tilkoblingen avbrutt",
  "troppe richieste: riprova tra qualche minuto": "for mange forespørsler: prøv igjen om noen minutter",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dra fra den eksterne PC-en: slipp på skrivebordet eller i en mappe, filene havner der…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dra fra den eksterne PC-en: slipp på skrivebordet eller i en mappe, filene havner der…",
+ "Accessi a questo PC": "Tilgang til denne PC-en",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Hvem som koblet til PC-en, når, hvor lenge og hvorfra, og hvem som ble avvist (siste år).",
+ "Cerca per numero, nome o esito": "Søk etter nummer, navn eller utfall",
+ "Solo i rifiutati": "Bare avviste",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Ingen tilgang registrert ennå. Fra denne versjonen noteres hver tilkobling til PC-en her.",
+ "Nessun accesso corrisponde alla ricerca.": "Ingen tilgang samsvarer med søket.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} godtatte tilganger ({1} totalt), {2} avvist, fra {3} ulike PC-er.",
+ "Apri il file": "Åpne filen",
+ "accettato": "godtatt",
+ "rifiutato": "avvist",
+ "non concluso": "ikke fullført",
+ "accettato (osservatore)": "godtatt (observatør)",
+ "la rete di questo dispositivo è cambiata": "nettverket til denne enheten er endret"
 }

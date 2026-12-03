@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Žema (lėti ryšiai)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "šio kompiuterio raktas kitoks nei anksčiau: gali būti, kad kažkas apsimeta juo, ryšys nutrauktas",
  "troppe richieste: riprova tra qualche minuto": "per daug užklausų: bandykite po kelių minučių",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Vilkimas iš nuotolinio kompiuterio: numeskite darbalaukyje arba aplanke, failai atsiras ten…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Vilkimas iš nuotolinio kompiuterio: numeskite darbalaukyje arba aplanke, failai atsiras ten…",
+ "Accessi a questo PC": "Prisijungimai prie šio kompiuterio",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Kas jungėsi prie šio kompiuterio, kada, kiek laiko ir iš kur, ir kas buvo atmestas (paskutiniai metai).",
+ "Cerca per numero, nome o esito": "Ieškoti pagal numerį, vardą ar rezultatą",
+ "Solo i rifiutati": "Tik atmesti",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Prisijungimų dar nėra. Nuo šios versijos kiekvienas prisijungimas prie šio kompiuterio pažymimas čia.",
+ "Nessun accesso corrisponde alla ricerca.": "Joks prisijungimas neatitinka paieškos.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} priimti prisijungimai (iš viso {1}), {2} atmesti, iš {3} skirtingų kompiuterių.",
+ "Apri il file": "Atidaryti failą",
+ "accettato": "priimtas",
+ "rifiutato": "atmestas",
+ "non concluso": "nebaigtas",
+ "accettato (osservatore)": "priimtas (stebėtojas)",
+ "la rete di questo dispositivo è cambiata": "šio įrenginio tinklas pasikeitė"
 }

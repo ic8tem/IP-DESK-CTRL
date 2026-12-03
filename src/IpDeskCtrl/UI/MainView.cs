@@ -223,13 +223,17 @@ namespace IpDeskCtrl.UI
             var refresh = Ui.Btn(L.T("Aggiorna stato"));
             refresh.Click += (_, _) => _ = RefreshPresenceAsync();
             var hTitle = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { Ui.H2(L.T("COLLEGAMENTI PRECEDENTI")), Ui.Sub(Platform.IsMobile ? L.T("Pallino verde: il programma è aperto su quel PC.") : L.T("Pallino verde: il programma è aperto su quel PC. Doppio clic per collegarti."), 12) } };
+            var access = Ui.Btn(L.T("Accessi a questo PC"));
+            ToolTip.SetTip(access, L.T("Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno)."));
+            access.Click += (_, _) => Dialogs.Accesses();
             Control hHead;
-            if (Platform.IsMobile) hHead = Ui.Col(8, hTitle, refresh);       // telefono: il pulsante sotto, il titolo non si taglia
+            if (Platform.IsMobile) hHead = Ui.Col(8, hTitle, Ui.Row(8, refresh, access));       // telefono: i pulsanti sotto, il titolo non si taglia
             else
             {
                 var dock = new DockPanel();
-                DockPanel.SetDock(refresh, Dock.Right);
-                dock.Children.Add(refresh);
+                var btns = Ui.Row(8, access, refresh);
+                DockPanel.SetDock(btns, Dock.Right);
+                dock.Children.Add(btns);
                 dock.Children.Add(hTitle);
                 hHead = dock;
             }

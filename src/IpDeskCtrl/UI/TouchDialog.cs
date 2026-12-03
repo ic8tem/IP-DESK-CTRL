@@ -20,7 +20,7 @@ namespace IpDeskCtrl.UI
             var t = s.TouchInput;
             t.Normalize();
 
-            var mode = new ComboBox { ItemsSource = new[] { L.T("Touchpad: il dito sposta il puntatore"), L.T("Tocco diretto: si clicca dove si tocca") }, SelectedIndex = t.Mode == "diretto" ? 1 : 0 };
+            var mode = new ComboBox { ItemsSource = new[] { L.T("Touchpad: il dito sposta il puntatore"), L.T("Tocco diretto: si clicca dove si tocca") }, SelectedIndex = t.IsDirect ? 1 : 0 };
 
             var presetKeys = TouchPresets.Names.Keys.ToList();
             var preset = new ComboBox { ItemsSource = presetKeys.Select(k => TouchPresets.Names[k]).ToList(), SelectedIndex = Math.Max(0, presetKeys.IndexOf(t.Preset)) };
@@ -143,7 +143,9 @@ namespace IpDeskCtrl.UI
             };
             save.Click += (_, _) =>
             {
-                t.Mode = mode.SelectedIndex == 1 ? "diretto" : "touchpad";
+                string m = mode.SelectedIndex == 1 ? "diretto" : "touchpad";
+                if (m != (t.IsDirect ? "diretto" : "touchpad")) t.ModeChosen = true;
+                t.Mode = m;
                 t.Preset = presetKeys[Math.Max(0, preset.SelectedIndex)];
                 t.Map = map;
                 t.HoldMs = (int)Math.Round(hold.Value);

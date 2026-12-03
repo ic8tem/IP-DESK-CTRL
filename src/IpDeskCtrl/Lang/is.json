@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Lág (hægar tengingar)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "þessi tölva er með annan lykil en áður: einhver gæti verið að þykjast vera hún, tengingu rofið",
  "troppe richieste: riprova tra qualche minuto": "of margar beiðnir: reyndu aftur eftir nokkrar mínútur",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dregið frá fjartölvunni: slepptu á skjáborðið eða í möppu, skrárnar lenda þar…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Dregið frá fjartölvunni: slepptu á skjáborðið eða í möppu, skrárnar lenda þar…",
+ "Accessi a questo PC": "Aðgangur að þessari tölvu",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Hver tengdist tölvunni, hvenær, hve lengi og hvaðan, og hverjum var hafnað (síðasta ár).",
+ "Cerca per numero, nome o esito": "Leita eftir númeri, nafni eða niðurstöðu",
+ "Solo i rifiutati": "Aðeins hafnað",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Enginn aðgangur skráður enn. Frá þessari útgáfu er hver tenging við tölvuna skráð hér.",
+ "Nessun accesso corrisponde alla ricerca.": "Enginn aðgangur passar við leitina.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} samþykktir aðgangar ({1} alls), {2} hafnað, frá {3} ólíkum tölvum.",
+ "Apri il file": "Opna skrána",
+ "accettato": "samþykkt",
+ "rifiutato": "hafnað",
+ "non concluso": "ekki lokið",
+ "accettato (osservatore)": "samþykkt (áhorfandi)",
+ "la rete di questo dispositivo è cambiata": "net tækisins breyttist"
 }

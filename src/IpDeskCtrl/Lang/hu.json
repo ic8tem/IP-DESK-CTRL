@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Alacsony (lassú kapcsolatok)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "ennek a gépnek más a kulcsa, mint korábban: lehet, hogy valaki kiadja magát érte, a kapcsolat megszakadt",
  "troppe richieste: riprova tra qualche minuto": "túl sok kérés: próbálja újra néhány perc múlva",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Húzás a távoli gépről: engedje el az asztalon vagy egy mappában, a fájlok oda kerülnek…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Húzás a távoli gépről: engedje el az asztalon vagy egy mappában, a fájlok oda kerülnek…",
+ "Accessi a questo PC": "Hozzáférések ehhez a géphez",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Ki csatlakozott ehhez a géphez, mikor, mennyi ideig és honnan, és kit utasítottak el (utolsó év).",
+ "Cerca per numero, nome o esito": "Keresés szám, név vagy eredmény szerint",
+ "Solo i rifiutati": "Csak az elutasítottak",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Még nincs rögzített hozzáférés. Ettől a verziótól minden csatlakozás ide kerül.",
+ "Nessun accesso corrisponde alla ricerca.": "Egy hozzáférés sem felel meg a keresésnek.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} elfogadott hozzáférés (összesen {1}), {2} elutasítva, {3} különböző gépről.",
+ "Apri il file": "Fájl megnyitása",
+ "accettato": "elfogadva",
+ "rifiutato": "elutasítva",
+ "non concluso": "nem fejeződött be",
+ "accettato (osservatore)": "elfogadva (megfigyelő)",
+ "la rete di questo dispositivo è cambiata": "az eszköz hálózata megváltozott"
 }

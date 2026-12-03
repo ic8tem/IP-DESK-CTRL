@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Nízka (pomalé pripojenia)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "ten počítač má iný kľúč ako predtým: môže sa zaň niekto vydávať, spojenie zastavené",
  "troppe richieste: riprova tra qualche minuto": "príliš veľa požiadaviek: skúste to znova o niekoľko minút",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Presúvanie zo vzdialeného počítača: pustite na plochu alebo do priečinka, súbory skončia tam…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Presúvanie zo vzdialeného počítača: pustite na plochu alebo do priečinka, súbory skončia tam…",
+ "Accessi a questo PC": "Prístupy k tomuto počítaču",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Kto sa k počítaču pripojil, kedy, ako dlho a odkiaľ, a kto bol odmietnutý (posledný rok).",
+ "Cerca per numero, nome o esito": "Hľadať podľa čísla, mena alebo výsledku",
+ "Solo i rifiutati": "Len odmietnuté",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Zatiaľ žiadne prístupy. Od tejto verzie sa sem zapisuje každé pripojenie k tomuto počítaču.",
+ "Nessun accesso corrisponde alla ricerca.": "Hľadaniu nezodpovedá žiadny prístup.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} prijatých prístupov (spolu {1}), {2} odmietnutých, z {3} rôznych počítačov.",
+ "Apri il file": "Otvoriť súbor",
+ "accettato": "prijaté",
+ "rifiutato": "odmietnuté",
+ "non concluso": "nedokončené",
+ "accettato (osservatore)": "prijaté (pozorovateľ)",
+ "la rete di questo dispositivo è cambiata": "sieť tohto zariadenia sa zmenila"
 }

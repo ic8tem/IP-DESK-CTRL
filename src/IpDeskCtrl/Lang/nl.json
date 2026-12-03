@@ -734,5 +734,18 @@
  "Bassa (connessioni lente)": "Laag (trage verbindingen)",
  "quel PC ha una chiave diversa dalle altre volte: potrebbe essere qualcuno che si spaccia per lui, collegamento interrotto": "die pc heeft een andere sleutel dan eerder: iemand doet zich misschien voor als die pc, verbinding verbroken",
  "troppe richieste: riprova tra qualche minuto": "te veel verzoeken: probeer het over een paar minuten opnieuw",
- "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Slepen vanaf de externe pc: zet het neer op het bureaublad of in een map, de bestanden komen daar terecht…"
+ "Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…": "Slepen vanaf de externe pc: zet het neer op het bureaublad of in een map, de bestanden komen daar terecht…",
+ "Accessi a questo PC": "Toegang tot deze pc",
+ "Chi si è collegato a questo PC, quando, per quanto e da dove, e chi è stato rifiutato (ultimo anno).": "Wie met deze pc verbond, wanneer, hoe lang en vanaf waar, en wie werd geweigerd (afgelopen jaar).",
+ "Cerca per numero, nome o esito": "Zoeken op nummer, naam of resultaat",
+ "Solo i rifiutati": "Alleen geweigerd",
+ "Ancora nessun accesso registrato. Da questa versione ogni collegamento a questo PC viene annotato qui.": "Nog geen toegang geregistreerd. Vanaf deze versie wordt elke verbinding met deze pc hier genoteerd.",
+ "Nessun accesso corrisponde alla ricerca.": "Geen toegang komt overeen met de zoekopdracht.",
+ "{0} accessi accettati ({1} in tutto), {2} rifiutati, da {3} PC diversi.": "{0} geaccepteerde toegangen ({1} in totaal), {2} geweigerd, vanaf {3} verschillende pc's.",
+ "Apri il file": "Bestand openen",
+ "accettato": "geaccepteerd",
+ "rifiutato": "geweigerd",
+ "non concluso": "niet voltooid",
+ "accettato (osservatore)": "geaccepteerd (waarnemer)",
+ "la rete di questo dispositivo è cambiata": "het netwerk van dit apparaat is gewijzigd"
 }
