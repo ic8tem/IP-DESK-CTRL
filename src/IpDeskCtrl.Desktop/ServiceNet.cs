@@ -87,6 +87,7 @@ namespace IpDeskCtrl.Desktop
                 Platform.ServiceState = () => 1;
                 Platform.UacPending = ServiceSetup.UacPending;
                 Platform.RunAdmin = Launch.AsElevatedUser;
+                Platform.PrintFile = Launch.PrintAsConsoleUser;   // (miglioria di Claude) stampa remota come l'utente
                 Platform.LaunchTrx = LaunchTrx;
                 _peer = new Peer(me, _s) { AskAccept = AskAsync };
                 _peer.HostStarted += hs => Broadcast($"START {hs.PeerNumber} {(hs.InputAllowed ? 1 : 0)}");

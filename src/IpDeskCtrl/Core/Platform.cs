@@ -52,6 +52,10 @@ namespace IpDeskCtrl.Core
         /// <summary>Schermo sempre acceso (Android): chi lo chiede lo chiede con true e lo restituisce con false;
         /// resta acceso finché qualcuno lo tiene (sessione in arrivo o visore aperto).</summary>
         public static Action<bool>? KeepAwake { get; set; }
+        /// <summary>(miglioria di Claude) Avvisi sul telefono: attiva (true) o ferma il controllo orario dei PC «avvisami». null = non disponibile.</summary>
+        public static Action<bool>? ScheduleWatch { get; set; }
+        /// <summary>(miglioria di Claude) Stampa un file con la stampante predefinita ("" = mandato). null = <see cref="Printing.Print"/> normale.</summary>
+        public static Func<string, string>? PrintFile { get; set; }
         /// <summary>Schermo intero dell'intera app (Android: modalità immersiva).</summary>
         public static Action<bool>? FullScreen { get; set; }
         /// <summary>Lettura di un codice QR con la fotocamera (Android); null = non disponibile.</summary>
@@ -82,6 +86,8 @@ namespace IpDeskCtrl.Core
 
         /// <summary>Appunti del sistema; impostati dall'interfaccia all'avvio.</summary>
         public static IClipboardBridge? Clipboard { get; set; }
+        /// <summary>(miglioria di Claude) Android: appunti con le immagini attorno a quelli di Avalonia. null = così come sono.</summary>
+        public static Func<IClipboardBridge, IClipboardBridge>? WrapClipboard { get; set; }
 
         public static string Received
         {

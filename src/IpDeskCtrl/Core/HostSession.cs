@@ -49,6 +49,7 @@ namespace IpDeskCtrl.Core
 
         // 0.5: microfono del visore, risoluzione adattata, cartella condivisa
         public string PeerCaps { get; private set; } = "";
+        protected override string PeerCapsText => PeerCaps;
         private IAudioPlayer? _mic;
         private readonly object _micLock = new();
         private readonly DisplayResizer _resizer = new();
@@ -97,6 +98,9 @@ namespace IpDeskCtrl.Core
 
         /// <summary>Guarda soltanto mentre un altro comanda: niente mouse, tastiera, file, tunnel, microfono…</summary>
         public bool Observer { get; init; }
+        /// <summary>Altra finestra dello stesso visore (un altro monitor).</summary>
+        public bool SameViewer { get; private set; }
+        internal bool InputAllowedForPeer => _allowInput;
         public string ControllerNumber { get; init; } = "";
         /// <summary>Il nodo di questo PC (per sapere chi altro è collegato).</summary>
         public Peer Node => P;
@@ -151,6 +155,15 @@ namespace IpDeskCtrl.Core
                                          (P.S.PasswordHash.Length > 0 ? L.T(", password giusta)") : ")"));
                     }
                 }
+                // (miglioria di Claude) stesso visore, stessa chiave, già accettato nella sessione principale: è un'altra
+                // finestra per un altro monitor, entra senza chiedere di nuovo e con gli stessi permessi
+                if (d == null && Observer && ControllerNumber == PeerNumber && P.MainHost is HostSession main && main.IsActive
+                    && main.Link.PeerKey.AsSpan().SequenceEqual(Link.PeerKey))
+                {
+                    d = new IncomingDecision(true, main.InputAllowedForPeer, false);
+                    SameViewer = true;
+                    SessionLog.Write($"SESSIONE {Identity.Format(PeerNumber)} apre un altro schermo in una nuova finestra");
+                }
                 if (d == null)
                 {
                     // troppe richieste (lo stesso numero appena rifiutato, o tanti numeri sconosciuti di fila):
@@ -180,7 +193,7 @@ namespace IpDeskCtrl.Core
                 _acceptedAt = DateTime.UtcNow;
                 await SendAsync(new MsgWriter(Msg.Accept).U8((byte)AcceptState.Accepted).Str(_allowInput ? "" : L.T("solo visione")).Build());
                 Activated?.Invoke();
-                if (Observer) Note(L.F("Su questo PC c'è anche {0}: mouse e tastiera li usate insieme.", Identity.Format(ControllerNumber)));
+                if (Observer && !SameViewer) Note(L.F("Su questo PC c'è anche {0}: mouse e tastiera li usate insieme.", Identity.Format(ControllerNumber)));
 
                 _didPrepare = true;
                 if (Interlocked.Increment(ref _prepared) == 1 && Platform.PrepareHost != null)
@@ -198,6 +211,7 @@ namespace IpDeskCtrl.Core
                 _ = Task.Run(MaintenanceLoopAsync);
                 _ = Task.Run(() => SendAccess(true));
                 _ = Task.Run(ClipboardLoopAsync);
+                _ = Task.Run(ResumeParkedAsync);   // (miglioria di Claude) file rimasti a metà per una caduta
                 _ = Task.Run(ClipboardFilesLoopAsync);
                 var ext = P.PublicIp != null && P.ExternalPort > 0 ? new IPEndPoint(P.PublicIp, P.ExternalPort) : null;
                 await OfferUdpAsync(P.LocalPort, ext);
@@ -256,14 +270,43 @@ namespace IpDeskCtrl.Core
         private async Task Refuse(AcceptState s, string why)
         {
             _refused = true;
+            try { P.NoteRefused(); } catch { }
             try { AccessLog.Add(new AccessLog.Entry(_arrivedAt, DateTime.UtcNow, PeerNumber, PeerName, PeerOs, "rifiutato", 0, Route, why)); } catch { }
             await SendAsync(new MsgWriter(Msg.Accept).U8((byte)s).Str(why).Build());
             await Task.Delay(300);
             Close(why);
         }
 
+        // (miglioria di Claude) stampante «IP-DESK-CTRL»: le stampe di questo PC vanno a chi comanda
+        private Action<string>? _printSink;
+
+        private void SetPrintHere(bool on)
+        {
+            if (on && _printSink == null)
+            {
+                Action<string> sink = pdf => _ = SendFilesAsync(FromPaths(new[] { pdf }), TransferPurpose.PrintHere);
+                string err = Printing.Acquire(sink);
+                if (err.Length == 0) { _printSink = sink; Note(L.T("Sul PC remoto c'è la stampante «IP-DESK-CTRL»: quello che stampi lì arriva alla stampante di qua.")); }
+                else Note(L.T("Stampante «IP-DESK-CTRL» non creata: ") + err);
+            }
+            else if (!on && _printSink != null)
+            {
+                Printing.Release(_printSink);
+                _printSink = null;
+                Note(L.T("Stampante «IP-DESK-CTRL» tolta dal PC remoto."));
+            }
+        }
+
+        /// <summary>(miglioria di Claude) Quanti monitor virtuali ha questo PC (-1 = driver assente).</summary>
+        private void SendVirtualDisplays()
+        {
+            if (!AppVersion.Has(PeerCaps, "vdd")) return;
+            Send(new MsgWriter(Msg.VirtualDisplays).I32(IpDeskCtrl.Screen.VirtualDisplays.Count()).Build());
+        }
+
         private void SendMonitors()
         {
+            SendVirtualDisplays();
             if (_screen == null) return;
             _monitors = _screen.Monitors();
             if (_selected == -2 || _selected >= _monitors.Count)
@@ -393,6 +436,29 @@ namespace IpDeskCtrl.Core
                 }
                 case Msg.TunnelData: { int id = r.I32(); _tunnels?.OnData(id, r.Rest()); break; }
                 case Msg.TunnelClose: _tunnels?.OnClose(r.I32()); break;
+                case Msg.PrintHere:
+                {
+                    // (miglioria di Claude) chi comanda vuole ricevere le stampe di questo PC
+                    bool on = r.U8() == 1;
+                    if (!_allowInput) break;
+                    _ = Task.Run(() => SetPrintHere(on));
+                    break;
+                }
+                case Msg.VirtualDisplays:
+                {
+                    int want = r.I32();
+                    if (!_allowInput) break;
+                    _ = Task.Run(() =>
+                    {
+                        string why = IpDeskCtrl.Screen.VirtualDisplays.SetCount(want);
+                        SessionLog.Write(why.Length == 0 ? $"SCHERMO monitor virtuali impostati a {Math.Clamp(want, 0, IpDeskCtrl.Screen.VirtualDisplays.Max)} da {Identity.Format(PeerNumber)}"
+                                                         : $"SCHERMO monitor virtuali non cambiati: {why}");
+                        if (why.Length > 0) Note(L.F("Monitor virtuali non cambiati: {0}", why));
+                        Thread.Sleep(4000);                   // il driver si riavvia: poi l'elenco dei monitor si aggiorna da solo
+                        SendVirtualDisplays();
+                    });
+                    break;
+                }
                 case Msg.SelectMonitor:
                     _selected = r.I32();
                     if (_selected < -1) _selected = 0;
@@ -541,6 +607,20 @@ namespace IpDeskCtrl.Core
         /// </summary>
         protected override void OnFilesReceived(TransferPurpose purpose, string folder, List<string> topLevel, bool onClipboard)
         {
+            if (purpose == TransferPurpose.Print)
+            {
+                // (miglioria di Claude) stampa remota: il documento si stampa qui con il programma associato
+                _ = Task.Run(() =>
+                {
+                    foreach (var f in topLevel.Where(System.IO.File.Exists))
+                    {
+                        string err = Printing.Print(f);
+                        SessionLog.Write($"STAMPA {System.IO.Path.GetFileName(f)} da {Identity.Format(PeerNumber)}: " + (err.Length == 0 ? "mandata alla stampante" : err));
+                        Note(err.Length == 0 ? L.F("{0} mandato alla stampante del PC remoto.", System.IO.Path.GetFileName(f)) : L.F("{0} non stampato: {1}", System.IO.Path.GetFileName(f), err));
+                    }
+                });
+                return;
+            }
             string what = topLevel.Count == 1 ? L.T("1 elemento") : L.F("{0} elementi", topLevel.Count);
             // file messi negli appunti da noi: non vanno riannunciati al visore (tornerebbero indietro)
             if (onClipboard) _clipFiles = new List<string>(topLevel);
@@ -803,7 +883,7 @@ namespace IpDeskCtrl.Core
                     if (changedNow) _lastChangeAt = Environment.TickCount64;
                     var (q, scale) = Quality.Of(_quality, _autoLevel);
                     Frame f = ScaleForViewer(raw, half, scale, changedNow);
-                    int interval = FrameInterval();
+                    int interval = changedNow ? SmallChangeInterval(FrameInterval()) : FrameInterval();
 
                     if (_fullNext && _video != null) _videoRestart = true;      // «Aggiorna»: nuovo fotogramma chiave
                     if (SendVideo(f, _quality))
@@ -875,12 +955,46 @@ namespace IpDeskCtrl.Core
         }
 
         /// <summary>Confronta la cattura con la precedente (memcmp: meno di 1 ms per uno schermo Full HD).</summary>
+        private double _changedBand = 1;
+        private bool _smallMode;
+        private long _smallLogAt = -60000;
+
+        /// <summary>
+        /// (miglioria di Claude) Cambia solo una fascia piccola dello schermo (meno di un quarto, es. il waterfall) e da
+        /// 2 s nessuno usa mouse e tastiera: 10 fotogrammi al secondo invece di 25, meno processore e meno banda; al primo
+        /// movimento del mouse o tasto si torna subito a piena velocità.
+        /// </summary>
+        private int SmallChangeInterval(int interval)
+        {
+            bool small = _changedBand < 0.25 && Environment.TickCount64 - _lastInputAt > 2000 && _quality != "rapida";
+            if (small != _smallMode)
+            {
+                _smallMode = small;
+                if (Environment.TickCount64 - _smallLogAt < 60000) return small ? Math.Max(interval, 100) : interval;   // registro: al massimo una riga al minuto
+                _smallLogAt = Environment.TickCount64;
+                SessionLog.Write(small ? $"SCHERMO cambia solo una fascia ({_changedBand:P0}): 10 fotogrammi al secondo finché non si usa mouse o tastiera"
+                                       : "SCHERMO di nuovo a piena velocità");
+            }
+            return small ? Math.Max(interval, 100) : interval;
+        }
+
         private bool FrameChanged(Frame raw)
         {
             int len = raw.Stride * raw.Height;
             if (len <= 0 || len > raw.Data.Length) return true;
             var cur = raw.Data.AsSpan(0, len);
-            if (raw.Width == _prevW && raw.Height == _prevH && _prevRaw.Length == len && cur.SequenceEqual(_prevRaw)) return false;
+            if (raw.Width == _prevW && raw.Height == _prevH && _prevRaw.Length == len)
+            {
+                if (cur.SequenceEqual(_prevRaw)) return false;
+                // (miglioria di Claude) quanta parte dello schermo cambia: la fascia tra la prima e l'ultima riga diversa.
+                // Un waterfall o un orologio muovono poco; se nessuno sta usando mouse e tastiera, basta mandarli più di rado.
+                int st = raw.Stride, top = 0, bottom = raw.Height - 1;
+                var prev = _prevRaw.AsSpan(0, len);
+                while (top < raw.Height && cur.Slice(top * st, st).SequenceEqual(prev.Slice(top * st, st))) top++;
+                while (bottom > top && cur.Slice(bottom * st, st).SequenceEqual(prev.Slice(bottom * st, st))) bottom--;
+                _changedBand = raw.Height > 0 ? (bottom - top + 1) / (double)raw.Height : 1;
+            }
+            else _changedBand = 1;
             if (_prevRaw.Length != len) _prevRaw = new byte[len];
             cur.CopyTo(_prevRaw);
             _prevW = raw.Width; _prevH = raw.Height;
@@ -1015,6 +1129,7 @@ namespace IpDeskCtrl.Core
 
         protected override void OnClosing()
         {
+            if (_printSink != null) { try { Printing.Release(_printSink); } catch { } _printSink = null; }
             try
             {
                 var now = DateTime.UtcNow;

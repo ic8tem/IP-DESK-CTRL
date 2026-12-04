@@ -62,7 +62,8 @@ namespace IpDeskCtrl
                 // Android: una sola vista con la schermata principale e, sopra, collegamenti e dialoghi
                 var root = new SingleViewShell();
                 Shell.Current = root;
-                Platform.Clipboard = new AvaloniaClipboard(() => root.Top);
+                IClipboardBridge clip = new AvaloniaClipboard(() => root.Top);
+                Platform.Clipboard = Platform.WrapClipboard?.Invoke(clip) ?? clip;
                 root.SetMain(new MainView(s));
                 single.MainView = root;
             }

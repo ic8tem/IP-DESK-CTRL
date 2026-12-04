@@ -65,6 +65,15 @@ namespace IpDeskCtrl.UI
         private readonly Button _fullBtn = new();
         private readonly ComboBox _zoom = new() { MinWidth = 100 };
         private readonly ComboBox _monitor = new() { MinWidth = 140, MaxWidth = 260, IsVisible = false };   // visibile quando arrivano i monitor
+        // (miglioria di Claude) altri monitor dello stesso PC remoto in finestre separate
+        private readonly Button _moreMon = new() { Content = "⧉", IsVisible = false };
+        /// <summary>Monitor da mostrare appena collegati (finestra aperta con «Altro schermo in una nuova finestra»).</summary>
+        public int StartMonitor { get; init; } = int.MinValue;
+        private bool _startMonitorDone;
+        /// <summary>Chiesta un'altra finestra per il monitor indicato dello stesso PC.</summary>
+        public event Action<int>? ExtraWindowRequested;
+        /// <summary>Finestra in più per un altro monitor: niente audio, che c'è già nella prima.</summary>
+        public bool IsExtraWindow => StartMonitor != int.MinValue;
         private readonly ComboBox _quality = new() { MinWidth = 120 };
         private readonly ToggleButton _audio = new() { Content = L.T("Audio") };
         private readonly ToggleButton _mic = new() { Content = L.T("Microfono") };
@@ -137,6 +146,8 @@ namespace IpDeskCtrl.UI
             Background = Brushes.Black;
             _view.ShowRemoteCursor = peer.S.ShowRemoteCursor;
             _view.FullScreenToggleRequested += ToggleFullScreen;
+            // (miglioria di Claude) tornando sulla finestra del visore dopo aver copiato altrove, il testo parte subito
+            _view.GotFocus += (_, _) => { var s = _session; if (s != null && s.State == AcceptState.Accepted) _ = s.PushClipboardNowAsync("ritorno sulla finestra"); };
             peer.S.TouchInput.Normalize();
             _view.Touch = peer.S.TouchInput;
             _view.ActionRequested += OnTouchAction;
@@ -269,6 +280,22 @@ namespace IpDeskCtrl.UI
                 _session.SelectMonitor(_monitor.SelectedIndex >= n ? -1 : _monitor.SelectedIndex);
             };
             ToolTip.SetTip(_monitor, L.T("Quale schermo del PC remoto vedere"));
+            ToolTip.SetTip(_moreMon, L.T("Apri un altro schermo del PC remoto in una nuova finestra"));
+            _moreMon.Click += (_, _) =>
+            {
+                var s = _session;
+                if (s == null || s.Monitors.Count < 2) return;
+                var fl = new MenuFlyout();
+                for (int i = 0; i < s.Monitors.Count; i++)
+                {
+                    if (i == s.SelectedMonitor) continue;
+                    int m = i;
+                    var mi = new MenuItem { Header = L.F("{0} in una nuova finestra", s.Monitors[i].Label(i)) };
+                    mi.Click += (_, _) => ExtraWindowRequested?.Invoke(m);
+                    fl.Items.Add(mi);
+                }
+                fl.ShowAt(_moreMon);
+            };
 
             _quality.ItemsSource = Quality.Names.Select(n => L.T(n)).ToList();
             _quality.SelectedIndex = Math.Max(0, Array.IndexOf(Quality.Keys, _peer.S.Quality));
@@ -333,6 +360,20 @@ namespace IpDeskCtrl.UI
             Item(L.T("Alt+F4"), KeyMap.LeftAlt, KeyMap.F4);
             Item(L.T("Ctrl+C"), KeyMap.LeftCtrl, 46);
             Item(L.T("Ctrl+V"), KeyMap.LeftCtrl, 47);
+            // (miglioria di Claude) scrive sul PC remoto, come da tastiera, il testo copiato qui: va anche dove gli
+            // appunti non arrivano (finestre da amministratore, schermata di accesso, campi che bloccano l'incolla)
+            var typeClip = new MenuItem { Header = L.T("Scrivi lì il testo copiato qui") };
+            typeClip.Click += async (_, _) =>
+            {
+                var s = _session;
+                string? t = null;
+                try { var cb = TopLevel.GetTopLevel(this)?.Clipboard; if (cb != null) t = await cb.GetTextAsync(); } catch { }
+                if (s == null || string.IsNullOrEmpty(t)) { ShowNote(L.T("Negli appunti di questo PC non c'è testo.")); return; }
+                if (t.Length > 20000) { ShowNote(L.T("Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.")); return; }
+                s.Text(t.Replace("\r\n", "\n"));
+                _view.Focus();
+            };
+            menu.Items.Add(typeClip);
             Item(L.T("Stamp"), KeyMap.PrintScreen);
             Item(L.T("Esc"), KeyMap.Escape);
             menu.Items.Add(new Separator());
@@ -345,6 +386,30 @@ namespace IpDeskCtrl.UI
             Vol(L.T("Volume del PC remoto +"), VolumeControl.Up);
             Vol(L.T("Volume del PC remoto −"), VolumeControl.Down);
             Vol(L.T("Volume del PC remoto: muto sì/no"), VolumeControl.Mute);
+            // (miglioria di Claude) altro monitor in una nuova finestra anche dal menu Tasti
+            var monItem = new MenuItem { Header = L.T("Apri un altro schermo del PC remoto in una nuova finestra") };
+            monItem.Click += (_, _) => _moreMon.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            menu.Opening += (_, _) => monItem.IsVisible = _moreMon.IsVisible;
+            menu.Items.Add(monItem);
+            // (miglioria di Claude) monitor virtuali del PC remoto (driver Virtual Display Driver)
+            var vAdd = new MenuItem();
+            var vDel = new MenuItem();
+            vAdd.Click += (_, _) => { var s = _session; if (s != null && s.VirtualCount >= 0) { s.SetVirtualCount(s.VirtualCount + 1); ShowNote(L.T("Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…")); } };
+            vDel.Click += (_, _) => { var s = _session; if (s != null && s.VirtualCount >= 1) { s.SetVirtualCount(s.VirtualCount - 1); ShowNote(L.T("Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…")); } };
+            menu.Opening += (_, _) =>
+            {
+                var s = _session;
+                bool ok = s != null && s.VirtualCount >= 0 && s.InputAllowed;
+                vAdd.IsVisible = ok && s!.VirtualCount < 8;
+                vDel.IsVisible = ok && s!.VirtualCount >= 1;
+                if (ok)
+                {
+                    vAdd.Header = L.F("Aggiungi un monitor virtuale (ora {0})", s!.VirtualCount);
+                    vDel.Header = L.F("Togli un monitor virtuale (ora {0})", s.VirtualCount);
+                }
+            };
+            menu.Items.Add(vAdd);
+            menu.Items.Add(vDel);
             var panelItem = new MenuItem { Header = L.T("Pannello scorciatoie") };
             panelItem.Click += (_, _) => OpenPanel(false);
             menu.Items.Add(panelItem);
@@ -429,7 +494,7 @@ namespace IpDeskCtrl.UI
 
             var bar = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Center };
             _bar = bar;
-            foreach (var c in new Control[] { _fullBtn, minus, _zoom, plus, _monitor, _quality, _codec, _fitRes, _audio, _mic, keyboard, gestures, keys, _files, _chatBtn, _drawBtn, _recBtn, _tunnelBtn, _radio, refresh, _stats, close, hide })
+            foreach (var c in new Control[] { _fullBtn, minus, _zoom, plus, _monitor, _moreMon, _quality, _codec, _fitRes, _audio, _mic, keyboard, gestures, keys, _files, _chatBtn, _drawBtn, _recBtn, _tunnelBtn, _radio, refresh, _stats, close, hide })
             {
                 c.VerticalAlignment = VerticalAlignment.Center;
                 c.Margin = new Thickness(3);
@@ -851,6 +916,15 @@ namespace IpDeskCtrl.UI
                 Add(L.T("Manda i file copiati su questo PC (incollali di là con Ctrl+V)"), s.InputAllowed, () => _ = SendLocalClipboardAsync());
             Add(L.T("Scegli file da mandare…"), s.InputAllowed, () => _ = PickAndSendAsync());
             if (!Platform.IsMobile) Add(L.T("Apri la cartella dei file ricevuti"), true, () => MainView.OpenPath(Platform.Received));
+            // (miglioria di Claude) stampa remota nei due versi
+            if (s.PeerHas("print"))
+            {
+                menu.Items.Add(new Separator());
+                Add(L.T("Stampa un documento sul PC remoto…"), s.InputAllowed, () => _ = PickAndSendAsync(TransferPurpose.Print));
+                if (s.PeerHas("printer"))
+                    Add(s.PrintHereOn ? L.T("✓ Le stampe del PC remoto arrivano qui (stampante «IP-DESK-CTRL»)") : L.T("Fai arrivare qui le stampe del PC remoto (stampante «IP-DESK-CTRL»)"),
+                        s.InputAllowed, () => s.SetPrintHere(!s.PrintHereOn));
+            }
             if (s.PeerHas("drive"))
             {
                 menu.Items.Add(new Separator());
@@ -957,12 +1031,13 @@ namespace IpDeskCtrl.UI
             return true;
         }
 
-        private async Task PickAndSendAsync()
+        private async Task PickAndSendAsync(TransferPurpose purpose = TransferPurpose.Paste)
         {
             var s = _session;
             var top = TopLevel.GetTopLevel(this);
             if (s == null || top == null) return;
-            var picked = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { AllowMultiple = true, Title = L.T("File da mandare al PC remoto") });
+            var picked = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { AllowMultiple = true,
+                Title = purpose == TransferPurpose.Print ? L.T("Documenti da stampare sul PC remoto") : L.T("File da mandare al PC remoto") });
             if (picked.Count == 0) return;
             var items = new List<TransferItem>();
             foreach (var f in picked)
@@ -972,7 +1047,7 @@ namespace IpDeskCtrl.UI
                 var file = f;
                 items.Add(new TransferItem(f.Name, size, async () => await file.OpenReadAsync()));
             }
-            await Task.Run(() => s.SendFilesAsync(items, TransferPurpose.Paste));
+            await Task.Run(() => s.SendFilesAsync(items, purpose));
         }
 
         private void OnDrop(DragEventArgs e)
@@ -1623,6 +1698,10 @@ namespace IpDeskCtrl.UI
                              (onClip ? (Platform.IsMobile ? "." : L.T(": sono negli appunti, incollali con Ctrl+V dove vuoi.")) : "."), true);
                 });
                 s.TunnelMessage += m => Dispatcher.UIThread.Post(() => ShowNote(m));
+                s.PrintArrived += (pdf, err) => Dispatcher.UIThread.Post(() =>
+                    ShowNote(err.Length == 0 ? L.F("Stampa dal PC remoto mandata alla stampante di qua ({0}).", System.IO.Path.GetFileName(pdf))
+                                             : L.F("Stampa dal PC remoto non stampata ({0}): il PDF è in {1}", err, System.IO.Path.GetDirectoryName(pdf) ?? ""), true,
+                             System.IO.Path.GetDirectoryName(pdf)));
                 s.ChatReceived += t => Dispatcher.UIThread.Post(() =>
                 {
                     _chat?.Add(false, t);
@@ -1695,8 +1774,9 @@ namespace IpDeskCtrl.UI
         }
 
         /// <summary>
-        /// Collegamento caduto per la rete (non chiuso dall'altro PC): ci si ricollega da soli, fino a 6 tentativi in
-        /// circa 3 minuti, senza dover premere «Ricollegati». Se non riesce si torna alla finestra di sempre.
+        /// Collegamento caduto per la rete (non chiuso dall'altro PC): ci si ricollega da soli senza dover premere
+        /// «Ricollegati». (miglioria di Claude) Non più 6 tentativi in 3 minuti: si continua per 30 minuti con pause
+        /// sempre più lunghe (fino a 30 s), e appena il dispositivo ritrova una rete (Wi-Fi o dati mobili) si riprova subito.
         /// </summary>
         private async Task AutoReconnectAsync(string reason)
         {
@@ -1704,16 +1784,33 @@ namespace IpDeskCtrl.UI
             var cts = new CancellationTokenSource();
             _rebootCts = cts;
             SessionLog.Write($"SESSIONE con {Identity.Format(_number)} caduta ({reason}): mi ricollego da solo");
-            int[] waits = { 2, 5, 10, 20, 40, 60 };
-            for (int i = 0; i < waits.Length && !cts.IsCancellationRequested; i++)
+            int[] waits = { 2, 5, 10, 20, 30 };
+            var until = DateTime.UtcNow.AddMinutes(30);
+            var netBack = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            void OnNet() => netBack.TrySetResult(true);
+            Platform.NetworkChanged += OnNet;
+            try
             {
-                Overlay(L.T("Collegamento caduto"), L.F("{0} · mi ricollego da solo (tentativo {1} di {2})…", reason, i + 1, waits.Length),
-                    (L.T("Annulla"), false, () => { cts.Cancel(); Disconnect(); }));
-                try { await Task.Delay(TimeSpan.FromSeconds(waits[i]), cts.Token); } catch { return; }
-                if (await ConnectAsync(true)) { if (_rebootCts == cts) _rebootCts = null; SessionLog.Write("SESSIONE ricollegata da sola"); return; }
+                for (int i = 0; DateTime.UtcNow < until && !cts.IsCancellationRequested; i++)
+                {
+                    int left = Math.Max(1, (int)Math.Ceiling((until - DateTime.UtcNow).TotalMinutes));
+                    Overlay(L.T("Collegamento caduto"), L.F("{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…", reason, i + 1, left),
+                        (L.T("Annulla"), false, () => { cts.Cancel(); Disconnect(); }));
+                    var delay = Task.Delay(TimeSpan.FromSeconds(waits[Math.Min(i, waits.Length - 1)]), cts.Token);
+                    try { await Task.WhenAny(delay, netBack.Task); } catch { }
+                    if (cts.IsCancellationRequested) return;
+                    if (netBack.Task.IsCompleted)
+                    {
+                        SessionLog.Write("SESSIONE la rete è tornata o è cambiata: riprovo subito");
+                        netBack = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                        try { await Task.Delay(1500, cts.Token); } catch { return; }      // il tempo di avere un indirizzo
+                    }
+                    if (await ConnectAsync(true)) { if (_rebootCts == cts) _rebootCts = null; SessionLog.Write($"SESSIONE ricollegata da sola al tentativo {i + 1}"); return; }
+                }
             }
+            finally { Platform.NetworkChanged -= OnNet; }
             if (cts.IsCancellationRequested) return;
-            SessionLog.Write("SESSIONE ricollegamento automatico non riuscito dopo 6 tentativi");
+            SessionLog.Write("SESSIONE ricollegamento automatico non riuscito in 30 minuti");
             Overlay(L.T("Collegamento terminato"), reason + "\n" + L.T("Ricollegamento automatico non riuscito."),
                 (L.T("Ricollegati"), true, () => _ = ConnectAsync()), (L.T("Chiudi"), false, Disconnect));
         }
@@ -1772,7 +1869,8 @@ namespace IpDeskCtrl.UI
                 case AcceptState.Accepted:
                     _overlay.IsVisible = false;
                     _radio.IsVisible = s.PeerHasTrx && s.InputAllowed;
-                    _audio.IsChecked = s.AudioOn;
+                    if (IsExtraWindow && s.AudioOn) s.SetAudio(false);    // l'audio resta nella prima finestra
+                    _audio.IsChecked = s.AudioOn && !IsExtraWindow;
                     _mic.IsVisible = s.PeerHas("mic");
                     _codec.IsVisible = !Platform.IsMobile && Ffmpeg.Path != null && s.PeerCaps.Length > 0;
                     _tunnelBtn.IsVisible = s.PeerHas("tunnel") && s.InputAllowed;
@@ -1787,12 +1885,13 @@ namespace IpDeskCtrl.UI
                     HistoryChanged?.Invoke();
                     RefreshTitle();
                     _view.Focus();
+                    _ = s.PushClipboardNowAsync("inizio della sessione");      // (miglioria di Claude) il testo copiato prima di collegarsi
                     string verWarn = AppVersion.Compare(s.PeerVersion);
                     if (!s.InputAllowed) ShowNote(L.T("L'altro PC ha concesso solo la visione: mouse, tastiera e file non arrivano."));
                     else if (verWarn.Length > 0) ShowNote(verWarn);
                     else if (Platform.IsMobile) ShowNote(_peer.S.TouchInput.IsDirect
-                        ? L.T("Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante ✋.")
-                        : L.T("Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante ✋; due dita allargate = zoom."));
+                        ? L.T("Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».")
+                        : L.T("Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom."));
                     break;
                 case AcceptState.Rejected:
                     Overlay(L.T("Collegamento rifiutato"), s.StateText.Length > 0 ? s.StateText : L.T("L'utente dell'altro PC non ha accettato."), (L.T("Riprova"), true, () => _ = ConnectAsync()), (L.T("Chiudi"), false, Disconnect));
@@ -1814,7 +1913,13 @@ namespace IpDeskCtrl.UI
             _monitor.IsVisible = items.Count > 1;
             _monitor.SelectedIndex = s.SelectedMonitor < 0 ? items.Count - 1 : Math.Min(s.SelectedMonitor, items.Count - 1);
             _monitor.IsEnabled = s.Monitors.Count > 1;
+            _moreMon.IsVisible = !Platform.IsMobile && s.Monitors.Count > 1;
             _updatingMonitors = false;
+            if (IsExtraWindow && !_startMonitorDone && StartMonitor < s.Monitors.Count)
+            {
+                _startMonitorDone = true;
+                if (s.SelectedMonitor != StartMonitor) s.SelectMonitor(StartMonitor);
+            }
         }
 
         private void OnClosed(ViewerSession s, string reason)

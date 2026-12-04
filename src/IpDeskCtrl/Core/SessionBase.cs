@@ -109,10 +109,13 @@ namespace IpDeskCtrl.Core
                         case Msg.UdpOffer: { string c = r.Str(); int d = r.I32(); _ = Task.Run(() => OnUdpOfferAsync(c, d)); break; }
                         case Msg.UdpOn: _udpPeer = r.U8() == 1; UdpLog(string.Format("l'altro PC {0} su UDP", (_udpPeer ? "riceve" : "non riceve"))); break;
                         case Msg.Clipboard: OnRemoteClipboard(r.Str()); break;
+                        case Msg.ClipImage: { bool z = r.U8() == 1; OnRemoteClipImage(r.Rest(), z); break; }
                         case Msg.FileOffer:
                         case Msg.FileChunk:
                         case Msg.FileDone:
                         case Msg.FileCancel:
+                        case Msg.FileOffer2:
+                        case Msg.FileResumeAt:
                             await OnFileMessageAsync(r);
                             break;
                         default: Handle(r); break;
@@ -157,6 +160,9 @@ namespace IpDeskCtrl.Core
             SessionLog.Write($"SESSIONE fine con {Identity.Format(PeerNumber)}: {reason}");
             Closed?.Invoke(reason);
         }
+
+        /// <summary>Le capacità dichiarate dall'altro PC (vuoto finché non si sanno).</summary>
+        protected virtual string PeerCapsText => "";
 
         /// <summary>Il motivo della chiusura, già pronto quando si chiama OnClosing.</summary>
         protected string CloseReason { get; private set; } = "";

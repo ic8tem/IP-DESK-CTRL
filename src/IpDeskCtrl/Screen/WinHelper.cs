@@ -36,7 +36,7 @@ namespace IpDeskCtrl.Screen
         // comandi della pipe del supporto: [u8 comando][i32 lunghezza][dati] → risposta [u8 esito][i32 lunghezza][dati]
         public const byte CmdMonitors = 1, CmdCapture = 2, CmdCursor = 3,
                           CmdMove = 10, CmdButton = 11, CmdWheel = 12, CmdKey = 13, CmdText = 14,
-                          CmdClipGet = 20, CmdClipSet = 21, CmdClipFiles = 22, CmdClipSetFiles = 23, CmdUserFolder = 24, CmdFitDisplay = 25, CmdBye = 99;
+                          CmdClipGet = 20, CmdClipSet = 21, CmdClipFiles = 22, CmdClipSetFiles = 23, CmdUserFolder = 24, CmdFitDisplay = 25, CmdClipSeq = 26, CmdClipImgGet = 27, CmdClipImgSet = 28, CmdBye = 99;
 
         public static HelperClient? Current { get; private set; }
 
@@ -333,6 +333,21 @@ namespace IpDeskCtrl.Screen
                         case CmdClipSet:
                             Reply(bw, WinClip.SetText(r.ReadString()) ? (byte)0 : (byte)1, Array.Empty<byte>());
                             break;
+                        case CmdClipSeq:
+                            Reply(bw, 0, BitConverter.GetBytes(WinClip.Sequence()));
+                            break;
+                        case CmdClipImgGet:
+                        {
+                            var img = WinClip.GetImageBmp();
+                            Reply(bw, img == null ? (byte)1 : (byte)0, img ?? Array.Empty<byte>());
+                            break;
+                        }
+                        case CmdClipImgSet:
+                        {
+                            int n = r.ReadInt32();
+                            Reply(bw, WinClip.SetImageBmp(r.ReadBytes(n)) ? (byte)0 : (byte)1, Array.Empty<byte>());
+                            break;
+                        }
                         case CmdClipFiles:
                         {
                             var files = WinClip.GetFiles();
@@ -454,6 +469,63 @@ namespace IpDeskCtrl.Screen
         // finestre: gli appunti si usano da un thread a parte, che possiede la finestra invisibile.
         private static readonly System.Collections.Concurrent.BlockingCollection<Action> _work = new();
         private static Thread? _thread;
+
+        // (miglioria di Claude) immagini negli appunti: CF_DIB ↔ file BMP (intestazione di 14 byte davanti al DIB)
+        private const uint CF_DIB = 8;
+        [DllImport("user32.dll")] private static extern uint GetClipboardSequenceNumber();
+        [DllImport("kernel32.dll")] private static extern UIntPtr GlobalSize(IntPtr mem);
+
+        public static uint Sequence() { try { return GetClipboardSequenceNumber(); } catch { return 0; } }
+
+        /// <summary>L'immagine negli appunti come file BMP; null se non c'è o se c'è anche del testo (allora vale il testo).</summary>
+        public static byte[]? GetImageBmp() => OnClipThread(() =>
+        {
+            if (!IsClipboardFormatAvailable(CF_DIB) || IsClipboardFormatAvailable(CF_UNICODETEXT) || !Open()) return (byte[]?)null;
+            try
+            {
+                IntPtr h = GetClipboardData(CF_DIB);
+                if (h == IntPtr.Zero) return null;
+                long size = (long)GlobalSize(h).ToUInt64();
+                if (size < 40 || size > 64L * 1024 * 1024) return null;
+                IntPtr p = GlobalLock(h);
+                if (p == IntPtr.Zero) return null;
+                try
+                {
+                    var dib = new byte[size];
+                    Marshal.Copy(p, dib, 0, (int)size);
+                    int hdr = BitConverter.ToInt32(dib, 0), bits = BitConverter.ToUInt16(dib, 14), comp = BitConverter.ToInt32(dib, 16), used = BitConverter.ToInt32(dib, 32);
+                    int colors = used > 0 ? used : bits <= 8 ? 1 << bits : 0;
+                    int masks = comp == 3 && hdr == 40 ? 12 : 0;                    // BI_BITFIELDS con intestazione corta: 3 maschere dopo
+                    var bmp = new byte[14 + size];
+                    bmp[0] = (byte)'B'; bmp[1] = (byte)'M';
+                    BitConverter.GetBytes((int)(14 + size)).CopyTo(bmp, 2);
+                    BitConverter.GetBytes(14 + hdr + masks + colors * 4).CopyTo(bmp, 10);
+                    dib.CopyTo(bmp, 14);
+                    return bmp;
+                }
+                finally { GlobalUnlock(h); }
+            }
+            finally { CloseClipboard(); }
+        });
+
+        /// <summary>Mette negli appunti un file BMP (come CF_DIB).</summary>
+        public static bool SetImageBmp(byte[] bmp) => OnClipThread(() =>
+        {
+            if (bmp.Length < 54 || bmp[0] != 'B' || bmp[1] != 'M' || !Open()) return false;
+            try
+            {
+                EmptyClipboard();
+                int n = bmp.Length - 14;
+                IntPtr mem = GlobalAlloc(GMEM_MOVEABLE, (UIntPtr)n);
+                if (mem == IntPtr.Zero) return false;
+                IntPtr p = GlobalLock(mem);
+                Marshal.Copy(bmp, 14, p, n);
+                GlobalUnlock(mem);
+                if (SetClipboardData(CF_DIB, mem) == IntPtr.Zero) { GlobalFree(mem); return false; }
+                return true;
+            }
+            finally { CloseClipboard(); }
+        });
 
         private static T OnClipThread<T>(Func<T> f)
         {
@@ -649,6 +721,9 @@ namespace IpDeskCtrl.Screen
         public Task<List<string>> GetFilesAsync() => Task.Run(() => { try { return WinClip.GetFiles(); } catch { return new List<string>(); } });
         public Task<bool> SetFilesAsync(List<string> paths) => SetFilesAsync(paths, false);
         public Task<bool> SetFilesAsync(List<string> paths, bool move) => Task.Run(() => { try { return paths.Count > 0 && WinClip.SetFiles(paths, move); } catch { return false; } });
+        public Task<uint> SequenceAsync() => Task.FromResult(WinClip.Sequence());
+        public Task<byte[]?> GetImageAsync() => Task.Run(() => WinClip.GetImageBmp() is byte[] b ? ClipImage.BmpToPng(b) : null);
+        public Task<bool> SetImageAsync(byte[] png) => Task.Run(() => ClipImage.PngToBmp(png) is byte[] b && WinClip.SetImageBmp(b));
     }
 
     /// <summary>Servizio: appunti dell'utente attraverso il processo di supporto (testo e file).</summary>
@@ -662,7 +737,45 @@ namespace IpDeskCtrl.Screen
             return st == 0 ? Encoding.UTF8.GetString(data) : null;
         });
 
-        public Task SetTextAsync(string text) => Task.Run(() => { WinHelper.Current?.Ask(WinHelper.CmdClipSet, w => w.Write(text)); });
+        // (miglioria di Claude) se gli appunti dell'utente sono occupati da un altro programma si riprova; se non va,
+        // l'errore finisce nel registro invece di risultare «messo negli appunti»
+        public Task SetTextAsync(string text) => Task.Run(() =>
+        {
+            byte st = 255;
+            for (int i = 0; i < 4; i++)
+            {
+                var c = WinHelper.Current;
+                if (c == null) throw new InvalidOperationException("processo di supporto nella sessione dell'utente non attivo");
+                st = c.Ask(WinHelper.CmdClipSet, w => w.Write(text)).status;
+                if (st == 0) return;
+                Thread.Sleep(150);
+            }
+            throw new InvalidOperationException(st == 255 ? "processo di supporto non raggiungibile" : "appunti occupati da un altro programma");
+        });
+
+        public Task<uint> SequenceAsync() => Task.Run(() =>
+        {
+            var c = WinHelper.Current;
+            if (c == null) return 0u;
+            var (st, data) = c.Ask(WinHelper.CmdClipSeq);
+            return st == 0 && data.Length >= 4 ? BitConverter.ToUInt32(data, 0) : 0u;
+        });
+
+        public Task<byte[]?> GetImageAsync() => Task.Run(() =>
+        {
+            var c = WinHelper.Current;
+            if (c == null) return (byte[]?)null;
+            var (st, data) = c.Ask(WinHelper.CmdClipImgGet);
+            return st == 0 && data.Length > 54 ? ClipImage.BmpToPng(data) : null;
+        });
+
+        public Task<bool> SetImageAsync(byte[] png) => Task.Run(() =>
+        {
+            var c = WinHelper.Current;
+            var bmp = ClipImage.PngToBmp(png);
+            if (c == null || bmp == null) return false;
+            return c.Ask(WinHelper.CmdClipImgSet, w => { w.Write(bmp.Length); w.Write(bmp); }).status == 0;
+        });
 
         public Task<List<string>> GetFilesAsync() => Task.Run(() =>
         {

@@ -5,6 +5,7 @@ using System.Collections.Concurrent;
 using System.Threading;
 using System.Threading.Tasks;
 using IpDeskCtrl.Audio;
+using IpDeskCtrl.Input;
 using IpDeskCtrl.Net;
 using IpDeskCtrl.Screen;
 
@@ -150,6 +151,7 @@ namespace IpDeskCtrl.Core
                         if (PeerHas("tunnel") || AppVersion.Value(PeerCaps, "vdec").Length > 0 || PeerHas("mic")) Send(new MsgWriter(Msg.SetCodec).Str(P.S.VideoCodec).Build());
                         SetAudio(P.S.PlayAudio);
                         _ = Task.Run(ClipboardLoopAsync);
+                        _ = Task.Run(ResumeParkedAsync);   // (miglioria di Claude) file rimasti a metà per una caduta
                         if (!_throttleOff) { _throttleOff = true; PowerThrottle.SessionStarted(); }
                     }
                     StateChanged?.Invoke();
@@ -169,6 +171,10 @@ namespace IpDeskCtrl.Core
                     else Send(new MsgWriter(Msg.AuthResponse).I32(0).Build());
                     break;
                 }
+                case Msg.VirtualDisplays:
+                    VirtualCount = r.I32();
+                    MonitorsChanged?.Invoke();
+                    break;
                 case Msg.Monitors:
                 {
                     int n = Math.Clamp(r.I32(), 0, 32);
@@ -270,6 +276,9 @@ namespace IpDeskCtrl.Core
         }
 
         public void SelectMonitor(int index) => Send(new MsgWriter(Msg.SelectMonitor).I32(index).Build());
+        /// <summary>Monitor virtuali del PC remoto (-1 = driver assente o PC che non lo dice).</summary>
+        public int VirtualCount { get; private set; } = -1;
+        public void SetVirtualCount(int n) => Send(new MsgWriter(Msg.VirtualDisplays).I32(n).Build());
 
         // ------------------------------------------------------------------ 0.5: funzioni annunciate dall'altro PC
 
@@ -304,6 +313,7 @@ namespace IpDeskCtrl.Core
 
         /// <summary>Funzioni del PC remoto (vedi <see cref="AppVersion.Caps"/>); vuoto = 0.4.</summary>
         public string PeerCaps { get; private set; } = "";
+        protected override string PeerCapsText => PeerCaps;
         public bool PeerHas(string what) => AppVersion.Has(PeerCaps, what);
 
         // microfono di qui verso il PC remoto
@@ -500,8 +510,27 @@ namespace IpDeskCtrl.Core
         public void Key(int evdev, bool down)
         {
             if (evdev <= 0 || evdev > 65535) return;
-            Send(new MsgWriter(Msg.Key).U16((ushort)evdev).Bool(down).Build());
+            // (miglioria di Claude) Ctrl+V, Cmd+V o Maiusc+Ins: prima si mandano gli appunti di qui, poi il tasto, così
+            // si incolla il testo appena copiato anche se il controllo di ogni secondo non l'ha ancora mandato
+            switch (evdev)
+            {
+                case KeyMap.LeftCtrl: case KeyMap.RightCtrl: _ctrl = down; break;
+                case KeyMap.LeftShift: case KeyMap.RightShift: _shift = down; break;
+                case KeyMap.LeftMeta: case KeyMap.RightMeta: _meta = down; break;
+            }
+            bool paste = down && ((evdev == 47 && (_ctrl || _meta)) || (evdev == 110 && _shift));
+            byte[] msg = new MsgWriter(Msg.Key).U16((ushort)evdev).Bool(down).Build();
+            lock (_keyLock)
+            {
+                if (paste) _keyGate = _keyGate.ContinueWith(_ => PushClipboardNowAsync("incolla")).Unwrap();
+                if (!_keyGate.IsCompleted) { _keyGate = _keyGate.ContinueWith(_ => Send(msg)); return; }
+            }
+            Send(msg);
         }
+
+        private readonly object _keyLock = new();
+        private Task _keyGate = Task.CompletedTask;
+        private bool _ctrl, _shift, _meta;
 
         public void ReleaseAll() => Send(new MsgWriter(Msg.ReleaseAll).Build());
 
@@ -513,8 +542,30 @@ namespace IpDeskCtrl.Core
 
         protected override bool FilesAllowed => State == AcceptState.Accepted && InputAllowed;
 
-        protected override void OnFilesReceived(TransferPurpose purpose, string folder, List<string> topLevel, bool onClipboard) =>
+        protected override void OnFilesReceived(TransferPurpose purpose, string folder, List<string> topLevel, bool onClipboard)
+        {
+            if (purpose == TransferPurpose.PrintHere)
+            {
+                // (miglioria di Claude) stampa fatta sul PC remoto: si stampa qui
+                _ = Task.Run(() =>
+                {
+                    foreach (var f in topLevel)
+                    {
+                        string err = Printing.Print(f);
+                        SessionLog.Write($"STAMPA dal PC remoto {System.IO.Path.GetFileName(f)}: " + (err.Length == 0 ? "mandata alla stampante" : err));
+                        PrintArrived?.Invoke(f, err);
+                    }
+                });
+                return;
+            }
             FilesReceived?.Invoke(folder, topLevel, onClipboard);
+        }
+
+        /// <summary>(miglioria di Claude) Stampa arrivata dal PC remoto: file PDF ed esito ("" = mandata alla stampante).</summary>
+        public event Action<string, string>? PrintArrived;
+        /// <summary>(miglioria di Claude) Le stampe del PC remoto arrivano qui (stampante «IP-DESK-CTRL» accesa).</summary>
+        public bool PrintHereOn { get; private set; }
+        public void SetPrintHere(bool on) { PrintHereOn = on; Send(new MsgWriter(Msg.PrintHere).U8((byte)(on ? 1 : 0)).Build()); }
 
         /// <summary>Risposta alla richiesta di password (null = annulla: decide chi è davanti all'altro PC).</summary>
         public async Task AnswerPasswordAsync(PasswordChallenge c, string? password, bool remember)

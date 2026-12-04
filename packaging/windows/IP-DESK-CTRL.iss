@@ -55,6 +55,9 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "servizio"; Description: "Accesso completo: richieste UAC, schermata di blocco, programmi da amministratore e Ctrl+Alt+Canc (servizio di Windows; serve l'installazione come amministratore)"; GroupDescription: "Accesso:"; Check: IsAdminInstallMode
 Name: "ffmpeg"; Description: "Scarica ffmpeg per il video compresso H.264, H.265 e AV1 (circa 150 MB da GitHub; senza, si usano i riquadri JPEG)"; GroupDescription: "Video:"
+#ifexist "vdd\VirtualDisplayDriver\MttVDD.inf"
+Name: "vdd"; Description: "Monitor virtuali: prepara il driver open source Virtual Display Driver (nessun monitor finché non lo aggiungi dal visore)"; GroupDescription: "Monitor virtuali:"; Check: IsAdminInstallMode
+#endif
 Name: "autostart"; Description: "Avvia IP-DESK-CTRL all'accesso a Windows (così il PC è sempre raggiungibile col suo numero)"; GroupDescription: "Avvio:"; Flags: unchecked
 
 [Dirs]
@@ -67,6 +70,11 @@ Source: "{#SourceDir}\IP-DESK-CTRL.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
 Source: "..\..\README.md"; DestDir: "{app}"; Flags: ignoreversion
+#ifexist "vdd\VirtualDisplayDriver\MttVDD.inf"
+; (miglioria di Claude) driver dei monitor virtuali, preparato dall'attività «vdd»
+Source: "vdd\*"; DestDir: "{app}\vdd"; Flags: ignoreversion recursesubdirs; Tasks: vdd
+Source: "vdd-prepara.ps1"; DestDir: "{app}\vdd"; Flags: ignoreversion; Tasks: vdd
+#endif
 
 [Icons]
 Name: "{autoprograms}\IP-DESK-CTRL"; Filename: "{app}\IP-DESK-CTRL.exe"
@@ -81,6 +89,9 @@ Root: HKLM; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System";
 Filename: "{sys}\sc.exe"; Parameters: "create IPDeskCtrl binPath= ""\""{app}\IP-DESK-CTRL.exe\"" --service"" start= auto DisplayName= ""IP-DESK-CTRL accesso completo"""; Flags: runhidden; Tasks: servizio
 Filename: "{sys}\sc.exe"; Parameters: "description IPDeskCtrl ""Permette a IP-DESK-CTRL di mostrare e comandare le richieste UAC, la schermata di blocco e i programmi da amministratore durante i collegamenti accettati."""; Flags: runhidden; Tasks: servizio
 Filename: "{app}\IP-DESK-CTRL.exe"; Parameters: "--scarica-ffmpeg ""{app}"""; StatusMsg: "Scarico ffmpeg per il video compresso (circa 150 MB)..."; Flags: runhidden waituntilterminated; Tasks: ffmpeg; Check: NoFfmpeg
+#ifexist "vdd\VirtualDisplayDriver\MttVDD.inf"
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\vdd\vdd-prepara.ps1"""; StatusMsg: "Preparo il driver dei monitor virtuali..."; Flags: runhidden waituntilterminated; Tasks: vdd
+#endif
 Filename: "{sys}\sc.exe"; Parameters: "start IPDeskCtrl"; Flags: runhidden; Tasks: servizio
 ; «Avvia IP-DESK-CTRL» a fine installazione: come l'utente che ha avviato l'installatore, NON come amministratore.
 ; Un programma da amministratore non riceve i file trascinati da Esplora risorse (Windows li blocca, UIPI).
