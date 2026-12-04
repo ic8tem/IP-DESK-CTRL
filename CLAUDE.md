@@ -39,5 +39,12 @@ Autore: Costantino Cerrotta IC8TEM. Rispondere sempre in **italiano**.
 - **Flathub**: NON aprire richieste con l'IA (regola di Flathub, AGENTS.md del loro repository). Fork `ic8tem/flathub`, ramo `io.github.ic8tem.IP-DESK-CTRL`, pronto ma senza richiesta.
 - Drag & drop verso il proprio PC (0.5.41): da confermare con una prova reale; nel registro le righe «TRASCINAMENTO lasciato…».
 
+## Pronti per la 0.5.46 (non ancora pubblicata, aspettare il «sì» dell'autore)
+Appunti (testo all'inizio e prima di Ctrl+V, immagini su tutti i sistemi, Android compreso), ricollegamento per 30 minuti,
+10 fps con piccoli cambiamenti, monitor in finestre separate (⧉), monitor virtuali + driver nell'installatore x64,
+avvisi sul telefono (voce «Avvisami…» nel «···» di Collegamenti precedenti, controllo orario su Android),
+ripresa dei file dopo una caduta (messaggi 0xA2/0xA3, cap `fileresume`), stampa remota nei due versi
+(cap `print`/`printer`, messaggio 0xA4, `Core/Printing.cs`).
+
 ## Già presenti (non rifarli)
 Lavagna sullo schermo (`DrawOverlay.cs`), registrazione MP4, chat, barra dei tasti speciali su Android, comando del telefono Android (Accessibilità), ricollegamento automatico, registro «Accessi a questo PC» (`AccessLog.cs`, 0.5.43).
