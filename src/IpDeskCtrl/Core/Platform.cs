@@ -54,6 +54,8 @@ namespace IpDeskCtrl.Core
         public static Action<bool>? KeepAwake { get; set; }
         /// <summary>(miglioria di Claude) Avvisi sul telefono: attiva (true) o ferma il controllo orario dei PC «avvisami». null = non disponibile.</summary>
         public static Action<bool>? ScheduleWatch { get; set; }
+        /// <summary>(miglioria di Claude) Stampa un file con la stampante predefinita ("" = mandato). null = <see cref="Printing.Print"/> normale.</summary>
+        public static Func<string, string>? PrintFile { get; set; }
         /// <summary>Schermo intero dell'intera app (Android: modalità immersiva).</summary>
         public static Action<bool>? FullScreen { get; set; }
         /// <summary>Lettura di un codice QR con la fotocamera (Android); null = non disponibile.</summary>

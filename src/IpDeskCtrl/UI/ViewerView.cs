@@ -916,6 +916,15 @@ namespace IpDeskCtrl.UI
                 Add(L.T("Manda i file copiati su questo PC (incollali di là con Ctrl+V)"), s.InputAllowed, () => _ = SendLocalClipboardAsync());
             Add(L.T("Scegli file da mandare…"), s.InputAllowed, () => _ = PickAndSendAsync());
             if (!Platform.IsMobile) Add(L.T("Apri la cartella dei file ricevuti"), true, () => MainView.OpenPath(Platform.Received));
+            // (miglioria di Claude) stampa remota nei due versi
+            if (s.PeerHas("print"))
+            {
+                menu.Items.Add(new Separator());
+                Add(L.T("Stampa un documento sul PC remoto…"), s.InputAllowed, () => _ = PickAndSendAsync(TransferPurpose.Print));
+                if (s.PeerHas("printer"))
+                    Add(s.PrintHereOn ? L.T("✓ Le stampe del PC remoto arrivano qui (stampante «IP-DESK-CTRL»)") : L.T("Fai arrivare qui le stampe del PC remoto (stampante «IP-DESK-CTRL»)"),
+                        s.InputAllowed, () => s.SetPrintHere(!s.PrintHereOn));
+            }
             if (s.PeerHas("drive"))
             {
                 menu.Items.Add(new Separator());
@@ -1022,12 +1031,13 @@ namespace IpDeskCtrl.UI
             return true;
         }
 
-        private async Task PickAndSendAsync()
+        private async Task PickAndSendAsync(TransferPurpose purpose = TransferPurpose.Paste)
         {
             var s = _session;
             var top = TopLevel.GetTopLevel(this);
             if (s == null || top == null) return;
-            var picked = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { AllowMultiple = true, Title = L.T("File da mandare al PC remoto") });
+            var picked = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { AllowMultiple = true,
+                Title = purpose == TransferPurpose.Print ? L.T("Documenti da stampare sul PC remoto") : L.T("File da mandare al PC remoto") });
             if (picked.Count == 0) return;
             var items = new List<TransferItem>();
             foreach (var f in picked)
@@ -1037,7 +1047,7 @@ namespace IpDeskCtrl.UI
                 var file = f;
                 items.Add(new TransferItem(f.Name, size, async () => await file.OpenReadAsync()));
             }
-            await Task.Run(() => s.SendFilesAsync(items, TransferPurpose.Paste));
+            await Task.Run(() => s.SendFilesAsync(items, purpose));
         }
 
         private void OnDrop(DragEventArgs e)
@@ -1688,6 +1698,10 @@ namespace IpDeskCtrl.UI
                              (onClip ? (Platform.IsMobile ? "." : L.T(": sono negli appunti, incollali con Ctrl+V dove vuoi.")) : "."), true);
                 });
                 s.TunnelMessage += m => Dispatcher.UIThread.Post(() => ShowNote(m));
+                s.PrintArrived += (pdf, err) => Dispatcher.UIThread.Post(() =>
+                    ShowNote(err.Length == 0 ? L.F("Stampa dal PC remoto mandata alla stampante di qua ({0}).", System.IO.Path.GetFileName(pdf))
+                                             : L.F("Stampa dal PC remoto non stampata ({0}): il PDF è in {1}", err, System.IO.Path.GetDirectoryName(pdf) ?? ""), true,
+                             System.IO.Path.GetDirectoryName(pdf)));
                 s.ChatReceived += t => Dispatcher.UIThread.Post(() =>
                 {
                     _chat?.Add(false, t);

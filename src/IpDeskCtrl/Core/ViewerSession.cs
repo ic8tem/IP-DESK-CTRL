@@ -542,8 +542,30 @@ namespace IpDeskCtrl.Core
 
         protected override bool FilesAllowed => State == AcceptState.Accepted && InputAllowed;
 
-        protected override void OnFilesReceived(TransferPurpose purpose, string folder, List<string> topLevel, bool onClipboard) =>
+        protected override void OnFilesReceived(TransferPurpose purpose, string folder, List<string> topLevel, bool onClipboard)
+        {
+            if (purpose == TransferPurpose.PrintHere)
+            {
+                // (miglioria di Claude) stampa fatta sul PC remoto: si stampa qui
+                _ = Task.Run(() =>
+                {
+                    foreach (var f in topLevel)
+                    {
+                        string err = Printing.Print(f);
+                        SessionLog.Write($"STAMPA dal PC remoto {System.IO.Path.GetFileName(f)}: " + (err.Length == 0 ? "mandata alla stampante" : err));
+                        PrintArrived?.Invoke(f, err);
+                    }
+                });
+                return;
+            }
             FilesReceived?.Invoke(folder, topLevel, onClipboard);
+        }
+
+        /// <summary>(miglioria di Claude) Stampa arrivata dal PC remoto: file PDF ed esito ("" = mandata alla stampante).</summary>
+        public event Action<string, string>? PrintArrived;
+        /// <summary>(miglioria di Claude) Le stampe del PC remoto arrivano qui (stampante «IP-DESK-CTRL» accesa).</summary>
+        public bool PrintHereOn { get; private set; }
+        public void SetPrintHere(bool on) { PrintHereOn = on; Send(new MsgWriter(Msg.PrintHere).U8((byte)(on ? 1 : 0)).Build()); }
 
         /// <summary>Risposta alla richiesta di password (null = annulla: decide chi è davanti all'altro PC).</summary>
         public async Task AnswerPasswordAsync(PasswordChallenge c, string? password, bool remember)

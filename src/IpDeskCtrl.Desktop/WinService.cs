@@ -351,6 +351,23 @@ namespace IpDeskCtrl.Desktop
         [DllImport("userenv.dll", SetLastError = true)] private static extern bool CreateEnvironmentBlock(out IntPtr env, IntPtr token, bool inherit);
         [DllImport("userenv.dll", SetLastError = true)] private static extern bool DestroyEnvironmentBlock(IntPtr env);
 
+        /// <summary>
+        /// (miglioria di Claude) Stampa remota con il servizio: il documento si stampa come l'utente della console
+        /// (la sua stampante predefinita, il suo programma associato), non come SYSTEM. "" = mandato.
+        /// </summary>
+        public static string PrintAsConsoleUser(string path)
+        {
+            try
+            {
+                string p = path.Replace("'", "''");
+                string script = $"$p='{p}'; try {{ Start-Process -FilePath $p -Verb Print -WindowStyle Hidden }} catch {{ Start-Process -FilePath $p }}";
+                string enc = Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
+                AsUserInSession(WTSGetActiveConsoleSessionId(), "powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -EncodedCommand " + enc);
+                return "";
+            }
+            catch (Exception ex) { return ex.Message; }
+        }
+
         /// <summary>Avvia un programma come l'utente collegato a quella sessione (non come SYSTEM).</summary>
         public static void AsUserInSession(uint session, string commandLine)
         {

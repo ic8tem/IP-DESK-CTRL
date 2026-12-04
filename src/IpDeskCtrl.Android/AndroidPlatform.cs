@@ -51,6 +51,8 @@ namespace IpDeskCtrl.Android
                 }
                 catch (Exception ex) { ErrorLog.Write("Condivisione del registro: " + ex.Message); }
             };
+            // (miglioria di Claude) stampa arrivata dal PC remoto: il telefono non stampa da solo, il PDF si apre e si stampa da lì
+            Platform.PrintFile = path => { Platform.Open?.Invoke(path); return L.T("aperta sul telefono: stampala dall'app che la mostra"); };
             Platform.ScheduleWatch = on => WatchJob.Schedule(a.ApplicationContext ?? a, on);
             Platform.Dictate = () => MainActivity.Current?.DictateAsync() ?? Task.FromResult<string?>(null);
             IpDeskCtrl.Core.VolumeControl.Platform = action =>

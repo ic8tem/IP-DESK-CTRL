@@ -18,7 +18,9 @@ namespace IpDeskCtrl.Core
         Drop = 0,        // trascinati sulla finestra del visore: di là si incollano dove sono stati lasciati
         Paste = 1,       // copiati negli appunti di qua e mandati con il pulsante della plancia
         Fetch = 2,       // chiesti dall'altro PC (i file che ho negli appunti)
-        PasteKeys = 3    // Ctrl+V nella finestra del visore con file negli appunti di qua: di là si incollano subito
+        PasteKeys = 3,   // Ctrl+V nella finestra del visore con file negli appunti di qua: di là si incollano subito
+        Print = 4,       // (miglioria di Claude) documento da stampare sul PC che lo riceve
+        PrintHere = 5    // (miglioria di Claude) stampa fatta sulla stampante «IP-DESK-CTRL» del PC remoto: si stampa da chi comanda
     }
 
     /// <summary>Avanzamento di un trasferimento, per l'interfaccia.</summary>
@@ -512,7 +514,7 @@ namespace IpDeskCtrl.Core
             var top = inc.TopLevel.Distinct().Select(t => Path.Combine(inc.Folder, t)).ToList();
             bool onClip = false;
             var clip = Platform.Clipboard;
-            if (clip != null && top.Count > 0)
+            if (clip != null && top.Count > 0 && inc.Purpose != TransferPurpose.Print && inc.Purpose != TransferPurpose.PrintHere)
             {
                 // trascinati sul PC remoto: all'incolla si spostano dove sono stati lasciati (Scrivania, cartella…)
                 try { onClip = await clip.SetFilesAsync(top, inc.Purpose == TransferPurpose.Drop); } catch { }

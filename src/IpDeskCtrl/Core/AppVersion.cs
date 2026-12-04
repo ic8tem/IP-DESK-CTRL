@@ -16,13 +16,14 @@ namespace IpDeskCtrl.Core
         ///   mic = microfono del visore riprodotto sull'host · res = risoluzione adattata alla finestra del visore ·
         ///   vol = volume dell'host · drive = cartella del visore come disco dell'host
         /// </summary>
-        public const string Caps = "mic res vol drive tunnel resume visible fs chat draw rec access dragout fitview clipimg vdd fileresume";
+        public const string Caps = "mic res vol drive tunnel resume visible fs chat draw rec access dragout fitview clipimg vdd fileresume print";
 
         /// <summary>Funzioni di questo PC da annunciare, con i codec video che sa decodificare (vdec=h264,hevc,av1).</summary>
         public static string CapsNow()
         {
             var dec = Screen.Ffmpeg.Decoders();
-            return dec.Length > 0 ? Caps + " vdec=" + string.Join(",", dec) : Caps;
+            string caps = OperatingSystem.IsWindows() ? Caps + " printer" : Caps;   // (miglioria di Claude) stampante «IP-DESK-CTRL»
+            return dec.Length > 0 ? caps + " vdec=" + string.Join(",", dec) : caps;
         }
 
         public static bool Has(string caps, string what) => (" " + caps + " ").Contains(" " + what + " ");

@@ -277,6 +277,26 @@ namespace IpDeskCtrl.Core
             Close(why);
         }
 
+        // (miglioria di Claude) stampante «IP-DESK-CTRL»: le stampe di questo PC vanno a chi comanda
+        private Action<string>? _printSink;
+
+        private void SetPrintHere(bool on)
+        {
+            if (on && _printSink == null)
+            {
+                Action<string> sink = pdf => _ = SendFilesAsync(FromPaths(new[] { pdf }), TransferPurpose.PrintHere);
+                string err = Printing.Acquire(sink);
+                if (err.Length == 0) { _printSink = sink; Note(L.T("Sul PC remoto c'è la stampante «IP-DESK-CTRL»: quello che stampi lì arriva alla stampante di qua.")); }
+                else Note(L.T("Stampante «IP-DESK-CTRL» non creata: ") + err);
+            }
+            else if (!on && _printSink != null)
+            {
+                Printing.Release(_printSink);
+                _printSink = null;
+                Note(L.T("Stampante «IP-DESK-CTRL» tolta dal PC remoto."));
+            }
+        }
+
         /// <summary>(miglioria di Claude) Quanti monitor virtuali ha questo PC (-1 = driver assente).</summary>
         private void SendVirtualDisplays()
         {
@@ -416,6 +436,14 @@ namespace IpDeskCtrl.Core
                 }
                 case Msg.TunnelData: { int id = r.I32(); _tunnels?.OnData(id, r.Rest()); break; }
                 case Msg.TunnelClose: _tunnels?.OnClose(r.I32()); break;
+                case Msg.PrintHere:
+                {
+                    // (miglioria di Claude) chi comanda vuole ricevere le stampe di questo PC
+                    bool on = r.U8() == 1;
+                    if (!_allowInput) break;
+                    _ = Task.Run(() => SetPrintHere(on));
+                    break;
+                }
                 case Msg.VirtualDisplays:
                 {
                     int want = r.I32();
@@ -579,6 +607,20 @@ namespace IpDeskCtrl.Core
         /// </summary>
         protected override void OnFilesReceived(TransferPurpose purpose, string folder, List<string> topLevel, bool onClipboard)
         {
+            if (purpose == TransferPurpose.Print)
+            {
+                // (miglioria di Claude) stampa remota: il documento si stampa qui con il programma associato
+                _ = Task.Run(() =>
+                {
+                    foreach (var f in topLevel.Where(System.IO.File.Exists))
+                    {
+                        string err = Printing.Print(f);
+                        SessionLog.Write($"STAMPA {System.IO.Path.GetFileName(f)} da {Identity.Format(PeerNumber)}: " + (err.Length == 0 ? "mandata alla stampante" : err));
+                        Note(err.Length == 0 ? L.F("{0} mandato alla stampante del PC remoto.", System.IO.Path.GetFileName(f)) : L.F("{0} non stampato: {1}", System.IO.Path.GetFileName(f), err));
+                    }
+                });
+                return;
+            }
             string what = topLevel.Count == 1 ? L.T("1 elemento") : L.F("{0} elementi", topLevel.Count);
             // file messi negli appunti da noi: non vanno riannunciati al visore (tornerebbero indietro)
             if (onClipboard) _clipFiles = new List<string>(topLevel);
@@ -1087,6 +1129,7 @@ namespace IpDeskCtrl.Core
 
         protected override void OnClosing()
         {
+            if (_printSink != null) { try { Printing.Release(_printSink); } catch { } _printSink = null; }
             try
             {
                 var now = DateTime.UtcNow;
