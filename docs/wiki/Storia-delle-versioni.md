@@ -3,6 +3,16 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.6.0 — 4 dicembre 2026
+- **Monitor virtuali (Windows x64)**: l'installatore include il driver open source Virtual Display Driver; dal visore, nel menu Tasti, «Aggiungi/Togli un monitor virtuale» crea o toglie monitor sul PC remoto (fino a 8), anche su un mini PC senza schermi.
+- **Più monitor insieme**: con il pulsante ⧉ (plancia o menu Tasti) un altro schermo dello stesso PC remoto si apre in una finestra separata.
+- **Stampa remota nei due versi**: «Stampa un documento sul PC remoto…» manda un documento qualsiasi alla stampante di là; con «Fai arrivare qui le stampe del PC remoto» sul PC Windows remoto compare la stampante «IP-DESK-CTRL» e quello che ci si stampa esce dalla stampante di qua.
+- **Avvisi sul telefono (Android)**: nel «···» di un collegamento precedente, «Avvisami…»: ogni ora l'app controlla quel PC e avvisa se si spegne, si riaccende o rifiuta una richiesta di collegamento.
+- **Ripresa dei file dopo una caduta**: se il collegamento cade durante un invio di file e torna entro 30 minuti, il trasferimento riparte da dove era rimasto (servono la 0.6.0 da tutte e due le parti).
+- **Immagini negli appunti**: le immagini copiate passano da un PC all'altro su Windows, macOS, Linux e Android; il testo copiato prima di collegarsi arriva subito e prima di ogni Ctrl+V.
+- **Ricollegamento più tenace**: dopo una caduta il visore riprova per 30 minuti e subito quando cambia la rete.
+- **Meno traffico a schermo fermo**: con piccoli cambiamenti (un orologio, un cursore) e nessun comando la cattura scende a 10 immagini al secondo.
+
 ## 0.5.45 — 4 dicembre 2026
 - **Android, l'app si chiudeva da sola dopo pochi secondi (0.5.43–0.5.44)**: il controllo del cambio di rete non può più far chiudere l'app e parte solo a programma avviato.
 - **Android, errori che chiudono l'app**: l'app prova a restare aperta, annota l'errore e al riavvio propone di condividerne il dettaglio («L'app si è chiusa per un errore» → Condividi il registro).
