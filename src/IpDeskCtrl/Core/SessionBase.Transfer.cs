@@ -137,7 +137,7 @@ namespace IpDeskCtrl.Core
             ClipLog($"immagine copiata su questo PC ({png.Length / 1024} kB PNG): mandata negli appunti di {PeerLabel}");
         }
 
-        private void OnRemoteClipImage(byte[] png, bool _)
+        private void OnRemoteClipImage(byte[] png, bool compressed)
         {
             var clip = Platform.Clipboard;
             if (clip == null || !FilesAllowed) { ClipLog($"immagine da {PeerLabel} scartata: " + (clip == null ? "su questo PC non ci sono appunti" : "solo visione"), "imgdenied"); return; }

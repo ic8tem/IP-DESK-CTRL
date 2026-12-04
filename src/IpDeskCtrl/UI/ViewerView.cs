@@ -386,6 +386,11 @@ namespace IpDeskCtrl.UI
             Vol(L.T("Volume del PC remoto +"), VolumeControl.Up);
             Vol(L.T("Volume del PC remoto −"), VolumeControl.Down);
             Vol(L.T("Volume del PC remoto: muto sì/no"), VolumeControl.Mute);
+            // (miglioria di Claude) altro monitor in una nuova finestra anche dal menu Tasti
+            var monItem = new MenuItem { Header = L.T("Apri un altro schermo del PC remoto in una nuova finestra") };
+            monItem.Click += (_, _) => _moreMon.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            menu.Opening += (_, _) => monItem.IsVisible = _moreMon.IsVisible;
+            menu.Items.Add(monItem);
             var panelItem = new MenuItem { Header = L.T("Pannello scorciatoie") };
             panelItem.Click += (_, _) => OpenPanel(false);
             menu.Items.Add(panelItem);
