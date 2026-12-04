@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "De vinger werkt als touchpad. Gebaren, tijden en snelheid wijzig je met de knop «Gebaren»; twee gespreide vingers = zoom.",
  "Scrivi lì il testo copiato qui": "Hier gekopieerde tekst daar typen",
  "Negli appunti di questo PC non c'è testo.": "Er staat geen tekst op het klembord van deze pc.",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekst te lang om te typen (meer dan 20000 tekens): gebruik Ctrl+V."
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekst te lang om te typen (meer dan 20000 tekens): gebruik Ctrl+V.",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · ik maak zelf opnieuw verbinding (poging {1}, nog {2} min)…"
 }

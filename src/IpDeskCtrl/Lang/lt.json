@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Pirštas veikia kaip jutiklinis kilimėlis. Gestus, laikus ir greitį keiti mygtuku «Gestai»; du išskėsti pirštai = mastelis.",
  "Scrivi lì il testo copiato qui": "Įrašyti ten čia nukopijuotą tekstą",
  "Negli appunti di questo PC non c'è testo.": "Šio kompiuterio iškarpinėje nėra teksto.",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekstas per ilgas rašyti (daugiau nei 20000 simbolių): naudokite Ctrl+V."
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekstas per ilgas rašyti (daugiau nei 20000 simbolių): naudokite Ctrl+V.",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · jungiuosi iš naujo pats (bandymas {1}, tęsiu dar {2} min.)…"
 }

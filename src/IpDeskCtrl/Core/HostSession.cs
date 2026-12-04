@@ -49,6 +49,7 @@ namespace IpDeskCtrl.Core
 
         // 0.5: microfono del visore, risoluzione adattata, cartella condivisa
         public string PeerCaps { get; private set; } = "";
+        protected override string PeerCapsText => PeerCaps;
         private IAudioPlayer? _mic;
         private readonly object _micLock = new();
         private readonly DisplayResizer _resizer = new();
@@ -803,7 +804,7 @@ namespace IpDeskCtrl.Core
                     if (changedNow) _lastChangeAt = Environment.TickCount64;
                     var (q, scale) = Quality.Of(_quality, _autoLevel);
                     Frame f = ScaleForViewer(raw, half, scale, changedNow);
-                    int interval = FrameInterval();
+                    int interval = changedNow ? SmallChangeInterval(FrameInterval()) : FrameInterval();
 
                     if (_fullNext && _video != null) _videoRestart = true;      // «Aggiorna»: nuovo fotogramma chiave
                     if (SendVideo(f, _quality))
@@ -875,12 +876,46 @@ namespace IpDeskCtrl.Core
         }
 
         /// <summary>Confronta la cattura con la precedente (memcmp: meno di 1 ms per uno schermo Full HD).</summary>
+        private double _changedBand = 1;
+        private bool _smallMode;
+        private long _smallLogAt = -60000;
+
+        /// <summary>
+        /// (miglioria di Claude) Cambia solo una fascia piccola dello schermo (meno di un quarto, es. il waterfall) e da
+        /// 2 s nessuno usa mouse e tastiera: 10 fotogrammi al secondo invece di 25, meno processore e meno banda; al primo
+        /// movimento del mouse o tasto si torna subito a piena velocità.
+        /// </summary>
+        private int SmallChangeInterval(int interval)
+        {
+            bool small = _changedBand < 0.25 && Environment.TickCount64 - _lastInputAt > 2000 && _quality != "rapida";
+            if (small != _smallMode)
+            {
+                _smallMode = small;
+                if (Environment.TickCount64 - _smallLogAt < 60000) return small ? Math.Max(interval, 100) : interval;   // registro: al massimo una riga al minuto
+                _smallLogAt = Environment.TickCount64;
+                SessionLog.Write(small ? $"SCHERMO cambia solo una fascia ({_changedBand:P0}): 10 fotogrammi al secondo finché non si usa mouse o tastiera"
+                                       : "SCHERMO di nuovo a piena velocità");
+            }
+            return small ? Math.Max(interval, 100) : interval;
+        }
+
         private bool FrameChanged(Frame raw)
         {
             int len = raw.Stride * raw.Height;
             if (len <= 0 || len > raw.Data.Length) return true;
             var cur = raw.Data.AsSpan(0, len);
-            if (raw.Width == _prevW && raw.Height == _prevH && _prevRaw.Length == len && cur.SequenceEqual(_prevRaw)) return false;
+            if (raw.Width == _prevW && raw.Height == _prevH && _prevRaw.Length == len)
+            {
+                if (cur.SequenceEqual(_prevRaw)) return false;
+                // (miglioria di Claude) quanta parte dello schermo cambia: la fascia tra la prima e l'ultima riga diversa.
+                // Un waterfall o un orologio muovono poco; se nessuno sta usando mouse e tastiera, basta mandarli più di rado.
+                int st = raw.Stride, top = 0, bottom = raw.Height - 1;
+                var prev = _prevRaw.AsSpan(0, len);
+                while (top < raw.Height && cur.Slice(top * st, st).SequenceEqual(prev.Slice(top * st, st))) top++;
+                while (bottom > top && cur.Slice(bottom * st, st).SequenceEqual(prev.Slice(bottom * st, st))) bottom--;
+                _changedBand = raw.Height > 0 ? (bottom - top + 1) / (double)raw.Height : 1;
+            }
+            else _changedBand = 1;
             if (_prevRaw.Length != len) _prevRaw = new byte[len];
             cur.CopyTo(_prevRaw);
             _prevW = raw.Width; _prevH = raw.Height;

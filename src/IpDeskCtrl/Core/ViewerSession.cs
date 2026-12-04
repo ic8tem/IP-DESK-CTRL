@@ -305,6 +305,7 @@ namespace IpDeskCtrl.Core
 
         /// <summary>Funzioni del PC remoto (vedi <see cref="AppVersion.Caps"/>); vuoto = 0.4.</summary>
         public string PeerCaps { get; private set; } = "";
+        protected override string PeerCapsText => PeerCaps;
         public bool PeerHas(string what) => AppVersion.Has(PeerCaps, what);
 
         // microfono di qui verso il PC remoto

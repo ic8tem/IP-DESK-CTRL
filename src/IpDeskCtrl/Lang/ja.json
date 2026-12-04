@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "指はタッチパッドとして動作します。ジェスチャー、時間、速度は «ジェスチャー» ボタンで変更。2 本指を広げる = ズーム。",
  "Scrivi lì il testo copiato qui": "ここでコピーした文字をあちらで入力",
  "Negli appunti di questo PC non c'è testo.": "このPCのクリップボードに文字がありません。",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "入力するには長すぎます（20000文字超）：Ctrl+V を使ってください。"
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "入力するには長すぎます（20000文字超）：Ctrl+V を使ってください。",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · 自動で再接続中（{1} 回目、あと {2} 分続けます）…"
 }

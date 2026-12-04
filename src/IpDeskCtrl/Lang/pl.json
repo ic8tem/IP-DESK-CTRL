@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Palec działa jak touchpad. Gesty, czasy i prędkość zmieniasz przyciskiem «Gesty»; dwa rozsunięte palce = zoom.",
  "Scrivi lì il testo copiato qui": "Wpisz tam tekst skopiowany tutaj",
  "Negli appunti di questo PC non c'è testo.": "W schowku tego komputera nie ma tekstu.",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekst za długi do wpisania (ponad 20000 znaków): użyj Ctrl+V."
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekst za długi do wpisania (ponad 20000 znaków): użyj Ctrl+V.",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · łączę się ponownie sam (próba {1}, jeszcze przez {2} min)…"
 }

@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "আঙুল টাচপ্যাডের মতো কাজ করে। অঙ্গভঙ্গি, সময় ও গতি «অঙ্গভঙ্গি» বোতামে বদলান; দুই ছড়ানো আঙুল = জুম।",
  "Scrivi lì il testo copiato qui": "এখানে কপি করা লেখা সেখানে টাইপ করুন",
  "Negli appunti di questo PC non c'è testo.": "এই পিসির ক্লিপবোর্ডে কোনো লেখা নেই।",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "টাইপ করার জন্য লেখা খুব লম্বা (20000 অক্ষরের বেশি): Ctrl+V ব্যবহার করুন।"
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "টাইপ করার জন্য লেখা খুব লম্বা (20000 অক্ষরের বেশি): Ctrl+V ব্যবহার করুন।",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · নিজে থেকে আবার যুক্ত হচ্ছি (চেষ্টা {1}, আরও {2} মিনিট)…"
 }

@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Fingeren fungerer som styreflate. Bevegelser, tider og hastighet endres med knappen «Bevegelser»; to spredte fingre = zoom.",
  "Scrivi lì il testo copiato qui": "Skriv der teksten som er kopiert her",
  "Negli appunti di questo PC non c'è testo.": "Det er ingen tekst på utklippstavlen til denne PC-en.",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "For lang tekst å skrive (over 20000 tegn): bruk Ctrl+V."
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "For lang tekst å skrive (over 20000 tegn): bruk Ctrl+V.",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · kobler til igjen selv (forsøk {1}, fortsetter {2} min til)…"
 }

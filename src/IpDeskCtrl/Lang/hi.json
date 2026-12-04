@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "उँगली टचपैड की तरह काम करती है। जेस्चर, समय और गति «जेस्चर» बटन से बदलें; दो फैली उँगलियाँ = ज़ूम।",
  "Scrivi lì il testo copiato qui": "यहाँ कॉपी किया गया पाठ वहाँ टाइप करें",
  "Negli appunti di questo PC non c'è testo.": "इस पीसी के क्लिपबोर्ड में कोई पाठ नहीं है।",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "टाइप करने के लिए पाठ बहुत लंबा है (20000 से अधिक अक्षर): Ctrl+V का उपयोग करें।"
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "टाइप करने के लिए पाठ बहुत लंबा है (20000 से अधिक अक्षर): Ctrl+V का उपयोग करें।",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · अपने-आप फिर से जुड़ रहा हूँ (प्रयास {1}, अभी {2} मिनट और)…"
 }

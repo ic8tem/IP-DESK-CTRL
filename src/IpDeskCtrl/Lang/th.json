@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "นิ้วทำงานเหมือนทัชแพด เปลี่ยนท่าทาง เวลา และความเร็วด้วยปุ่ม «ท่าทาง» สองนิ้วกางออก = ซูม",
  "Scrivi lì il testo copiato qui": "พิมพ์ข้อความที่คัดลอกจากที่นี่ไปที่นั่น",
  "Negli appunti di questo PC non c'è testo.": "ไม่มีข้อความในคลิปบอร์ดของพีซีเครื่องนี้",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "ข้อความยาวเกินจะพิมพ์ (เกิน 20000 ตัวอักษร): ใช้ Ctrl+V"
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "ข้อความยาวเกินจะพิมพ์ (เกิน 20000 ตัวอักษร): ใช้ Ctrl+V",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · กำลังเชื่อมต่อใหม่เอง (ครั้งที่ {1} ทำต่ออีก {2} นาที)…"
 }

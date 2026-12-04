@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Az ujj érintőpadként működik. A gesztusokat, időket és sebességet a «Gesztusok» gombbal módosítod; két széthúzott ujj = nagyítás.",
  "Scrivi lì il testo copiato qui": "Az itt másolt szöveg begépelése ott",
  "Negli appunti di questo PC non c'è testo.": "A gép vágólapján nincs szöveg.",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Túl hosszú szöveg a begépeléshez (20000 karakter felett): használja a Ctrl+V-t."
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Túl hosszú szöveg a begépeléshez (20000 karakter felett): használja a Ctrl+V-t.",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · magától újracsatlakozom ({1}. kísérlet, még {2} percig)…"
 }

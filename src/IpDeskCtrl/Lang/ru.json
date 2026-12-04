@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Палец работает как тачпад. Жесты, время и скорость меняются кнопкой «Жесты»; два разведённых пальца = масштаб.",
  "Scrivi lì il testo copiato qui": "Напечатать там текст, скопированный здесь",
  "Negli appunti di questo PC non c'è testo.": "В буфере обмена этого ПК нет текста.",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Текст слишком длинный для набора (более 20000 символов): используйте Ctrl+V."
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Текст слишком длинный для набора (более 20000 символов): используйте Ctrl+V.",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · переподключаюсь сам (попытка {1}, ещё {2} мин)…"
 }

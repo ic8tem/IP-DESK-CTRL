@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "手指像觸控板一樣運作。手勢、時間和速度用 «手勢» 按鈕變更；雙指張開 = 縮放。",
  "Scrivi lì il testo copiato qui": "在那邊輸入這裡複製的文字",
  "Negli appunti di questo PC non c'è testo.": "此電腦的剪貼簿中沒有文字。",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "文字太長無法輸入（超過 20000 個字元）：請用 Ctrl+V。"
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "文字太長無法輸入（超過 20000 個字元）：請用 Ctrl+V。",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · 正在自動重新連線（第 {1} 次，還會繼續 {2} 分鐘）…"
 }

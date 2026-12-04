@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Fingurinn virkar sem snertiflötur. Bendingum, tímum og hraða er breytt með hnappinum «Bendingar»; tveir dreifðir fingur = aðdráttur.",
  "Scrivi lì il testo copiato qui": "Skrifa þar textann sem var afritaður hér",
  "Negli appunti di questo PC non c'è testo.": "Enginn texti er á klippiborði þessarar tölvu.",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Of langur texti til að skrifa (yfir 20000 stafir): notaðu Ctrl+V."
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Of langur texti til að skrifa (yfir 20000 stafir): notaðu Ctrl+V.",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · tengist aftur sjálfkrafa (tilraun {1}, held áfram í {2} mín.)…"
 }

@@ -1711,8 +1711,9 @@ namespace IpDeskCtrl.UI
         }
 
         /// <summary>
-        /// Collegamento caduto per la rete (non chiuso dall'altro PC): ci si ricollega da soli, fino a 6 tentativi in
-        /// circa 3 minuti, senza dover premere «Ricollegati». Se non riesce si torna alla finestra di sempre.
+        /// Collegamento caduto per la rete (non chiuso dall'altro PC): ci si ricollega da soli senza dover premere
+        /// «Ricollegati». (miglioria di Claude) Non più 6 tentativi in 3 minuti: si continua per 30 minuti con pause
+        /// sempre più lunghe (fino a 30 s), e appena il dispositivo ritrova una rete (Wi-Fi o dati mobili) si riprova subito.
         /// </summary>
         private async Task AutoReconnectAsync(string reason)
         {
@@ -1720,16 +1721,33 @@ namespace IpDeskCtrl.UI
             var cts = new CancellationTokenSource();
             _rebootCts = cts;
             SessionLog.Write($"SESSIONE con {Identity.Format(_number)} caduta ({reason}): mi ricollego da solo");
-            int[] waits = { 2, 5, 10, 20, 40, 60 };
-            for (int i = 0; i < waits.Length && !cts.IsCancellationRequested; i++)
+            int[] waits = { 2, 5, 10, 20, 30 };
+            var until = DateTime.UtcNow.AddMinutes(30);
+            var netBack = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            void OnNet() => netBack.TrySetResult(true);
+            Platform.NetworkChanged += OnNet;
+            try
             {
-                Overlay(L.T("Collegamento caduto"), L.F("{0} · mi ricollego da solo (tentativo {1} di {2})…", reason, i + 1, waits.Length),
-                    (L.T("Annulla"), false, () => { cts.Cancel(); Disconnect(); }));
-                try { await Task.Delay(TimeSpan.FromSeconds(waits[i]), cts.Token); } catch { return; }
-                if (await ConnectAsync(true)) { if (_rebootCts == cts) _rebootCts = null; SessionLog.Write("SESSIONE ricollegata da sola"); return; }
+                for (int i = 0; DateTime.UtcNow < until && !cts.IsCancellationRequested; i++)
+                {
+                    int left = Math.Max(1, (int)Math.Ceiling((until - DateTime.UtcNow).TotalMinutes));
+                    Overlay(L.T("Collegamento caduto"), L.F("{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…", reason, i + 1, left),
+                        (L.T("Annulla"), false, () => { cts.Cancel(); Disconnect(); }));
+                    var delay = Task.Delay(TimeSpan.FromSeconds(waits[Math.Min(i, waits.Length - 1)]), cts.Token);
+                    try { await Task.WhenAny(delay, netBack.Task); } catch { }
+                    if (cts.IsCancellationRequested) return;
+                    if (netBack.Task.IsCompleted)
+                    {
+                        SessionLog.Write("SESSIONE la rete è tornata o è cambiata: riprovo subito");
+                        netBack = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                        try { await Task.Delay(1500, cts.Token); } catch { return; }      // il tempo di avere un indirizzo
+                    }
+                    if (await ConnectAsync(true)) { if (_rebootCts == cts) _rebootCts = null; SessionLog.Write($"SESSIONE ricollegata da sola al tentativo {i + 1}"); return; }
+                }
             }
+            finally { Platform.NetworkChanged -= OnNet; }
             if (cts.IsCancellationRequested) return;
-            SessionLog.Write("SESSIONE ricollegamento automatico non riuscito dopo 6 tentativi");
+            SessionLog.Write("SESSIONE ricollegamento automatico non riuscito in 30 minuti");
             Overlay(L.T("Collegamento terminato"), reason + "\n" + L.T("Ricollegamento automatico non riuscito."),
                 (L.T("Ricollegati"), true, () => _ = ConnectAsync()), (L.T("Chiudi"), false, Disconnect));
         }

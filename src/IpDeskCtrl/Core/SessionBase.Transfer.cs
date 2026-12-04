@@ -108,7 +108,61 @@ namespace IpDeskCtrl.Core
                     ClipLog($"testo copiato su questo PC ({t.Length} caratteri): mandato negli appunti di {PeerLabel}");
                 }
                 catch (Exception ex) { ClipLog("di questo PC non leggibili: " + ex.Message, "read"); }
+                try { await ClipImageTickAsync(clip); } catch (Exception ex) { ClipLog("immagine negli appunti non letta: " + ex.Message, "img"); }
             }
+        }
+
+        // ------------------------------------------------ immagini negli appunti (miglioria di Claude)
+        private uint _clipSeq;
+        private string _lastImgHash = "";
+
+        private static string Hash(byte[] b) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(b));
+
+        /// <summary>Se gli appunti di qui sono cambiati e contengono un'immagine (senza testo), la si manda all'altro PC.</summary>
+        private async Task ClipImageTickAsync(IClipboardBridge clip)
+        {
+            if (!AppVersion.Has(PeerCapsText, "clipimg")) return;
+            uint seq = await clip.SequenceAsync();
+            if (seq == 0 || seq == _clipSeq) return;
+            bool first = _clipSeq == 0;
+            _clipSeq = seq;
+            if (first) return;                                    // all'inizio non si manda l'immagine già presente
+            var bmp = await clip.GetImageAsync();
+            if (bmp == null) return;
+            string h = Hash(bmp);
+            if (h == _lastImgHash) return;
+            _lastImgHash = h;
+            using var ms = new MemoryStream();
+            using (var z = new System.IO.Compression.DeflateStream(ms, System.IO.Compression.CompressionLevel.Fastest, true)) z.Write(bmp, 0, bmp.Length);
+            if (ms.Length > 24 * 1024 * 1024) { ClipLog($"immagine copiata su questo PC troppo grande ({bmp.Length / 1048576} MB): non mandata"); return; }
+            await SendAsync(new MsgWriter(Msg.ClipImage).U8(1).Bytes(ms.ToArray()).Build());
+            ClipLog($"immagine copiata su questo PC ({bmp.Length / 1024} kB, {ms.Length / 1024} kB compressa): mandata negli appunti di {PeerLabel}");
+        }
+
+        private void OnRemoteClipImage(byte[] data, bool compressed)
+        {
+            var clip = Platform.Clipboard;
+            if (clip == null || !FilesAllowed) { ClipLog($"immagine da {PeerLabel} scartata: " + (clip == null ? "su questo PC non ci sono appunti" : "solo visione"), "imgdenied"); return; }
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    byte[] bmp = data;
+                    if (compressed)
+                    {
+                        using var outp = new MemoryStream();
+                        using (var z = new System.IO.Compression.DeflateStream(new MemoryStream(data), System.IO.Compression.CompressionMode.Decompress)) z.CopyTo(outp);
+                        if (outp.Length > 128L * 1024 * 1024) return;
+                        bmp = outp.ToArray();
+                    }
+                    _lastImgHash = Hash(bmp);
+                    bool ok = await clip.SetImageAsync(bmp);
+                    _clipSeq = await clip.SequenceAsync();          // il cambio fatto da qui non va rimandato indietro
+                    ClipLog(ok ? $"immagine da {PeerLabel} ({bmp.Length / 1024} kB) messa negli appunti di questo PC"
+                               : $"immagine da {PeerLabel} non messa negli appunti: su questo sistema le immagini negli appunti non sono ancora gestite");
+                }
+                catch (Exception ex) { ClipLog($"immagine da {PeerLabel} non messa negli appunti: {ex.Message}"); }
+            });
         }
 
         private string? _lastSentClip;

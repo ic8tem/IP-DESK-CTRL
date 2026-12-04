@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "손가락이 터치패드처럼 동작합니다. 제스처, 시간, 속도는 «제스처» 버튼으로 바꿉니다. 두 손가락 벌리기 = 확대/축소.",
  "Scrivi lì il testo copiato qui": "여기서 복사한 텍스트를 저쪽에 입력",
  "Negli appunti di questo PC non c'è testo.": "이 PC의 클립보드에 텍스트가 없습니다.",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "입력하기에 너무 긴 텍스트입니다(20000자 초과): Ctrl+V를 사용하세요."
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "입력하기에 너무 긴 텍스트입니다(20000자 초과): Ctrl+V를 사용하세요.",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · 자동으로 다시 연결 중 ({1}번째, {2}분 더 계속)…"
 }

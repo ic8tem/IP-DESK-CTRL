@@ -755,5 +755,6 @@
  "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Gumagana ang daliri bilang touchpad. Ang galaw, oras at bilis ay binabago gamit ang button na «Mga galaw»; dalawang nakabukang daliri = zoom.",
  "Scrivi lì il testo copiato qui": "I-type doon ang tekstong kinopya rito",
  "Negli appunti di questo PC non c'è testo.": "Walang teksto sa clipboard ng PC na ito.",
- "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Masyadong mahaba ang teksto para i-type (higit 20000 karakter): gamitin ang Ctrl+V."
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Masyadong mahaba ang teksto para i-type (higit 20000 karakter): gamitin ang Ctrl+V.",
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · kusang kumokonekta muli (subok {1}, tuloy pa nang {2} min)…"
 }
