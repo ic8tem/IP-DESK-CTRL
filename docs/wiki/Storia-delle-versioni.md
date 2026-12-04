@@ -3,6 +3,9 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.6.1 — 4 dicembre 2026
+- **Android**: corretta la chiusura improvvisa dell'app durante i collegamenti UDP (errore «Arg_CryptographyException»): la cifratura non viene più usata da più parti del programma nello stesso istante.
+
 ## 0.6.0 — 4 dicembre 2026
 - **Monitor virtuali (Windows x64)**: l'installatore include il driver open source Virtual Display Driver; dal visore, nel menu Tasti, «Aggiungi/Togli un monitor virtuale» crea o toglie monitor sul PC remoto (fino a 8), anche su un mini PC senza schermi.
 - **Più monitor insieme**: con il pulsante ⧉ (plancia o menu Tasti) un altro schermo dello stesso PC remoto si apre in una finestra separata.

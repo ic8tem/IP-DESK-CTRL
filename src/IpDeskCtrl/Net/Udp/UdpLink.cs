@@ -33,7 +33,11 @@ namespace IpDeskCtrl.Net.Udp
 
         private readonly UdpClient _udp;
         private readonly UdpClient? _udp6;      // IPv6, solo se il PC ha un indirizzo IPv6 globale
-        private volatile AesGcm? _aes;
+        private volatile AesGcm? _aes;     // decifra
+        // (miglioria di Claude) su Android AES-GCM non regge l'uso da più thread insieme (invii + due ricezioni):
+        // l'app si chiudeva con «Arg_CryptographyException» in EncryptCore. Un oggetto per verso, ognuno col suo lucchetto.
+        private volatile AesGcm? _aesTx;   // cifra
+        private readonly object _txLock = new(), _rxLock = new();
         private int _disposed;
         private readonly byte[] _id = RandomNumberGenerator.GetBytes(8);
         private readonly CancellationTokenSource _cts = new();
@@ -80,7 +84,7 @@ namespace IpDeskCtrl.Net.Udp
                 }
                 catch { _udp6 = null; }
             }
-            if (key != null) _aes = Compat.Gcm(key, 16);
+            if (key != null) { _aes = Compat.Gcm(key, 16); _aesTx = Compat.Gcm(key, 16); }
             _ = Task.Run(() => ReceiveLoopAsync(_udp));
             if (_udp6 != null) _ = Task.Run(() => ReceiveLoopAsync(_udp6));
             _ = Task.Run(MaintainLoopAsync);
@@ -91,9 +95,13 @@ namespace IpDeskCtrl.Net.Udp
         /// <summary>Imposta la chiave AES-256 (una volta sola, prima della perforazione).</summary>
         public void SetKey(byte[] key)
         {
-            var old = _aes;
-            _aes = Compat.Gcm(key, 16);
-            old?.Dispose();
+            lock (_txLock) lock (_rxLock)
+            {
+                var old = _aes; var oldTx = _aesTx;
+                _aes = Compat.Gcm(key, 16);
+                _aesTx = Compat.Gcm(key, 16);
+                old?.Dispose(); oldTx?.Dispose();
+            }
         }
 
         // ------------------------------------------------------------------ cifratura
@@ -106,20 +114,32 @@ namespace IpDeskCtrl.Net.Udp
             byte[] plain = new byte[1 + payload.Length];
             plain[0] = type;
             payload.CopyTo(plain.AsSpan(1));
-            _aes!.Encrypt(nonce, plain, outp.AsSpan(13, plain.Length), outp.AsSpan(13 + plain.Length, 16));
+            lock (_txLock)
+            {
+                var aes = _aesTx ?? throw new CryptographicException("chiave non ancora pronta");
+                aes.Encrypt(nonce, plain, outp.AsSpan(13, plain.Length), outp.AsSpan(13 + plain.Length, 16));
+            }
             return outp;
         }
 
         private bool TryOpen(byte[] d, out byte type, out byte[] payload)
         {
             type = 0; payload = Array.Empty<byte>();
-            var aes = _aes;
-            if (aes == null) return false;
+            if (_aes == null) return false;
             if (d.Length < 1 + 12 + 1 + 16 || d[0] != Mark) return false;
             int n = d.Length - 13 - 16;
             byte[] plain = new byte[n];
-            try { aes.Decrypt(d.AsSpan(1, 12), d.AsSpan(13, n), d.AsSpan(13 + n, 16), plain); }
+            try
+            {
+                lock (_rxLock)
+                {
+                    var aes = _aes;
+                    if (aes == null) return false;
+                    aes.Decrypt(d.AsSpan(1, 12), d.AsSpan(13, n), d.AsSpan(13 + n, 16), plain);
+                }
+            }
             catch (CryptographicException) { return false; }      // estraneo o falsificato
+            catch (ObjectDisposedException) { return false; }     // collegamento chiuso nel frattempo
             type = plain[0];
             payload = plain.AsSpan(1).ToArray();
             return true;
@@ -128,10 +148,12 @@ namespace IpDeskCtrl.Net.Udp
         private void Send(byte type, ReadOnlySpan<byte> payload, IPEndPoint? to = null)
         {
             to ??= Remote;
-            if (to == null || _aes == null) return;
+            if (to == null || _aesTx == null) return;
             var sock = to.AddressFamily == AddressFamily.InterNetworkV6 ? _udp6 : _udp;
             if (sock == null) return;
-            byte[] d = Seal(type, payload);
+            byte[] d;
+            try { d = Seal(type, payload); }
+            catch (Exception ex) when (ex is CryptographicException or ObjectDisposedException) { L("cifratura: " + ex.Message); return; }
             try { sock.Send(d, d.Length, to); } catch { }
         }
 
@@ -347,7 +369,7 @@ namespace IpDeskCtrl.Net.Udp
             _cts.Cancel();
             try { _udp.Dispose(); } catch { }
             try { _udp6?.Dispose(); } catch { }
-            _aes?.Dispose();
+            lock (_txLock) lock (_rxLock) { _aes?.Dispose(); _aesTx?.Dispose(); }
         }
     }
 }
