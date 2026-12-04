@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Az itt másolt szöveg begépelése ott",
  "Negli appunti di questo PC non c'è testo.": "A gép vágólapján nincs szöveg.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Túl hosszú szöveg a begépeléshez (20000 karakter felett): használja a Ctrl+V-t.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · magától újracsatlakozom ({1}. kísérlet, még {2} percig)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · magától újracsatlakozom ({1}. kísérlet, még {2} percig)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "A távoli gép másik képernyőjének megnyitása új ablakban",
+ "{0} in una nuova finestra": "{0} új ablakban"
 }

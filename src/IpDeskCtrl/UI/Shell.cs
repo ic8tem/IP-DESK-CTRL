@@ -84,6 +84,66 @@ namespace IpDeskCtrl.UI
             return list;
         });
 
+        // ---------------------------------------------- immagini (miglioria di Claude): Linux «image/png», macOS «public.png»
+        private static readonly string[] ImageFormats = { "image/png", "public.png", "PNG" };
+        private uint _seq;
+        private long _seqAt;
+
+        private async Task<(string? format, bool text)> ImageFormatAsync(IClipboard c)
+        {
+            var f = await c.GetFormatsAsync();
+            if (f == null) return (null, false);
+            bool text = f.Contains(DataFormats.Text) || f.Contains("text/plain") || f.Contains("public.utf8-plain-text") || f.Contains("UTF8_STRING");
+            foreach (var x in ImageFormats) if (f.Contains(x)) return (x, text);
+            return (null, text);
+        }
+
+        public Task<uint> SequenceAsync() => Ui(async () =>
+        {
+            if (Environment.TickCount64 - _seqAt < 2500) return _seq;      // le immagini si leggono al massimo ogni 2,5 s
+            _seqAt = Environment.TickCount64;
+            var c = _top()?.Clipboard;
+            if (c == null) return 0u;
+            try
+            {
+                var (fmt, text) = await ImageFormatAsync(c);
+                uint v;
+                if (fmt != null && !text && await c.GetDataAsync(fmt) is byte[] b) v = (uint)HashCode.Combine(b.Length, Convert.ToHexString(System.Security.Cryptography.SHA1.HashData(b)));
+                else v = (uint)((await c.GetTextAsync())?.GetHashCode() ?? 1);
+                _seq = v == 0 ? 1 : v;
+            }
+            catch { }
+            return _seq;
+        });
+
+        public Task<byte[]?> GetImageAsync() => Ui(async () =>
+        {
+            var c = _top()?.Clipboard;
+            if (c == null) return null;
+            try
+            {
+                var (fmt, text) = await ImageFormatAsync(c);
+                if (fmt == null || text) return null;
+                return await c.GetDataAsync(fmt) as byte[];
+            }
+            catch { return null; }
+        });
+
+        public Task<bool> SetImageAsync(byte[] png) => Ui(async () =>
+        {
+            var c = _top()?.Clipboard;
+            if (c == null) return false;
+            try
+            {
+                var data = new DataObject();
+                data.Set(OperatingSystem.IsMacOS() ? "public.png" : "image/png", png);
+                await c.SetDataObjectAsync(data);
+                _seqAt = 0;
+                return true;
+            }
+            catch { return false; }
+        });
+
         public Task<bool> SetFilesAsync(List<string> paths) => Ui(async () =>
         {
             var top = _top();

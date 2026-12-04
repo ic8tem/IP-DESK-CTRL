@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "在那邊輸入這裡複製的文字",
  "Negli appunti di questo PC non c'è testo.": "此電腦的剪貼簿中沒有文字。",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "文字太長無法輸入（超過 20000 個字元）：請用 Ctrl+V。",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · 正在自動重新連線（第 {1} 次，還會繼續 {2} 分鐘）…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · 正在自動重新連線（第 {1} 次，還會繼續 {2} 分鐘）…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "在新視窗中開啟遠端電腦的另一個螢幕",
+ "{0} in una nuova finestra": "{0}（新視窗）"
 }

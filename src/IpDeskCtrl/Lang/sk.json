@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Napísať tam text skopírovaný tu",
  "Negli appunti di questo PC non c'è testo.": "V schránke tohto počítača nie je text.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Text je na napísanie príliš dlhý (viac ako 20000 znakov): použite Ctrl+V.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · pripájam sa znova sám (pokus {1}, pokračujem ešte {2} min)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · pripájam sa znova sám (pokus {1}, pokračujem ešte {2} min)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "Otvoriť ďalšiu obrazovku vzdialeného počítača v novom okne",
+ "{0} in una nuova finestra": "{0} v novom okne"
 }

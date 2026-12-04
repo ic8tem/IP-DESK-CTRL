@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "اكتب هناك النص المنسوخ هنا",
  "Negli appunti di questo PC non c'è testo.": "لا يوجد نص في حافظة هذا الحاسوب.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "النص أطول من أن يُكتب (أكثر من 20000 حرف): استخدم Ctrl+V.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · أعيد الاتصال تلقائيًا (المحاولة {1}، أواصل {2} دقيقة أخرى)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · أعيد الاتصال تلقائيًا (المحاولة {1}، أواصل {2} دقيقة أخرى)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "افتح شاشة أخرى للحاسوب البعيد في نافذة جديدة",
+ "{0} in una nuova finestra": "{0} في نافذة جديدة"
 }

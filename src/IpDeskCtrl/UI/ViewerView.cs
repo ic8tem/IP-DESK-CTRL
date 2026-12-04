@@ -65,6 +65,15 @@ namespace IpDeskCtrl.UI
         private readonly Button _fullBtn = new();
         private readonly ComboBox _zoom = new() { MinWidth = 100 };
         private readonly ComboBox _monitor = new() { MinWidth = 140, MaxWidth = 260, IsVisible = false };   // visibile quando arrivano i monitor
+        // (miglioria di Claude) altri monitor dello stesso PC remoto in finestre separate
+        private readonly Button _moreMon = new() { Content = "⧉", IsVisible = false };
+        /// <summary>Monitor da mostrare appena collegati (finestra aperta con «Altro schermo in una nuova finestra»).</summary>
+        public int StartMonitor { get; init; } = int.MinValue;
+        private bool _startMonitorDone;
+        /// <summary>Chiesta un'altra finestra per il monitor indicato dello stesso PC.</summary>
+        public event Action<int>? ExtraWindowRequested;
+        /// <summary>Finestra in più per un altro monitor: niente audio, che c'è già nella prima.</summary>
+        public bool IsExtraWindow => StartMonitor != int.MinValue;
         private readonly ComboBox _quality = new() { MinWidth = 120 };
         private readonly ToggleButton _audio = new() { Content = L.T("Audio") };
         private readonly ToggleButton _mic = new() { Content = L.T("Microfono") };
@@ -271,6 +280,22 @@ namespace IpDeskCtrl.UI
                 _session.SelectMonitor(_monitor.SelectedIndex >= n ? -1 : _monitor.SelectedIndex);
             };
             ToolTip.SetTip(_monitor, L.T("Quale schermo del PC remoto vedere"));
+            ToolTip.SetTip(_moreMon, L.T("Apri un altro schermo del PC remoto in una nuova finestra"));
+            _moreMon.Click += (_, _) =>
+            {
+                var s = _session;
+                if (s == null || s.Monitors.Count < 2) return;
+                var fl = new MenuFlyout();
+                for (int i = 0; i < s.Monitors.Count; i++)
+                {
+                    if (i == s.SelectedMonitor) continue;
+                    int m = i;
+                    var mi = new MenuItem { Header = L.F("{0} in una nuova finestra", s.Monitors[i].Label(i)) };
+                    mi.Click += (_, _) => ExtraWindowRequested?.Invoke(m);
+                    fl.Items.Add(mi);
+                }
+                fl.ShowAt(_moreMon);
+            };
 
             _quality.ItemsSource = Quality.Names.Select(n => L.T(n)).ToList();
             _quality.SelectedIndex = Math.Max(0, Array.IndexOf(Quality.Keys, _peer.S.Quality));
@@ -445,7 +470,7 @@ namespace IpDeskCtrl.UI
 
             var bar = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Center };
             _bar = bar;
-            foreach (var c in new Control[] { _fullBtn, minus, _zoom, plus, _monitor, _quality, _codec, _fitRes, _audio, _mic, keyboard, gestures, keys, _files, _chatBtn, _drawBtn, _recBtn, _tunnelBtn, _radio, refresh, _stats, close, hide })
+            foreach (var c in new Control[] { _fullBtn, minus, _zoom, plus, _monitor, _moreMon, _quality, _codec, _fitRes, _audio, _mic, keyboard, gestures, keys, _files, _chatBtn, _drawBtn, _recBtn, _tunnelBtn, _radio, refresh, _stats, close, hide })
             {
                 c.VerticalAlignment = VerticalAlignment.Center;
                 c.Margin = new Thickness(3);
@@ -1806,7 +1831,8 @@ namespace IpDeskCtrl.UI
                 case AcceptState.Accepted:
                     _overlay.IsVisible = false;
                     _radio.IsVisible = s.PeerHasTrx && s.InputAllowed;
-                    _audio.IsChecked = s.AudioOn;
+                    if (IsExtraWindow && s.AudioOn) s.SetAudio(false);    // l'audio resta nella prima finestra
+                    _audio.IsChecked = s.AudioOn && !IsExtraWindow;
                     _mic.IsVisible = s.PeerHas("mic");
                     _codec.IsVisible = !Platform.IsMobile && Ffmpeg.Path != null && s.PeerCaps.Length > 0;
                     _tunnelBtn.IsVisible = s.PeerHas("tunnel") && s.InputAllowed;
@@ -1849,7 +1875,13 @@ namespace IpDeskCtrl.UI
             _monitor.IsVisible = items.Count > 1;
             _monitor.SelectedIndex = s.SelectedMonitor < 0 ? items.Count - 1 : Math.Min(s.SelectedMonitor, items.Count - 1);
             _monitor.IsEnabled = s.Monitors.Count > 1;
+            _moreMon.IsVisible = !Platform.IsMobile && s.Monitors.Count > 1;
             _updatingMonitors = false;
+            if (IsExtraWindow && !_startMonitorDone && StartMonitor < s.Monitors.Count)
+            {
+                _startMonitorDone = true;
+                if (s.SelectedMonitor != StartMonitor) s.SelectMonitor(StartMonitor);
+            }
         }
 
         private void OnClosed(ViewerSession s, string reason)

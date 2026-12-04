@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Burada kopyalanan metni orada yaz",
  "Negli appunti di questo PC non c'è testo.": "Bu bilgisayarın panosunda metin yok.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Yazmak için metin çok uzun (20000 karakterden fazla): Ctrl+V kullanın.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · kendiliğinden yeniden bağlanıyorum (deneme {1}, {2} dk daha)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · kendiliğinden yeniden bağlanıyorum (deneme {1}, {2} dk daha)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "Uzak bilgisayarın başka bir ekranını yeni pencerede aç",
+ "{0} in una nuova finestra": "{0} yeni pencerede"
 }

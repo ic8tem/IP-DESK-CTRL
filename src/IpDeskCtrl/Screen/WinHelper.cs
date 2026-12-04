@@ -722,8 +722,8 @@ namespace IpDeskCtrl.Screen
         public Task<bool> SetFilesAsync(List<string> paths) => SetFilesAsync(paths, false);
         public Task<bool> SetFilesAsync(List<string> paths, bool move) => Task.Run(() => { try { return paths.Count > 0 && WinClip.SetFiles(paths, move); } catch { return false; } });
         public Task<uint> SequenceAsync() => Task.FromResult(WinClip.Sequence());
-        public Task<byte[]?> GetImageAsync() => Task.Run(() => WinClip.GetImageBmp());
-        public Task<bool> SetImageAsync(byte[] bmp) => Task.Run(() => WinClip.SetImageBmp(bmp));
+        public Task<byte[]?> GetImageAsync() => Task.Run(() => WinClip.GetImageBmp() is byte[] b ? ClipImage.BmpToPng(b) : null);
+        public Task<bool> SetImageAsync(byte[] png) => Task.Run(() => ClipImage.PngToBmp(png) is byte[] b && WinClip.SetImageBmp(b));
     }
 
     /// <summary>Servizio: appunti dell'utente attraverso il processo di supporto (testo e file).</summary>
@@ -766,13 +766,14 @@ namespace IpDeskCtrl.Screen
             var c = WinHelper.Current;
             if (c == null) return (byte[]?)null;
             var (st, data) = c.Ask(WinHelper.CmdClipImgGet);
-            return st == 0 && data.Length > 54 ? data : null;
+            return st == 0 && data.Length > 54 ? ClipImage.BmpToPng(data) : null;
         });
 
-        public Task<bool> SetImageAsync(byte[] bmp) => Task.Run(() =>
+        public Task<bool> SetImageAsync(byte[] png) => Task.Run(() =>
         {
             var c = WinHelper.Current;
-            if (c == null) return false;
+            var bmp = ClipImage.PngToBmp(png);
+            if (c == null || bmp == null) return false;
             return c.Ask(WinHelper.CmdClipImgSet, w => { w.Write(bmp.Length); w.Write(bmp); }).status == 0;
         });
 

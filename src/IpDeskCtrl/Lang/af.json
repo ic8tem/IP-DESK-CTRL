@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Tik daar die teks wat hier gekopieer is",
  "Negli appunti di questo PC non c'è testo.": "Daar is geen teks op hierdie rekenaar se knipbord nie.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Teks te lank om te tik (meer as 20000 karakters): gebruik Ctrl+V.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · ek koppel self weer (poging {1}, nog {2} min)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · ek koppel self weer (poging {1}, nog {2} min)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "Maak nog 'n skerm van die afgeleë rekenaar in 'n nuwe venster oop",
+ "{0} in una nuova finestra": "{0} in 'n nuwe venster"
 }

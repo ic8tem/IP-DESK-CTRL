@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "여기서 복사한 텍스트를 저쪽에 입력",
  "Negli appunti di questo PC non c'è testo.": "이 PC의 클립보드에 텍스트가 없습니다.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "입력하기에 너무 긴 텍스트입니다(20000자 초과): Ctrl+V를 사용하세요.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · 자동으로 다시 연결 중 ({1}번째, {2}분 더 계속)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · 자동으로 다시 연결 중 ({1}번째, {2}분 더 계속)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "원격 PC의 다른 화면을 새 창에서 열기",
+ "{0} in una nuova finestra": "새 창에서 {0}"
 }

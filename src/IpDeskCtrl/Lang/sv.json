@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Skriv där texten som kopierats här",
  "Negli appunti di questo PC non c'è testo.": "Det finns ingen text i den här datorns urklipp.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "För lång text att skriva (över 20000 tecken): använd Ctrl+V.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · ansluter igen själv (försök {1}, fortsätter {2} min till)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · ansluter igen själv (försök {1}, fortsätter {2} min till)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "Öppna en annan skärm på fjärrdatorn i ett nytt fönster",
+ "{0} in una nuova finestra": "{0} i ett nytt fönster"
 }

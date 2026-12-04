@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Skriv dér teksten, der er kopieret her",
  "Negli appunti di questo PC non c'è testo.": "Der er ingen tekst i denne pc's udklipsholder.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Teksten er for lang til at skrive (over 20000 tegn): brug Ctrl+V.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · forbinder igen selv (forsøg {1}, fortsætter {2} min endnu)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · forbinder igen selv (forsøg {1}, fortsætter {2} min endnu)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "Åbn en anden skærm på fjern-pc'en i et nyt vindue",
+ "{0} in una nuova finestra": "{0} i et nyt vindue"
 }

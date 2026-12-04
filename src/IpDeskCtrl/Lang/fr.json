@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Taper là-bas le texte copié ici",
  "Negli appunti di questo PC non c'è testo.": "Le presse-papiers de ce PC ne contient pas de texte.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Texte trop long à taper (plus de 20000 caractères) : utilisez Ctrl+V.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · je me reconnecte tout seul (tentative {1}, encore {2} min)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · je me reconnecte tout seul (tentative {1}, encore {2} min)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "Ouvrir un autre écran du PC distant dans une nouvelle fenêtre",
+ "{0} in una nuova finestra": "{0} dans une nouvelle fenêtre"
 }

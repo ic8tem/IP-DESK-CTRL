@@ -127,19 +127,17 @@ namespace IpDeskCtrl.Core
             bool first = _clipSeq == 0;
             _clipSeq = seq;
             if (first) return;                                    // all'inizio non si manda l'immagine già presente
-            var bmp = await clip.GetImageAsync();
-            if (bmp == null) return;
-            string h = Hash(bmp);
+            var png = await clip.GetImageAsync();
+            if (png == null) return;
+            string h = Hash(png);
             if (h == _lastImgHash) return;
             _lastImgHash = h;
-            using var ms = new MemoryStream();
-            using (var z = new System.IO.Compression.DeflateStream(ms, System.IO.Compression.CompressionLevel.Fastest, true)) z.Write(bmp, 0, bmp.Length);
-            if (ms.Length > 24 * 1024 * 1024) { ClipLog($"immagine copiata su questo PC troppo grande ({bmp.Length / 1048576} MB): non mandata"); return; }
-            await SendAsync(new MsgWriter(Msg.ClipImage).U8(1).Bytes(ms.ToArray()).Build());
-            ClipLog($"immagine copiata su questo PC ({bmp.Length / 1024} kB, {ms.Length / 1024} kB compressa): mandata negli appunti di {PeerLabel}");
+            if (png.Length > 24 * 1024 * 1024) { ClipLog($"immagine copiata su questo PC troppo grande ({png.Length / 1048576} MB): non mandata"); return; }
+            await SendAsync(new MsgWriter(Msg.ClipImage).U8(0).Bytes(png).Build());
+            ClipLog($"immagine copiata su questo PC ({png.Length / 1024} kB PNG): mandata negli appunti di {PeerLabel}");
         }
 
-        private void OnRemoteClipImage(byte[] data, bool compressed)
+        private void OnRemoteClipImage(byte[] png, bool _)
         {
             var clip = Platform.Clipboard;
             if (clip == null || !FilesAllowed) { ClipLog($"immagine da {PeerLabel} scartata: " + (clip == null ? "su questo PC non ci sono appunti" : "solo visione"), "imgdenied"); return; }
@@ -147,19 +145,11 @@ namespace IpDeskCtrl.Core
             {
                 try
                 {
-                    byte[] bmp = data;
-                    if (compressed)
-                    {
-                        using var outp = new MemoryStream();
-                        using (var z = new System.IO.Compression.DeflateStream(new MemoryStream(data), System.IO.Compression.CompressionMode.Decompress)) z.CopyTo(outp);
-                        if (outp.Length > 128L * 1024 * 1024) return;
-                        bmp = outp.ToArray();
-                    }
-                    _lastImgHash = Hash(bmp);
-                    bool ok = await clip.SetImageAsync(bmp);
+                    _lastImgHash = Hash(png);
+                    bool ok = await clip.SetImageAsync(png);
                     _clipSeq = await clip.SequenceAsync();          // il cambio fatto da qui non va rimandato indietro
-                    ClipLog(ok ? $"immagine da {PeerLabel} ({bmp.Length / 1024} kB) messa negli appunti di questo PC"
-                               : $"immagine da {PeerLabel} non messa negli appunti: su questo sistema le immagini negli appunti non sono ancora gestite");
+                    ClipLog(ok ? $"immagine da {PeerLabel} ({png.Length / 1024} kB) messa negli appunti di questo PC"
+                               : $"immagine da {PeerLabel} non messa negli appunti: su questo sistema le immagini negli appunti non sono gestite");
                 }
                 catch (Exception ex) { ClipLog($"immagine da {PeerLabel} non messa negli appunti: {ex.Message}"); }
             });

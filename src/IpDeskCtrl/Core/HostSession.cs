@@ -98,6 +98,9 @@ namespace IpDeskCtrl.Core
 
         /// <summary>Guarda soltanto mentre un altro comanda: niente mouse, tastiera, file, tunnel, microfono…</summary>
         public bool Observer { get; init; }
+        /// <summary>Altra finestra dello stesso visore (un altro monitor).</summary>
+        public bool SameViewer { get; private set; }
+        internal bool InputAllowedForPeer => _allowInput;
         public string ControllerNumber { get; init; } = "";
         /// <summary>Il nodo di questo PC (per sapere chi altro è collegato).</summary>
         public Peer Node => P;
@@ -152,6 +155,15 @@ namespace IpDeskCtrl.Core
                                          (P.S.PasswordHash.Length > 0 ? L.T(", password giusta)") : ")"));
                     }
                 }
+                // (miglioria di Claude) stesso visore, stessa chiave, già accettato nella sessione principale: è un'altra
+                // finestra per un altro monitor, entra senza chiedere di nuovo e con gli stessi permessi
+                if (d == null && Observer && ControllerNumber == PeerNumber && P.MainHost is HostSession main && main.IsActive
+                    && main.Link.PeerKey.AsSpan().SequenceEqual(Link.PeerKey))
+                {
+                    d = new IncomingDecision(true, main.InputAllowedForPeer, false);
+                    SameViewer = true;
+                    SessionLog.Write($"SESSIONE {Identity.Format(PeerNumber)} apre un altro schermo in una nuova finestra");
+                }
                 if (d == null)
                 {
                     // troppe richieste (lo stesso numero appena rifiutato, o tanti numeri sconosciuti di fila):
@@ -181,7 +193,7 @@ namespace IpDeskCtrl.Core
                 _acceptedAt = DateTime.UtcNow;
                 await SendAsync(new MsgWriter(Msg.Accept).U8((byte)AcceptState.Accepted).Str(_allowInput ? "" : L.T("solo visione")).Build());
                 Activated?.Invoke();
-                if (Observer) Note(L.F("Su questo PC c'è anche {0}: mouse e tastiera li usate insieme.", Identity.Format(ControllerNumber)));
+                if (Observer && !SameViewer) Note(L.F("Su questo PC c'è anche {0}: mouse e tastiera li usate insieme.", Identity.Format(ControllerNumber)));
 
                 _didPrepare = true;
                 if (Interlocked.Increment(ref _prepared) == 1 && Platform.PrepareHost != null)

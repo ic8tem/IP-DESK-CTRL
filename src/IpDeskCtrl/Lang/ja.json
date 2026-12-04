@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "ここでコピーした文字をあちらで入力",
  "Negli appunti di questo PC non c'è testo.": "このPCのクリップボードに文字がありません。",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "入力するには長すぎます（20000文字超）：Ctrl+V を使ってください。",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · 自動で再接続中（{1} 回目、あと {2} 分続けます）…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · 自動で再接続中（{1} 回目、あと {2} 分続けます）…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "リモートPCの別の画面を新しいウィンドウで開く",
+ "{0} in una nuova finestra": "{0} を新しいウィンドウで"
 }

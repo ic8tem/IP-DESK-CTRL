@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Πληκτρολόγηση εκεί του κειμένου που αντιγράφηκε εδώ",
  "Negli appunti di questo PC non c'è testo.": "Δεν υπάρχει κείμενο στο πρόχειρο αυτού του υπολογιστή.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Πολύ μεγάλο κείμενο για πληκτρολόγηση (πάνω από 20000 χαρακτήρες): χρησιμοποιήστε Ctrl+V.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · επανασυνδέομαι μόνος (προσπάθεια {1}, συνεχίζω άλλα {2} λεπτά)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · επανασυνδέομαι μόνος (προσπάθεια {1}, συνεχίζω άλλα {2} λεπτά)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "Άνοιγμα άλλης οθόνης του απομακρυσμένου υπολογιστή σε νέο παράθυρο",
+ "{0} in una nuova finestra": "{0} σε νέο παράθυρο"
 }

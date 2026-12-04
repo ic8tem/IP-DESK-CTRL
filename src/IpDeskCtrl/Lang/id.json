@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Ketik di sana teks yang disalin di sini",
  "Negli appunti di questo PC non c'è testo.": "Tidak ada teks di papan klip PC ini.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Teks terlalu panjang untuk diketik (lebih dari 20000 karakter): gunakan Ctrl+V.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · menyambung ulang sendiri (percobaan {1}, lanjut {2} menit lagi)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · menyambung ulang sendiri (percobaan {1}, lanjut {2} menit lagi)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "Buka layar lain dari PC jarak jauh di jendela baru",
+ "{0} in una nuova finestra": "{0} di jendela baru"
 }

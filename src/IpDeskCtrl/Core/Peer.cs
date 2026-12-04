@@ -497,6 +497,9 @@ namespace IpDeskCtrl.Core
         /// <summary>Chi guarda soltanto mentre un altro comanda (0.5.1+).</summary>
         private readonly List<HostSession> _observers = new();
         public const int MaxObservers = 4;
+        /// <summary>La sessione principale in corso (null se nessuno comanda questo PC).</summary>
+        internal HostSession? MainHost { get { lock (_hostLock) return _host; } }
+
         public IReadOnlyList<HostSession> Observers { get { lock (_hostLock) return _observers.Where(o => o.IsActive).ToList(); } }
         /// <summary>Qualcuno ha cominciato o smesso di guardare.</summary>
         public event Action? ObserversChanged;
@@ -517,7 +520,9 @@ namespace IpDeskCtrl.Core
             bool controlled = busy != null && busy.IsActive;
             // PC già comandato: altri possono entrare insieme e comandarlo anche loro (fino a 4 in più),
             // con le stesse regole del primo (conferma, accesso senza conferma, password)
-            bool joining = controlled && S.AllowObservers && !Platform.IsMobile && others < MaxObservers;
+            // (miglioria di Claude) lo stesso visore che apre un altro monitor in una nuova finestra entra sempre
+            bool sameViewer = controlled && busy!.PeerNumber.Length > 0 && busy.PeerNumber == link.PeerNumber;
+            bool joining = controlled && (S.AllowObservers || sameViewer) && !Platform.IsMobile && others < MaxObservers;
             var hs = new HostSession(this, link, controlled && !joining) { Observer = joining, ControllerNumber = joining ? busy!.PeerNumber : "" };
             if (joining)
             {

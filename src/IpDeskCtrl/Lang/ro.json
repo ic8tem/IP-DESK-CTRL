@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Scrie acolo textul copiat aici",
  "Negli appunti di questo PC non c'è testo.": "Nu există text în clipboardul acestui PC.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Text prea lung pentru scris (peste 20000 de caractere): folosește Ctrl+V.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · mă reconectez singur (încercarea {1}, mai continui {2} min)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · mă reconectez singur (încercarea {1}, mai continui {2} min)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "Deschide alt ecran al PC-ului la distanță într-o fereastră nouă",
+ "{0} in una nuova finestra": "{0} într-o fereastră nouă"
 }

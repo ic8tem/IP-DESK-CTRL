@@ -756,5 +756,7 @@
  "Scrivi lì il testo copiato qui": "Ierakstīt tur šeit nokopēto tekstu",
  "Negli appunti di questo PC non c'è testo.": "Šī datora starpliktuvē nav teksta.",
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Teksts ir par garu rakstīšanai (vairāk par 20000 rakstzīmēm): izmantojiet Ctrl+V.",
- "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · atjaunoju savienojumu pats (mēģinājums {1}, turpinu vēl {2} min)…"
+ "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · atjaunoju savienojumu pats (mēģinājums {1}, turpinu vēl {2} min)…",
+ "Apri un altro schermo del PC remoto in una nuova finestra": "Atvērt citu attālā datora ekrānu jaunā logā",
+ "{0} in una nuova finestra": "{0} jaunā logā"
 }

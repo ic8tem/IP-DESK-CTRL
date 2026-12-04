@@ -555,6 +555,21 @@ namespace IpDeskCtrl.UI
             _viewers[number] = v;
             v.Ended += () => { _viewers.Remove(number); RebuildHistory(); };
             v.HistoryChanged += RebuildHistory;
+            v.ExtraWindowRequested += m => OpenMonitorWindow(number, m);
+            Shell.Current.OpenViewer(v);
+            v.Start();
+        }
+
+        /// <summary>(miglioria di Claude) Un altro monitor dello stesso PC remoto in una finestra a parte.</summary>
+        private void OpenMonitorWindow(string number, int monitor)
+        {
+            if (_peer == null) return;
+            string key = number + "#" + monitor;
+            if (_viewers.TryGetValue(key, out var existing)) { Shell.Current.ActivateViewer(existing); return; }
+            var v = new ViewerView(_peer, number, _s.Find(number)?.Alias ?? "") { StartMonitor = monitor };
+            _viewers[key] = v;
+            v.Ended += () => _viewers.Remove(key);
+            v.ExtraWindowRequested += m => OpenMonitorWindow(number, m);
             Shell.Current.OpenViewer(v);
             v.Start();
         }
