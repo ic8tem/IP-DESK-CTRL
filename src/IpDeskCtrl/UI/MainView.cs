@@ -69,6 +69,9 @@ namespace IpDeskCtrl.UI
         {
             FlowDirection = L.IsRtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;   // arabo, ebraico, urdu
             _s = s;
+            WatchCheck.Live = s;
+            // (miglioria di Claude) avvisi sul telefono: il controllo orario resta programmato se c'è almeno un PC «avvisami»
+            if (Platform.ScheduleWatch != null && s.History.Any(h => h.Watch)) Platform.ScheduleWatch(true);
             // trascinamento dal PC comandato verso chi comanda (senza servizio: la finestrella la apre questo programma)
             if (!Platform.IsMobile) Platform.CatchDrop ??= (x, y) => Dispatcher.UIThread.InvokeAsync(() => DropCatcher.CatchAsync(x, y));
             Content = Build();
@@ -673,6 +676,20 @@ namespace IpDeskCtrl.UI
             var remove = new MenuItem { Header = L.T("Togli dallo storico") };
             remove.Click += (_, _) => { _s.History.Remove(h); _s.Save(); RebuildHistory(); };
             var flyout = new MenuFlyout();
+            if (Platform.ScheduleWatch != null)
+            {
+                // (miglioria di Claude) avvisi sul telefono per questo PC
+                var watch = new MenuItem { Header = h.Watch ? L.T("✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta") : L.T("Avvisami se si spegne, si riaccende o rifiuta una richiesta") };
+                watch.Click += (_, _) =>
+                {
+                    h.Watch = !h.Watch;
+                    if (h.Watch) WatchCheck.Armed(h);
+                    _s.Save();
+                    Platform.ScheduleWatch?.Invoke(_s.History.Any(x => x.Watch));
+                    RebuildHistory();
+                };
+                flyout.Items.Add(watch);
+            }
             flyout.Items.Add(wake);
             flyout.Items.Add(group);
             flyout.Items.Add(unattended);

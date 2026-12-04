@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Lägger till en virtuell skärm: fjärrdatorns skärm ordnas om i några sekunder…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Tar bort en virtuell skärm: fjärrdatorns skärm ordnas om i några sekunder…",
  "Aggiungi un monitor virtuale (ora {0})": "Lägg till en virtuell skärm (nu {0})",
- "Togli un monitor virtuale (ora {0})": "Ta bort en virtuell skärm (nu {0})"
+ "Togli un monitor virtuale (ora {0})": "Ta bort en virtuell skärm (nu {0})",
+ "{0} è di nuovo acceso": "{0} är på igen",
+ "{0} è tornato in linea.": "{0} är online igen.",
+ "{0} sembra spento": "{0} verkar vara avstängd",
+ "{0} non è più in linea.": "{0} är inte längre online.",
+ "{0} non si fa sentire da {1} minuti.": "Inget livstecken från {0} på {1} minuter.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: anslutningsbegäran avvisad",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Kl. {0} avvisade {1} en anslutningsbegäran.",
+ "Avvisi sui PC della rubrica": "Aviseringar om datorer i adressboken",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Meddela mig om den stängs av, startar igen eller avvisar en begäran",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Meddela mig om den stängs av, startar igen eller avvisar en begäran"
 }

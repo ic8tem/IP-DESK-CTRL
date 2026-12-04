@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "正在新增虛擬顯示器：遠端電腦的螢幕會重新排列幾秒…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "正在移除虛擬顯示器：遠端電腦的螢幕會重新排列幾秒…",
  "Aggiungi un monitor virtuale (ora {0})": "新增虛擬顯示器（目前 {0}）",
- "Togli un monitor virtuale (ora {0})": "移除虛擬顯示器（目前 {0}）"
+ "Togli un monitor virtuale (ora {0})": "移除虛擬顯示器（目前 {0}）",
+ "{0} è di nuovo acceso": "{0} 已重新開機",
+ "{0} è tornato in linea.": "{0} 已重新上線。",
+ "{0} sembra spento": "{0} 似乎已關機",
+ "{0} non è più in linea.": "{0} 已不在線上。",
+ "{0} non si fa sentire da {1} minuti.": "{0} 已 {1} 分鐘沒有動靜。",
+ "{0}: richiesta di collegamento rifiutata": "{0}：連線請求被拒絕",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} 時 {1} 拒絕了一個連線請求。",
+ "Avvisi sui PC della rubrica": "通訊錄電腦提醒",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "關機、重新開機或拒絕請求時提醒我",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ 關機、重新開機或拒絕請求時提醒我"
 }

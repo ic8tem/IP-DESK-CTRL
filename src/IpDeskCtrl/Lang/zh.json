@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "正在添加虚拟显示器：远程电脑的屏幕会重新排列几秒…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "正在移除虚拟显示器：远程电脑的屏幕会重新排列几秒…",
  "Aggiungi un monitor virtuale (ora {0})": "添加虚拟显示器（当前 {0}）",
- "Togli un monitor virtuale (ora {0})": "移除虚拟显示器（当前 {0}）"
+ "Togli un monitor virtuale (ora {0})": "移除虚拟显示器（当前 {0}）",
+ "{0} è di nuovo acceso": "{0} 已重新开机",
+ "{0} è tornato in linea.": "{0} 已重新上线。",
+ "{0} sembra spento": "{0} 似乎已关机",
+ "{0} non è più in linea.": "{0} 已不在线。",
+ "{0} non si fa sentire da {1} minuti.": "{0} 已 {1} 分钟没有动静。",
+ "{0}: richiesta di collegamento rifiutata": "{0}：连接请求被拒绝",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} 时 {1} 拒绝了一个连接请求。",
+ "Avvisi sui PC della rubrica": "通讯录电脑提醒",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "关机、重新开机或拒绝请求时提醒我",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ 关机、重新开机或拒绝请求时提醒我"
 }

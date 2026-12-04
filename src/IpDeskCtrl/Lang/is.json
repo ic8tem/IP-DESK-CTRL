@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Bæti við sýndarskjá: skjár fjartölvunnar raðast upp á nýtt í nokkrar sekúndur…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Fjarlægi sýndarskjá: skjár fjartölvunnar raðast upp á nýtt í nokkrar sekúndur…",
  "Aggiungi un monitor virtuale (ora {0})": "Bæta við sýndarskjá (nú {0})",
- "Togli un monitor virtuale (ora {0})": "Fjarlægja sýndarskjá (nú {0})"
+ "Togli un monitor virtuale (ora {0})": "Fjarlægja sýndarskjá (nú {0})",
+ "{0} è di nuovo acceso": "{0} er aftur kveikt",
+ "{0} è tornato in linea.": "{0} er aftur nettengd.",
+ "{0} sembra spento": "{0} virðist vera slökkt",
+ "{0} non è più in linea.": "{0} er ekki lengur nettengd.",
+ "{0} non si fa sentire da {1} minuti.": "Ekkert lífsmark frá {0} í {1} mínútur.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: tengibeiðni hafnað",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Kl. {0} hafnaði {1} tengibeiðni.",
+ "Avvisi sui PC della rubrica": "Tilkynningar um tölvur í nafnaskrá",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Láttu mig vita ef slökkt er á henni, kveikt aftur eða hún hafnar beiðni",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Láttu mig vita ef slökkt er á henni, kveikt aftur eða hún hafnar beiðni"
 }

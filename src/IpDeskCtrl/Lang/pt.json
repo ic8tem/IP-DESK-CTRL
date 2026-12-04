@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "A adicionar um monitor virtual: o ecrã do PC remoto reorganiza-se durante alguns segundos…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "A remover um monitor virtual: o ecrã do PC remoto reorganiza-se durante alguns segundos…",
  "Aggiungi un monitor virtuale (ora {0})": "Adicionar um monitor virtual (agora {0})",
- "Togli un monitor virtuale (ora {0})": "Remover um monitor virtual (agora {0})"
+ "Togli un monitor virtuale (ora {0})": "Remover um monitor virtual (agora {0})",
+ "{0} è di nuovo acceso": "{0} está ligado de novo",
+ "{0} è tornato in linea.": "{0} voltou a estar online.",
+ "{0} sembra spento": "{0} parece desligado",
+ "{0} non è più in linea.": "{0} já não está online.",
+ "{0} non si fa sentire da {1} minuti.": "Sem sinal de {0} há {1} minutos.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: pedido de ligação recusado",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Às {0} {1} recusou um pedido de ligação.",
+ "Avvisi sui PC della rubrica": "Avisos sobre os PC da agenda",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Avisar-me se desligar, voltar a ligar ou recusar um pedido",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Avisar-me se desligar, voltar a ligar ou recusar um pedido"
 }

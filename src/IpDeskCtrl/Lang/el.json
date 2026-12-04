@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Προσθήκη εικονικής οθόνης: η οθόνη του απομακρυσμένου υπολογιστή αναδιατάσσεται για λίγα δευτερόλεπτα…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Αφαίρεση εικονικής οθόνης: η οθόνη του απομακρυσμένου υπολογιστή αναδιατάσσεται για λίγα δευτερόλεπτα…",
  "Aggiungi un monitor virtuale (ora {0})": "Προσθήκη εικονικής οθόνης (τώρα {0})",
- "Togli un monitor virtuale (ora {0})": "Αφαίρεση εικονικής οθόνης (τώρα {0})"
+ "Togli un monitor virtuale (ora {0})": "Αφαίρεση εικονικής οθόνης (τώρα {0})",
+ "{0} è di nuovo acceso": "Το {0} είναι ξανά αναμμένο",
+ "{0} è tornato in linea.": "Το {0} είναι ξανά συνδεδεμένο.",
+ "{0} sembra spento": "Το {0} φαίνεται κλειστό",
+ "{0} non è più in linea.": "Το {0} δεν είναι πια συνδεδεμένο.",
+ "{0} non si fa sentire da {1} minuti.": "Κανένα σημάδι από το {0} εδώ και {1} λεπτά.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: απορρίφθηκε αίτημα σύνδεσης",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Στις {0} το {1} απέρριψε ένα αίτημα σύνδεσης.",
+ "Avvisi sui PC della rubrica": "Ειδοποιήσεις για υπολογιστές του καταλόγου",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Ειδοποίησέ με αν κλείσει, ανάψει ξανά ή απορρίψει αίτημα",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Ειδοποίησέ με αν κλείσει, ανάψει ξανά ή απορρίψει αίτημα"
 }

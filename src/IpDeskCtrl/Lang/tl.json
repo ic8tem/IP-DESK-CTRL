@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Nagdaragdag ng virtual monitor: muling nag-aayos ang screen ng remote PC nang ilang segundo…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Nag-aalis ng virtual monitor: muling nag-aayos ang screen ng remote PC nang ilang segundo…",
  "Aggiungi un monitor virtuale (ora {0})": "Magdagdag ng virtual monitor (ngayon {0})",
- "Togli un monitor virtuale (ora {0})": "Mag-alis ng virtual monitor (ngayon {0})"
+ "Togli un monitor virtuale (ora {0})": "Mag-alis ng virtual monitor (ngayon {0})",
+ "{0} è di nuovo acceso": "Bukas na ulit ang {0}",
+ "{0} è tornato in linea.": "Online na ulit ang {0}.",
+ "{0} sembra spento": "Mukhang patay ang {0}",
+ "{0} non è più in linea.": "Hindi na online ang {0}.",
+ "{0} non si fa sentire da {1} minuti.": "Walang senyales mula sa {0} sa loob ng {1} minuto.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: tinanggihan ang kahilingang kumonekta",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Noong {0} tinanggihan ng {1} ang isang kahilingang kumonekta.",
+ "Avvisi sui PC della rubrica": "Mga alerto tungkol sa mga PC sa address book",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Abisuhan ako kapag namatay, bumukas ulit o tumanggi sa kahilingan",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Abisuhan ako kapag namatay, bumukas ulit o tumanggi sa kahilingan"
 }

@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Ajout d'un moniteur virtuel : l'écran du PC distant se réorganise quelques secondes…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Retrait d'un moniteur virtuel : l'écran du PC distant se réorganise quelques secondes…",
  "Aggiungi un monitor virtuale (ora {0})": "Ajouter un moniteur virtuel (actuellement {0})",
- "Togli un monitor virtuale (ora {0})": "Retirer un moniteur virtuel (actuellement {0})"
+ "Togli un monitor virtuale (ora {0})": "Retirer un moniteur virtuel (actuellement {0})",
+ "{0} è di nuovo acceso": "{0} est de nouveau allumé",
+ "{0} è tornato in linea.": "{0} est de nouveau en ligne.",
+ "{0} sembra spento": "{0} semble éteint",
+ "{0} non è più in linea.": "{0} n'est plus en ligne.",
+ "{0} non si fa sentire da {1} minuti.": "Aucun signe de {0} depuis {1} minutes.",
+ "{0}: richiesta di collegamento rifiutata": "{0} : demande de connexion refusée",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "À {0}, {1} a refusé une demande de connexion.",
+ "Avvisi sui PC della rubrica": "Alertes sur les PC du carnet",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "M'avertir s'il s'éteint, se rallume ou refuse une demande",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ M'avertir s'il s'éteint, se rallume ou refuse une demande"
 }

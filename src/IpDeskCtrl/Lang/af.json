@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Voeg 'n virtuele monitor by: die afgeleë rekenaar se skerm herrangskik vir 'n paar sekondes…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Verwyder 'n virtuele monitor: die afgeleë rekenaar se skerm herrangskik vir 'n paar sekondes…",
  "Aggiungi un monitor virtuale (ora {0})": "Voeg 'n virtuele monitor by (nou {0})",
- "Togli un monitor virtuale (ora {0})": "Verwyder 'n virtuele monitor (nou {0})"
+ "Togli un monitor virtuale (ora {0})": "Verwyder 'n virtuele monitor (nou {0})",
+ "{0} è di nuovo acceso": "{0} is weer aan",
+ "{0} è tornato in linea.": "{0} is weer aanlyn.",
+ "{0} sembra spento": "{0} lyk af",
+ "{0} non è più in linea.": "{0} is nie meer aanlyn nie.",
+ "{0} non si fa sentire da {1} minuti.": "Geen teken van {0} vir {1} minute nie.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: verbindingsversoek geweier",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Om {0} het {1} 'n verbindingsversoek geweier.",
+ "Avvisi sui PC della rubrica": "Waarskuwings oor rekenaars in die adresboek",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Waarsku my as dit afgaan, weer aangaan of 'n versoek weier",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Waarsku my as dit afgaan, weer aangaan of 'n versoek weier"
 }

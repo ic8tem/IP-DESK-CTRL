@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Sanal monitör ekleniyor: uzak bilgisayarın ekranı birkaç saniye yeniden düzenlenir…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Sanal monitör kaldırılıyor: uzak bilgisayarın ekranı birkaç saniye yeniden düzenlenir…",
  "Aggiungi un monitor virtuale (ora {0})": "Sanal monitör ekle (şu an {0})",
- "Togli un monitor virtuale (ora {0})": "Sanal monitör kaldır (şu an {0})"
+ "Togli un monitor virtuale (ora {0})": "Sanal monitör kaldır (şu an {0})",
+ "{0} è di nuovo acceso": "{0} yeniden açık",
+ "{0} è tornato in linea.": "{0} yeniden çevrimiçi.",
+ "{0} sembra spento": "{0} kapalı görünüyor",
+ "{0} non è più in linea.": "{0} artık çevrimiçi değil.",
+ "{0} non si fa sentire da {1} minuti.": "{1} dakikadır {0} kaynağından ses yok.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: bağlantı isteği reddedildi",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} saatinde {1} bir bağlantı isteğini reddetti.",
+ "Avvisi sui PC della rubrica": "Adres defterindeki bilgisayarlarla ilgili uyarılar",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Kapanırsa, yeniden açılırsa veya bir isteği reddederse beni uyar",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Kapanırsa, yeniden açılırsa veya bir isteği reddederse beni uyar"
 }

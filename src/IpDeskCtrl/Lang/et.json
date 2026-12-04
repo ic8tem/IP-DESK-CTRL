@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Lisan virtuaalmonitori: kaugarvuti ekraan järjestub mõne sekundi jooksul ümber…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Eemaldan virtuaalmonitori: kaugarvuti ekraan järjestub mõne sekundi jooksul ümber…",
  "Aggiungi un monitor virtuale (ora {0})": "Lisa virtuaalmonitor (praegu {0})",
- "Togli un monitor virtuale (ora {0})": "Eemalda virtuaalmonitor (praegu {0})"
+ "Togli un monitor virtuale (ora {0})": "Eemalda virtuaalmonitor (praegu {0})",
+ "{0} è di nuovo acceso": "{0} on jälle sees",
+ "{0} è tornato in linea.": "{0} on taas võrgus.",
+ "{0} sembra spento": "{0} paistab olevat väljas",
+ "{0} non è più in linea.": "{0} pole enam võrgus.",
+ "{0} non si fa sentire da {1} minuti.": "{0} pole {1} minutit märku andnud.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: ühenduse taotlus keelduti",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Kell {0} keeldus {1} ühenduse taotlusest.",
+ "Avvisi sui PC della rubrica": "Teavitused aadressiraamatu arvutite kohta",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Teavita mind, kui see lülitub välja, uuesti sisse või keeldub taotlusest",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Teavita mind, kui see lülitub välja, uuesti sisse või keeldub taotlusest"
 }

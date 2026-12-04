@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Menambah monitor virtual: layar PC jarak jauh menata ulang selama beberapa detik…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Melepas monitor virtual: layar PC jarak jauh menata ulang selama beberapa detik…",
  "Aggiungi un monitor virtuale (ora {0})": "Tambah monitor virtual (sekarang {0})",
- "Togli un monitor virtuale (ora {0})": "Lepas monitor virtual (sekarang {0})"
+ "Togli un monitor virtuale (ora {0})": "Lepas monitor virtual (sekarang {0})",
+ "{0} è di nuovo acceso": "{0} menyala lagi",
+ "{0} è tornato in linea.": "{0} kembali online.",
+ "{0} sembra spento": "{0} tampaknya mati",
+ "{0} non è più in linea.": "{0} tidak lagi online.",
+ "{0} non si fa sentire da {1} minuti.": "Tidak ada tanda dari {0} selama {1} menit.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: permintaan koneksi ditolak",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Pukul {0} {1} menolak permintaan koneksi.",
+ "Avvisi sui PC della rubrica": "Peringatan tentang PC di buku alamat",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Beri tahu saya jika mati, menyala lagi, atau menolak permintaan",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Beri tahu saya jika mati, menyala lagi, atau menolak permintaan"
 }

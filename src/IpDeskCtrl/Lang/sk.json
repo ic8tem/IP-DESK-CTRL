@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Pridávam virtuálny monitor: obrazovka vzdialeného počítača sa na pár sekúnd preusporiada…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Odoberám virtuálny monitor: obrazovka vzdialeného počítača sa na pár sekúnd preusporiada…",
  "Aggiungi un monitor virtuale (ora {0})": "Pridať virtuálny monitor (teraz {0})",
- "Togli un monitor virtuale (ora {0})": "Odobrať virtuálny monitor (teraz {0})"
+ "Togli un monitor virtuale (ora {0})": "Odobrať virtuálny monitor (teraz {0})",
+ "{0} è di nuovo acceso": "{0} je znova zapnutý",
+ "{0} è tornato in linea.": "{0} je znova online.",
+ "{0} sembra spento": "{0} je asi vypnutý",
+ "{0} non è più in linea.": "{0} už nie je online.",
+ "{0} non si fa sentire da {1} minuti.": "Od {0} žiadna správa už {1} minút.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: žiadosť o pripojenie odmietnutá",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "O {0} {1} odmietol žiadosť o pripojenie.",
+ "Avvisi sui PC della rubrica": "Upozornenia na počítače z adresára",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Upozorniť, keď sa vypne, znova zapne alebo odmietne žiadosť",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Upozorniť, keď sa vypne, znova zapne alebo odmietne žiadosť"
 }

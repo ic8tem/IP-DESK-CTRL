@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Добавляю виртуальный монитор: экран удалённого ПК перестраивается несколько секунд…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Убираю виртуальный монитор: экран удалённого ПК перестраивается несколько секунд…",
  "Aggiungi un monitor virtuale (ora {0})": "Добавить виртуальный монитор (сейчас {0})",
- "Togli un monitor virtuale (ora {0})": "Убрать виртуальный монитор (сейчас {0})"
+ "Togli un monitor virtuale (ora {0})": "Убрать виртуальный монитор (сейчас {0})",
+ "{0} è di nuovo acceso": "{0} снова включён",
+ "{0} è tornato in linea.": "{0} снова в сети.",
+ "{0} sembra spento": "{0}, похоже, выключен",
+ "{0} non è più in linea.": "{0} больше не в сети.",
+ "{0} non si fa sentire da {1} minuti.": "{0} не отзывается уже {1} мин.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: запрос на подключение отклонён",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "В {0} {1} отклонил запрос на подключение.",
+ "Avvisi sui PC della rubrica": "Оповещения о ПК из адресной книги",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Сообщать, если выключится, снова включится или отклонит запрос",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Сообщать, если выключится, снова включится или отклонит запрос"
 }

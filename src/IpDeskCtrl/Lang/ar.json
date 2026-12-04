@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "إضافة شاشة افتراضية: تُعاد ترتيب شاشة الحاسوب البعيد لبضع ثوانٍ…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "إزالة شاشة افتراضية: تُعاد ترتيب شاشة الحاسوب البعيد لبضع ثوانٍ…",
  "Aggiungi un monitor virtuale (ora {0})": "إضافة شاشة افتراضية (الآن {0})",
- "Togli un monitor virtuale (ora {0})": "إزالة شاشة افتراضية (الآن {0})"
+ "Togli un monitor virtuale (ora {0})": "إزالة شاشة افتراضية (الآن {0})",
+ "{0} è di nuovo acceso": "{0} يعمل مجددًا",
+ "{0} è tornato in linea.": "عاد {0} إلى الاتصال.",
+ "{0} sembra spento": "يبدو أن {0} مطفأ",
+ "{0} non è più in linea.": "لم يعد {0} متصلًا.",
+ "{0} non si fa sentire da {1} minuti.": "لا أثر لـ {0} منذ {1} دقيقة.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: رُفض طلب اتصال",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "في {0} رفض {1} طلب اتصال.",
+ "Avvisi sui PC della rubrica": "تنبيهات حول حواسيب دفتر العناوين",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "نبّهني إذا انطفأ أو عاد للعمل أو رفض طلبًا",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ نبّهني إذا انطفأ أو عاد للعمل أو رفض طلبًا"
 }

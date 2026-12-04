@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "מוסיף מסך וירטואלי: מסך המחשב המרוחק מסתדר מחדש לכמה שניות…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "מסיר מסך וירטואלי: מסך המחשב המרוחק מסתדר מחדש לכמה שניות…",
  "Aggiungi un monitor virtuale (ora {0})": "הוסף מסך וירטואלי (כעת {0})",
- "Togli un monitor virtuale (ora {0})": "הסר מסך וירטואלי (כעת {0})"
+ "Togli un monitor virtuale (ora {0})": "הסר מסך וירטואלי (כעת {0})",
+ "{0} è di nuovo acceso": "{0} דולק שוב",
+ "{0} è tornato in linea.": "{0} שוב מחובר.",
+ "{0} sembra spento": "נראה ש-{0} כבוי",
+ "{0} non è più in linea.": "{0} כבר לא מחובר.",
+ "{0} non si fa sentire da {1} minuti.": "אין סימן מ-{0} כבר {1} דקות.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: בקשת חיבור נדחתה",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "ב-{0} {1} דחה בקשת חיבור.",
+ "Avvisi sui PC della rubrica": "התראות על מחשבים בפנקס הכתובות",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "התרע לי אם הוא נכבה, נדלק שוב או דוחה בקשה",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ התרע לי אם הוא נכבה, נדלק שוב או דוחה בקשה"
 }

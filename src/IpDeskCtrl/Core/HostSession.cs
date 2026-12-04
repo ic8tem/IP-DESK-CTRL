@@ -269,6 +269,7 @@ namespace IpDeskCtrl.Core
         private async Task Refuse(AcceptState s, string why)
         {
             _refused = true;
+            try { P.NoteRefused(); } catch { }
             try { AccessLog.Add(new AccessLog.Entry(_arrivedAt, DateTime.UtcNow, PeerNumber, PeerName, PeerOs, "rifiutato", 0, Route, why)); } catch { }
             await SendAsync(new MsgWriter(Msg.Accept).U8((byte)s).Str(why).Build());
             await Task.Delay(300);

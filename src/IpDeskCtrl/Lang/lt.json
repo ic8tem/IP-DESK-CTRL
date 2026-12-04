@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Pridedu virtualų monitorių: nuotolinio kompiuterio ekranas kelias sekundes persitvarko…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Šalinu virtualų monitorių: nuotolinio kompiuterio ekranas kelias sekundes persitvarko…",
  "Aggiungi un monitor virtuale (ora {0})": "Pridėti virtualų monitorių (dabar {0})",
- "Togli un monitor virtuale (ora {0})": "Pašalinti virtualų monitorių (dabar {0})"
+ "Togli un monitor virtuale (ora {0})": "Pašalinti virtualų monitorių (dabar {0})",
+ "{0} è di nuovo acceso": "{0} vėl įjungtas",
+ "{0} è tornato in linea.": "{0} vėl prisijungęs.",
+ "{0} sembra spento": "{0} atrodo išjungtas",
+ "{0} non è più in linea.": "{0} nebėra prisijungęs.",
+ "{0} non si fa sentire da {1} minuti.": "{0} nesirodo jau {1} min.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: prisijungimo užklausa atmesta",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} {1} atmetė prisijungimo užklausą.",
+ "Avvisi sui PC della rubrica": "Įspėjimai apie adresų knygos kompiuterius",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Pranešti, jei išsijungs, vėl įsijungs ar atmes užklausą",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Pranešti, jei išsijungs, vėl įsijungs ar atmes užklausą"
 }

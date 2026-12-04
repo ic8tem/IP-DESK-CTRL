@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "ورچوئل مانیٹر شامل کر رہا ہوں: ریموٹ پی سی کی اسکرین چند سیکنڈ کے لیے دوبارہ ترتیب پاتی ہے…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "ورچوئل مانیٹر ہٹا رہا ہوں: ریموٹ پی سی کی اسکرین چند سیکنڈ کے لیے دوبارہ ترتیب پاتی ہے…",
  "Aggiungi un monitor virtuale (ora {0})": "ورچوئل مانیٹر شامل کریں (اب {0})",
- "Togli un monitor virtuale (ora {0})": "ورچوئل مانیٹر ہٹائیں (اب {0})"
+ "Togli un monitor virtuale (ora {0})": "ورچوئل مانیٹر ہٹائیں (اب {0})",
+ "{0} è di nuovo acceso": "{0} دوبارہ آن ہے",
+ "{0} è tornato in linea.": "{0} دوبارہ آن لائن ہے۔",
+ "{0} sembra spento": "{0} بند لگتا ہے",
+ "{0} non è più in linea.": "{0} اب آن لائن نہیں ہے۔",
+ "{0} non si fa sentire da {1} minuti.": "{1} منٹ سے {0} کی کوئی خبر نہیں۔",
+ "{0}: richiesta di collegamento rifiutata": "{0}: کنکشن کی درخواست مسترد",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} بجے {1} نے کنکشن کی درخواست مسترد کی۔",
+ "Avvisi sui PC della rubrica": "ایڈریس بک کے پی سی کے بارے میں اطلاعات",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "مجھے بتائیں اگر یہ بند ہو، دوبارہ آن ہو یا درخواست مسترد کرے",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ مجھے بتائیں اگر یہ بند ہو، دوبارہ آن ہو یا درخواست مسترد کرے"
 }

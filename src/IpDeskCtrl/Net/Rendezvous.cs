@@ -147,7 +147,8 @@ namespace IpDeskCtrl.Net
     /// <summary>Indirizzo che ogni PC lascia sui broker (messaggio «retained»), firmato con la sua chiave.</summary>
     /// <remarks>Mac e Broadcast: scheda di rete locale, per accendere il PC con Wake-on-LAN quando è spento.</remarks>
     public sealed record Announce(string Version, byte[] PublicKey, string PublicIp, int Port, string LanIp, int LanPort, bool Upnp,
-                                  bool Reachable, long Ticks, string Os, string Mac = "", string Broadcast = "", string Ipv6 = "")
+                                  bool Reachable, long Ticks, string Os, string Mac = "", string Broadcast = "", string Ipv6 = "",
+                                  long RefusedTicks = 0, int RefusedCount = 0)
     {
         public string Number => Identity.NumberOf(PublicKey);
         public TimeSpan Age => DateTime.UtcNow - new DateTime(Math.Clamp(Ticks, DateTime.MinValue.Ticks, DateTime.MaxValue.Ticks), DateTimeKind.Utc);
@@ -155,7 +156,7 @@ namespace IpDeskCtrl.Net
         public byte[] Encode(Identity me)
         {
             byte[] body = new MsgWriter(1).Str(Version).I32(PublicKey.Length).Bytes(PublicKey).Str(PublicIp).I32(Port).Str(LanIp).I32(LanPort)
-                .Bool(Upnp).Bool(Reachable).I64(Ticks).Str(Os).Str(Mac).Str(Broadcast).Str(Ipv6).Build();   // Ipv6 in coda: le versioni vecchie lo ignorano
+                .Bool(Upnp).Bool(Reachable).I64(Ticks).Str(Os).Str(Mac).Str(Broadcast).Str(Ipv6).I64(RefusedTicks).I32(RefusedCount).Build();   // Ipv6 in coda: le versioni vecchie lo ignorano
             return Signed.Wrap(me, body);
         }
 
@@ -174,6 +175,8 @@ namespace IpDeskCtrl.Net
                     a = a with { Mac = r.Str() };
                     if (!r.AtEnd) a = a with { Broadcast = r.Str() };
                     if (!r.AtEnd) a = a with { Ipv6 = r.Str() };
+                    // (miglioria di Claude) ultima richiesta rifiutata, per gli avvisi sul telefono
+                    if (!r.AtEnd) a = a with { RefusedTicks = r.I64(), RefusedCount = r.I32() };
                 }
                 if (!Identity.Verify(a.PublicKey, body, sig)) return null;
                 if (a.Number != expectedNumber) return null;
@@ -537,6 +540,8 @@ namespace IpDeskCtrl.Net
         /// <summary>Per lo storico: da quanto tempo ogni numero ha aggiornato il suo indirizzo (null = mai / spento).</summary>
         /// <summary>Versione annunciata da ogni numero visto sui broker («P3 0.5.0»), per il controllo preliminare.</summary>
         public static readonly ConcurrentDictionary<string, string> Versions = new();
+        /// <summary>(miglioria di Claude) Richieste rifiutate annunciate da ogni numero: (ora dell'ultima, quante in tutto).</summary>
+        public static readonly ConcurrentDictionary<string, (long Ticks, int Count)> Refusals = new();
 
         public static async Task<Dictionary<string, TimeSpan?>> PresenceAsync(IReadOnlyList<string> numbers, IReadOnlyList<string> brokers, CancellationToken ct)
         {
@@ -556,7 +561,7 @@ namespace IpDeskCtrl.Net
                         if (raw.Length == 0) { seen[n] = null; return Task.CompletedTask; }
                         var a = Announce.Decode(Crypto.Open(Mqtt.Key(n), raw), n);
                         seen[n] = a?.Age;
-                        if (a != null) Versions[n] = a.Version;
+                        if (a != null) { Versions[n] = a.Version; Refusals[n] = (a.RefusedTicks, a.RefusedCount); }
                     }
                     catch { }
                     return Task.CompletedTask;

@@ -361,6 +361,17 @@ namespace IpDeskCtrl.Core
             _extPort = 0; _localPort = 0; _reachable = false;
         }
 
+        // (miglioria di Claude) richieste rifiutate: finiscono nell'annuncio, così il telefono del proprietario lo può avvisare
+        private long _refusedTicks;
+        private int _refusedCount;
+
+        internal void NoteRefused()
+        {
+            _refusedTicks = DateTime.UtcNow.Ticks;
+            _refusedCount++;
+            if (Ready) Announce();
+        }
+
         private void Announce()
         {
             if (_rdv == null) return;
@@ -368,7 +379,7 @@ namespace IpDeskCtrl.Core
             var (mac, bc) = WakeOnLan.LocalInfo(lan);
             var v6 = _listener6 != null ? Net.Ipv6.Global() : null;
             _rdv.SetAnnounce(new Net.Announce(AppVersion.Tag, Me.PublicKey, _publicIp?.ToString() ?? "", _extPort, lan, _localPort,
-                UpnpOk, _reachable, DateTime.UtcNow.Ticks, AppVersion.Os, mac, bc, v6?.ToString() ?? ""));
+                UpnpOk, _reachable, DateTime.UtcNow.Ticks, AppVersion.Os, mac, bc, v6?.ToString() ?? "", _refusedTicks, _refusedCount));
             if (v6 != null && _localPort > 0 && Environment.TickCount64 - _pcpAt > 50 * 60_000)
             {
                 _pcpAt = Environment.TickCount64;

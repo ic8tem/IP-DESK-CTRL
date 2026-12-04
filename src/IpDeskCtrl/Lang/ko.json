@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "가상 모니터 추가 중: 원격 PC 화면이 몇 초 동안 다시 배치됩니다…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "가상 모니터 제거 중: 원격 PC 화면이 몇 초 동안 다시 배치됩니다…",
  "Aggiungi un monitor virtuale (ora {0})": "가상 모니터 추가 (현재 {0})",
- "Togli un monitor virtuale (ora {0})": "가상 모니터 제거 (현재 {0})"
+ "Togli un monitor virtuale (ora {0})": "가상 모니터 제거 (현재 {0})",
+ "{0} è di nuovo acceso": "{0} 이(가) 다시 켜졌습니다",
+ "{0} è tornato in linea.": "{0} 이(가) 다시 온라인입니다.",
+ "{0} sembra spento": "{0} 이(가) 꺼진 것 같습니다",
+ "{0} non è più in linea.": "{0} 이(가) 더 이상 온라인이 아닙니다.",
+ "{0} non si fa sentire da {1} minuti.": "{0} 에서 {1}분째 소식이 없습니다.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: 연결 요청 거부됨",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0}에 {1} 이(가) 연결 요청을 거부했습니다.",
+ "Avvisi sui PC della rubrica": "주소록 PC 알림",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "꺼지거나 다시 켜지거나 요청을 거부하면 알려 주기",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ 꺼지거나 다시 켜지거나 요청을 거부하면 알려 주기"
 }

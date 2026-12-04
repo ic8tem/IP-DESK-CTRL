@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Pievienoju virtuālo monitoru: attālā datora ekrāns dažas sekundes pārkārtojas…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Noņemu virtuālo monitoru: attālā datora ekrāns dažas sekundes pārkārtojas…",
  "Aggiungi un monitor virtuale (ora {0})": "Pievienot virtuālo monitoru (tagad {0})",
- "Togli un monitor virtuale (ora {0})": "Noņemt virtuālo monitoru (tagad {0})"
+ "Togli un monitor virtuale (ora {0})": "Noņemt virtuālo monitoru (tagad {0})",
+ "{0} è di nuovo acceso": "{0} atkal ieslēgts",
+ "{0} è tornato in linea.": "{0} atkal ir tiešsaistē.",
+ "{0} sembra spento": "{0} šķiet izslēgts",
+ "{0} non è più in linea.": "{0} vairs nav tiešsaistē.",
+ "{0} non si fa sentire da {1} minuti.": "No {0} nav ziņu jau {1} minūtes.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: savienojuma pieprasījums noraidīts",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Plkst. {0} {1} noraidīja savienojuma pieprasījumu.",
+ "Avvisi sui PC della rubrica": "Brīdinājumi par adrešu grāmatas datoriem",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Brīdināt, ja tas izslēdzas, atkal ieslēdzas vai noraida pieprasījumu",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Brīdināt, ja tas izslēdzas, atkal ieslēdzas vai noraida pieprasījumu"
 }

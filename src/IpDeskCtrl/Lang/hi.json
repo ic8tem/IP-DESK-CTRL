@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "वर्चुअल मॉनिटर जोड़ रहा हूँ: रिमोट पीसी की स्क्रीन कुछ सेकंड के लिए फिर से व्यवस्थित होती है…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "वर्चुअल मॉनिटर हटा रहा हूँ: रिमोट पीसी की स्क्रीन कुछ सेकंड के लिए फिर से व्यवस्थित होती है…",
  "Aggiungi un monitor virtuale (ora {0})": "वर्चुअल मॉनिटर जोड़ें (अभी {0})",
- "Togli un monitor virtuale (ora {0})": "वर्चुअल मॉनिटर हटाएँ (अभी {0})"
+ "Togli un monitor virtuale (ora {0})": "वर्चुअल मॉनिटर हटाएँ (अभी {0})",
+ "{0} è di nuovo acceso": "{0} फिर से चालू है",
+ "{0} è tornato in linea.": "{0} फिर से ऑनलाइन है।",
+ "{0} sembra spento": "{0} बंद लगता है",
+ "{0} non è più in linea.": "{0} अब ऑनलाइन नहीं है।",
+ "{0} non si fa sentire da {1} minuti.": "{1} मिनट से {0} का कोई संकेत नहीं।",
+ "{0}: richiesta di collegamento rifiutata": "{0}: कनेक्शन अनुरोध अस्वीकार",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} पर {1} ने कनेक्शन अनुरोध अस्वीकार किया।",
+ "Avvisi sui PC della rubrica": "एड्रेस बुक के पीसी के बारे में सूचनाएँ",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "बंद होने, फिर चालू होने या अनुरोध ठुकराने पर मुझे बताएँ",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ बंद होने, फिर चालू होने या अनुरोध ठुकराने पर मुझे बताएँ"
 }

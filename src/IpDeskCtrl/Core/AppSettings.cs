@@ -25,6 +25,9 @@ namespace IpDeskCtrl.Core
         public string Broadcast { get; set; } = "";       // Wake-on-LAN: broadcast della sua rete locale
         public List<string> Tunnels { get; set; } = new();   // tunnel di porte verso quel PC (TunnelSpec: porta|indirizzo|porta|nome)
         public bool TunnelsAuto { get; set; } = true;         // aprili da soli a ogni collegamento
+        public bool Watch { get; set; }                   // (miglioria di Claude) avvisami sul telefono se si spegne/riaccende o rifiuta una richiesta
+        public int WatchState { get; set; }               // ultimo stato visto: 0 non noto, 1 acceso, 2 spento
+        public long WatchRefused { get; set; }            // ultima richiesta rifiutata già segnalata (ticks)
         public string PublicIp { get; set; } = "";        // IP pubblico dell'altro PC (stessa rete = stesso IP)   // password di quel PC ricordata (sale:PBKDF2 cifrato, vedi AccessPassword)
     }
 

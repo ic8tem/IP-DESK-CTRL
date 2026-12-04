@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "กำลังเพิ่มจอเสมือน: หน้าจอของพีซีระยะไกลจะจัดเรียงใหม่สักครู่…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "กำลังเอาจอเสมือนออก: หน้าจอของพีซีระยะไกลจะจัดเรียงใหม่สักครู่…",
  "Aggiungi un monitor virtuale (ora {0})": "เพิ่มจอเสมือน (ตอนนี้ {0})",
- "Togli un monitor virtuale (ora {0})": "เอาจอเสมือนออก (ตอนนี้ {0})"
+ "Togli un monitor virtuale (ora {0})": "เอาจอเสมือนออก (ตอนนี้ {0})",
+ "{0} è di nuovo acceso": "{0} เปิดอีกครั้งแล้ว",
+ "{0} è tornato in linea.": "{0} กลับมาออนไลน์แล้ว",
+ "{0} sembra spento": "{0} ดูเหมือนปิดอยู่",
+ "{0} non è più in linea.": "{0} ไม่ออนไลน์แล้ว",
+ "{0} non si fa sentire da {1} minuti.": "ไม่มีสัญญาณจาก {0} มา {1} นาที",
+ "{0}: richiesta di collegamento rifiutata": "{0}: คำขอเชื่อมต่อถูกปฏิเสธ",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "เวลา {0} {1} ปฏิเสธคำขอเชื่อมต่อ",
+ "Avvisi sui PC della rubrica": "การแจ้งเตือนเกี่ยวกับพีซีในสมุดที่อยู่",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "แจ้งฉันเมื่อปิด เปิดอีกครั้ง หรือปฏิเสธคำขอ",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ แจ้งฉันเมื่อปิด เปิดอีกครั้ง หรือปฏิเสธคำขอ"
 }

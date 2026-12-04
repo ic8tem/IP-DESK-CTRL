@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Adaug un monitor virtual: ecranul PC-ului la distanță se reorganizează câteva secunde…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Scot un monitor virtual: ecranul PC-ului la distanță se reorganizează câteva secunde…",
  "Aggiungi un monitor virtuale (ora {0})": "Adaugă un monitor virtual (acum {0})",
- "Togli un monitor virtuale (ora {0})": "Scoate un monitor virtual (acum {0})"
+ "Togli un monitor virtuale (ora {0})": "Scoate un monitor virtual (acum {0})",
+ "{0} è di nuovo acceso": "{0} este din nou pornit",
+ "{0} è tornato in linea.": "{0} este din nou online.",
+ "{0} sembra spento": "{0} pare oprit",
+ "{0} non è più in linea.": "{0} nu mai este online.",
+ "{0} non si fa sentire da {1} minuti.": "Niciun semn de la {0} de {1} minute.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: cerere de conectare refuzată",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "La {0} {1} a refuzat o cerere de conectare.",
+ "Avvisi sui PC della rubrica": "Alerte despre PC-urile din agendă",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Anunță-mă dacă se oprește, repornește sau refuză o cerere",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Anunță-mă dacă se oprește, repornește sau refuză o cerere"
 }

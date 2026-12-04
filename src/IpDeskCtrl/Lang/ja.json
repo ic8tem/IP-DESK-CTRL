@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "仮想モニターを追加中：リモートPCの画面が数秒間並べ替わります…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "仮想モニターを削除中：リモートPCの画面が数秒間並べ替わります…",
  "Aggiungi un monitor virtuale (ora {0})": "仮想モニターを追加（現在 {0}）",
- "Togli un monitor virtuale (ora {0})": "仮想モニターを削除（現在 {0}）"
+ "Togli un monitor virtuale (ora {0})": "仮想モニターを削除（現在 {0}）",
+ "{0} è di nuovo acceso": "{0} が再び起動しました",
+ "{0} è tornato in linea.": "{0} がオンラインに戻りました。",
+ "{0} sembra spento": "{0} の電源が切れたようです",
+ "{0} non è più in linea.": "{0} はオンラインではなくなりました。",
+ "{0} non si fa sentire da {1} minuti.": "{0} から {1} 分間応答がありません。",
+ "{0}: richiesta di collegamento rifiutata": "{0}：接続リクエストが拒否されました",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} に {1} が接続リクエストを拒否しました。",
+ "Avvisi sui PC della rubrica": "アドレス帳のPCに関する通知",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "電源オフ・再起動・リクエスト拒否のときに知らせる",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ 電源オフ・再起動・リクエスト拒否のときに知らせる"
 }

@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Legger til en virtuell skjerm: skjermen på den eksterne PC-en ordnes om i noen sekunder…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Fjerner en virtuell skjerm: skjermen på den eksterne PC-en ordnes om i noen sekunder…",
  "Aggiungi un monitor virtuale (ora {0})": "Legg til en virtuell skjerm (nå {0})",
- "Togli un monitor virtuale (ora {0})": "Fjern en virtuell skjerm (nå {0})"
+ "Togli un monitor virtuale (ora {0})": "Fjern en virtuell skjerm (nå {0})",
+ "{0} è di nuovo acceso": "{0} er på igjen",
+ "{0} è tornato in linea.": "{0} er tilkoblet igjen.",
+ "{0} sembra spento": "{0} ser ut til å være av",
+ "{0} non è più in linea.": "{0} er ikke lenger tilkoblet.",
+ "{0} non si fa sentire da {1} minuti.": "Ingen livstegn fra {0} på {1} minutter.",
+ "{0}: richiesta di collegamento rifiutata": "{0}: tilkoblingsforespørsel avvist",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Kl. {0} avviste {1} en tilkoblingsforespørsel.",
+ "Avvisi sui PC della rubrica": "Varsler om PC-er i adresseboken",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Varsle meg hvis den slås av, slås på igjen eller avviser en forespørsel",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Varsle meg hvis den slås av, slås på igjen eller avviser en forespørsel"
 }

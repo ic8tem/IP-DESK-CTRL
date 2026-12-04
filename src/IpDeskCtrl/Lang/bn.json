@@ -763,5 +763,15 @@
  "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "ভার্চুয়াল মনিটর যোগ করছি: দূরবর্তী পিসির স্ক্রিন কয়েক সেকেন্ড নতুন করে সাজে…",
  "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "ভার্চুয়াল মনিটর সরাচ্ছি: দূরবর্তী পিসির স্ক্রিন কয়েক সেকেন্ড নতুন করে সাজে…",
  "Aggiungi un monitor virtuale (ora {0})": "ভার্চুয়াল মনিটর যোগ করুন (এখন {0})",
- "Togli un monitor virtuale (ora {0})": "ভার্চুয়াল মনিটর সরান (এখন {0})"
+ "Togli un monitor virtuale (ora {0})": "ভার্চুয়াল মনিটর সরান (এখন {0})",
+ "{0} è di nuovo acceso": "{0} আবার চালু",
+ "{0} è tornato in linea.": "{0} আবার অনলাইনে।",
+ "{0} sembra spento": "{0} বন্ধ মনে হচ্ছে",
+ "{0} non è più in linea.": "{0} আর অনলাইনে নেই।",
+ "{0} non si fa sentire da {1} minuti.": "{1} মিনিট ধরে {0}-এর কোনো সাড়া নেই।",
+ "{0}: richiesta di collegamento rifiutata": "{0}: সংযোগের অনুরোধ প্রত্যাখ্যাত",
+ "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0}-এ {1} একটি সংযোগের অনুরোধ প্রত্যাখ্যান করেছে।",
+ "Avvisi sui PC della rubrica": "ঠিকানা বইয়ের পিসি নিয়ে সতর্কতা",
+ "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "বন্ধ হলে, আবার চালু হলে বা অনুরোধ প্রত্যাখ্যান করলে আমাকে জানাও",
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ বন্ধ হলে, আবার চালু হলে বা অনুরোধ প্রত্যাখ্যান করলে আমাকে জানাও"
 }

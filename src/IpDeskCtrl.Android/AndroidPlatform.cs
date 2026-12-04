@@ -51,6 +51,7 @@ namespace IpDeskCtrl.Android
                 }
                 catch (Exception ex) { ErrorLog.Write("Condivisione del registro: " + ex.Message); }
             };
+            Platform.ScheduleWatch = on => WatchJob.Schedule(a.ApplicationContext ?? a, on);
             Platform.Dictate = () => MainActivity.Current?.DictateAsync() ?? Task.FromResult<string?>(null);
             IpDeskCtrl.Core.VolumeControl.Platform = action =>
             {
