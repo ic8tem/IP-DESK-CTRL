@@ -136,8 +136,8 @@ namespace IpDeskCtrl.Core
                         {
                             using (var f = new FileStream(PortFile, FileMode.Open, FileAccess.Read, FileShare.None)) len = f.Length;
                         }
-                        catch (IOException) { continue; }
                         catch (FileNotFoundException) { return; }
+                        catch (IOException) { continue; }
                         if (len > 0 && len == lastLen) break;
                         lastLen = len;
                     }
