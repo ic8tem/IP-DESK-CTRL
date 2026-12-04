@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0}-kor {1} elutasított egy kapcsolódási kérést.",
  "Avvisi sui PC della rubrica": "Értesítések a címjegyzék gépeiről",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Szólj, ha kikapcsol, újra bekapcsol vagy elutasít egy kérést",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Szólj, ha kikapcsol, újra bekapcsol vagy elutasít egy kérést"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Szólj, ha kikapcsol, újra bekapcsol vagy elutasít egy kérést",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Küldés folytatása a kapcsolat megszakadása után…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Küldés szüneteltetve: onnan folytatódik, ahol abbamaradt, ha a kapcsolat 30 percen belül visszatér",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Fogadás folytatása a kapcsolat megszakadása után…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Fogadás szüneteltetve: onnan folytatódik, ahol abbamaradt, ha a kapcsolat 30 percen belül visszatér"
 }

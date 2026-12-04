@@ -151,6 +151,7 @@ namespace IpDeskCtrl.Core
                         if (PeerHas("tunnel") || AppVersion.Value(PeerCaps, "vdec").Length > 0 || PeerHas("mic")) Send(new MsgWriter(Msg.SetCodec).Str(P.S.VideoCodec).Build());
                         SetAudio(P.S.PlayAudio);
                         _ = Task.Run(ClipboardLoopAsync);
+                        _ = Task.Run(ResumeParkedAsync);   // (miglioria di Claude) file rimasti a metà per una caduta
                         if (!_throttleOff) { _throttleOff = true; PowerThrottle.SessionStarted(); }
                     }
                     StateChanged?.Invoke();

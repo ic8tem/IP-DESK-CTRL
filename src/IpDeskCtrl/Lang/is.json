@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Kl. {0} hafnaði {1} tengibeiðni.",
  "Avvisi sui PC della rubrica": "Tilkynningar um tölvur í nafnaskrá",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Láttu mig vita ef slökkt er á henni, kveikt aftur eða hún hafnar beiðni",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Láttu mig vita ef slökkt er á henni, kveikt aftur eða hún hafnar beiðni"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Láttu mig vita ef slökkt er á henni, kveikt aftur eða hún hafnar beiðni",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Held áfram að senda eftir að tengingin rofnaði…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Sending í bið: heldur áfram þar sem frá var horfið ef tengingin kemur aftur innan 30 mínútna",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Held áfram að taka á móti eftir að tengingin rofnaði…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Móttaka í bið: heldur áfram þar sem frá var horfið ef tengingin kemur aftur innan 30 mínútna"
 }

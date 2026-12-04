@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "في {0} رفض {1} طلب اتصال.",
  "Avvisi sui PC della rubrica": "تنبيهات حول حواسيب دفتر العناوين",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "نبّهني إذا انطفأ أو عاد للعمل أو رفض طلبًا",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ نبّهني إذا انطفأ أو عاد للعمل أو رفض طلبًا"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ نبّهني إذا انطفأ أو عاد للعمل أو رفض طلبًا",
+ "Riprendo l'invio dopo la caduta del collegamento…": "استئناف الإرسال بعد انقطاع الاتصال…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "الإرسال متوقف مؤقتًا: يُستأنف من حيث توقف إذا عاد الاتصال خلال 30 دقيقة",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "استئناف الاستلام بعد انقطاع الاتصال…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "الاستلام متوقف مؤقتًا: يُستأنف من حيث توقف إذا عاد الاتصال خلال 30 دقيقة"
 }

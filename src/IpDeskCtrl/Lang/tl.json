@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Noong {0} tinanggihan ng {1} ang isang kahilingang kumonekta.",
  "Avvisi sui PC della rubrica": "Mga alerto tungkol sa mga PC sa address book",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Abisuhan ako kapag namatay, bumukas ulit o tumanggi sa kahilingan",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Abisuhan ako kapag namatay, bumukas ulit o tumanggi sa kahilingan"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Abisuhan ako kapag namatay, bumukas ulit o tumanggi sa kahilingan",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Itinutuloy ang pagpapadala matapos maputol ang koneksyon…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Naka-pause ang pagpapadala: itutuloy kung saan huminto kung bumalik ang koneksyon sa loob ng 30 minuto",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Itinutuloy ang pagtanggap matapos maputol ang koneksyon…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Naka-pause ang pagtanggap: itutuloy kung saan huminto kung bumalik ang koneksyon sa loob ng 30 minuto"
 }

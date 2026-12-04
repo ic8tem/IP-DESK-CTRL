@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0}-এ {1} একটি সংযোগের অনুরোধ প্রত্যাখ্যান করেছে।",
  "Avvisi sui PC della rubrica": "ঠিকানা বইয়ের পিসি নিয়ে সতর্কতা",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "বন্ধ হলে, আবার চালু হলে বা অনুরোধ প্রত্যাখ্যান করলে আমাকে জানাও",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ বন্ধ হলে, আবার চালু হলে বা অনুরোধ প্রত্যাখ্যান করলে আমাকে জানাও"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ বন্ধ হলে, আবার চালু হলে বা অনুরোধ প্রত্যাখ্যান করলে আমাকে জানাও",
+ "Riprendo l'invio dopo la caduta del collegamento…": "সংযোগ বিচ্ছিন্ন হওয়ার পর পাঠানো আবার শুরু…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "পাঠানো স্থগিত: ৩০ মিনিটের মধ্যে সংযোগ ফিরলে যেখানে থেমেছিল সেখান থেকে চলবে",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "সংযোগ বিচ্ছিন্ন হওয়ার পর গ্রহণ আবার শুরু…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "গ্রহণ স্থগিত: ৩০ মিনিটের মধ্যে সংযোগ ফিরলে যেখানে থেমেছিল সেখান থেকে চলবে"
 }

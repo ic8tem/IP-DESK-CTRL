@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Kl. {0} afviste {1} en forbindelsesanmodning.",
  "Avvisi sui PC della rubrica": "Advarsler om pc'er i adressebogen",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Advar mig, hvis den slukkes, tændes igen eller afviser en anmodning",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Advar mig, hvis den slukkes, tændes igen eller afviser en anmodning"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Advar mig, hvis den slukkes, tændes igen eller afviser en anmodning",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Genoptager afsendelsen efter forbindelsen faldt ud…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Afsendelse sat på pause: fortsætter hvor den slap, hvis forbindelsen vender tilbage inden for 30 minutter",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Genoptager modtagelsen efter forbindelsen faldt ud…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Modtagelse sat på pause: fortsætter hvor den slap, hvis forbindelsen vender tilbage inden for 30 minutter"
 }

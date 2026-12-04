@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Plkst. {0} {1} noraidīja savienojuma pieprasījumu.",
  "Avvisi sui PC della rubrica": "Brīdinājumi par adrešu grāmatas datoriem",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Brīdināt, ja tas izslēdzas, atkal ieslēdzas vai noraida pieprasījumu",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Brīdināt, ja tas izslēdzas, atkal ieslēdzas vai noraida pieprasījumu"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Brīdināt, ja tas izslēdzas, atkal ieslēdzas vai noraida pieprasījumu",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Atsāku sūtīšanu pēc savienojuma pārtraukuma…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Sūtīšana apturēta: tā turpināsies no vietas, ja savienojums atjaunosies 30 minūšu laikā",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Atsāku saņemšanu pēc savienojuma pārtraukuma…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Saņemšana apturēta: tā turpināsies no vietas, ja savienojums atjaunosies 30 minūšu laikā"
 }

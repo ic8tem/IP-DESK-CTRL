@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Às {0} {1} recusou um pedido de ligação.",
  "Avvisi sui PC della rubrica": "Avisos sobre os PC da agenda",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Avisar-me se desligar, voltar a ligar ou recusar um pedido",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Avisar-me se desligar, voltar a ligar ou recusar um pedido"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Avisar-me se desligar, voltar a ligar ou recusar um pedido",
+ "Riprendo l'invio dopo la caduta del collegamento…": "A retomar o envio após a queda da ligação…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Envio suspenso: retoma onde parou se a ligação voltar dentro de 30 minutos",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "A retomar a receção após a queda da ligação…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Receção suspensa: retoma onde parou se a ligação voltar dentro de 30 minutos"
 }

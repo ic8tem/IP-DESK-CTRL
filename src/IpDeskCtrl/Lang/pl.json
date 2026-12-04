@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "O {0} {1} odrzucił prośbę o połączenie.",
  "Avvisi sui PC della rubrica": "Powiadomienia o komputerach z książki adresowej",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Powiadom mnie, gdy się wyłączy, znów włączy lub odrzuci prośbę",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Powiadom mnie, gdy się wyłączy, znów włączy lub odrzuci prośbę"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Powiadom mnie, gdy się wyłączy, znów włączy lub odrzuci prośbę",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Wznawiam wysyłanie po zerwaniu połączenia…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Wysyłanie wstrzymane: wznowi się od miejsca przerwania, jeśli połączenie wróci w ciągu 30 minut",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Wznawiam odbieranie po zerwaniu połączenia…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Odbieranie wstrzymane: wznowi się od miejsca przerwania, jeśli połączenie wróci w ciągu 30 minut"
 }

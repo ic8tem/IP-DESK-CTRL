@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "В {0} {1} отклонил запрос на подключение.",
  "Avvisi sui PC della rubrica": "Оповещения о ПК из адресной книги",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Сообщать, если выключится, снова включится или отклонит запрос",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Сообщать, если выключится, снова включится или отклонит запрос"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Сообщать, если выключится, снова включится или отклонит запрос",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Продолжаю отправку после обрыва связи…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Отправка приостановлена: продолжится с того же места, если связь вернётся в течение 30 минут",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Продолжаю приём после обрыва связи…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Приём приостановлен: продолжится с того же места, если связь вернётся в течение 30 минут"
 }

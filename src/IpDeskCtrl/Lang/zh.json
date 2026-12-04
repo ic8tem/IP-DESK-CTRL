@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} 时 {1} 拒绝了一个连接请求。",
  "Avvisi sui PC della rubrica": "通讯录电脑提醒",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "关机、重新开机或拒绝请求时提醒我",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ 关机、重新开机或拒绝请求时提醒我"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ 关机、重新开机或拒绝请求时提醒我",
+ "Riprendo l'invio dopo la caduta del collegamento…": "连接中断后继续发送…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "发送已暂停：如果连接在 30 分钟内恢复，将从中断处继续",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "连接中断后继续接收…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "接收已暂停：如果连接在 30 分钟内恢复，将从中断处继续"
 }

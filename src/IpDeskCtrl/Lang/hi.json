@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} पर {1} ने कनेक्शन अनुरोध अस्वीकार किया।",
  "Avvisi sui PC della rubrica": "एड्रेस बुक के पीसी के बारे में सूचनाएँ",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "बंद होने, फिर चालू होने या अनुरोध ठुकराने पर मुझे बताएँ",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ बंद होने, फिर चालू होने या अनुरोध ठुकराने पर मुझे बताएँ"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ बंद होने, फिर चालू होने या अनुरोध ठुकराने पर मुझे बताएँ",
+ "Riprendo l'invio dopo la caduta del collegamento…": "कनेक्शन टूटने के बाद भेजना फिर शुरू…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "भेजना रुका: कनेक्शन 30 मिनट में लौटे तो वहीं से जारी रहेगा",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "कनेक्शन टूटने के बाद प्राप्त करना फिर शुरू…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "प्राप्त करना रुका: कनेक्शन 30 मिनट में लौटे तो वहीं से जारी रहेगा"
 }

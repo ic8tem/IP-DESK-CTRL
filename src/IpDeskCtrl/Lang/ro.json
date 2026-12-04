@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "La {0} {1} a refuzat o cerere de conectare.",
  "Avvisi sui PC della rubrica": "Alerte despre PC-urile din agendă",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Anunță-mă dacă se oprește, repornește sau refuză o cerere",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Anunță-mă dacă se oprește, repornește sau refuză o cerere"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Anunță-mă dacă se oprește, repornește sau refuză o cerere",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Reiau trimiterea după căderea conexiunii…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Trimitere suspendată: se reia de unde a rămas dacă conexiunea revine în 30 de minute",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Reiau primirea după căderea conexiunii…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Primire suspendată: se reia de unde a rămas dacă conexiunea revine în 30 de minute"
 }

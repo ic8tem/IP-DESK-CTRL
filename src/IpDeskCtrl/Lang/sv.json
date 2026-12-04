@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Kl. {0} avvisade {1} en anslutningsbegäran.",
  "Avvisi sui PC della rubrica": "Aviseringar om datorer i adressboken",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Meddela mig om den stängs av, startar igen eller avvisar en begäran",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Meddela mig om den stängs av, startar igen eller avvisar en begäran"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Meddela mig om den stängs av, startar igen eller avvisar en begäran",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Återupptar sändningen efter att anslutningen bröts…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Sändning pausad: fortsätter där den slutade om anslutningen återkommer inom 30 minuter",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Återupptar mottagningen efter att anslutningen bröts…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Mottagning pausad: fortsätter där den slutade om anslutningen återkommer inom 30 minuter"
 }

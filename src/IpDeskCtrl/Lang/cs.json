@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "V {0} {1} odmítl žádost o připojení.",
  "Avvisi sui PC della rubrica": "Upozornění na počítače z adresáře",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Upozornit, když se vypne, znovu zapne nebo odmítne žádost",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Upozornit, když se vypne, znovu zapne nebo odmítne žádost"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Upozornit, když se vypne, znovu zapne nebo odmítne žádost",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Pokračuji v odesílání po výpadku spojení…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Odesílání pozastaveno: pokračuje tam, kde skončilo, pokud se spojení vrátí do 30 minut",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Pokračuji v příjmu po výpadku spojení…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Příjem pozastaven: pokračuje tam, kde skončil, pokud se spojení vrátí do 30 minut"
 }

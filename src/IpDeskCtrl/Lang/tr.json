@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} saatinde {1} bir bağlantı isteğini reddetti.",
  "Avvisi sui PC della rubrica": "Adres defterindeki bilgisayarlarla ilgili uyarılar",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Kapanırsa, yeniden açılırsa veya bir isteği reddederse beni uyar",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Kapanırsa, yeniden açılırsa veya bir isteği reddederse beni uyar"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Kapanırsa, yeniden açılırsa veya bir isteği reddederse beni uyar",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Bağlantı koptuktan sonra gönderime devam ediliyor…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Gönderim duraklatıldı: bağlantı 30 dakika içinde dönerse kaldığı yerden sürer",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Bağlantı koptuktan sonra alıma devam ediliyor…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Alım duraklatıldı: bağlantı 30 dakika içinde dönerse kaldığı yerden sürer"
 }

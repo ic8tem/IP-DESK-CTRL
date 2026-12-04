@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0}에 {1} 이(가) 연결 요청을 거부했습니다.",
  "Avvisi sui PC della rubrica": "주소록 PC 알림",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "꺼지거나 다시 켜지거나 요청을 거부하면 알려 주기",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ 꺼지거나 다시 켜지거나 요청을 거부하면 알려 주기"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ 꺼지거나 다시 켜지거나 요청을 거부하면 알려 주기",
+ "Riprendo l'invio dopo la caduta del collegamento…": "연결이 끊긴 후 보내기를 다시 시작합니다…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "보내기 일시 중지: 30분 안에 연결이 돌아오면 멈춘 곳부터 이어서 보냅니다",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "연결이 끊긴 후 받기를 다시 시작합니다…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "받기 일시 중지: 30분 안에 연결이 돌아오면 멈춘 곳부터 이어서 받습니다"
 }

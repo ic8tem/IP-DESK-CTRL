@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "ב-{0} {1} דחה בקשת חיבור.",
  "Avvisi sui PC della rubrica": "התראות על מחשבים בפנקס הכתובות",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "התרע לי אם הוא נכבה, נדלק שוב או דוחה בקשה",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ התרע לי אם הוא נכבה, נדלק שוב או דוחה בקשה"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ התרע לי אם הוא נכבה, נדלק שוב או דוחה בקשה",
+ "Riprendo l'invio dopo la caduta del collegamento…": "ממשיך בשליחה אחרי ניתוק החיבור…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "השליחה מושהית: תמשיך מהמקום שבו נעצרה אם החיבור יחזור תוך 30 דקות",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "ממשיך בקבלה אחרי ניתוק החיבור…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "הקבלה מושהית: תמשיך מהמקום שבו נעצרה אם החיבור יחזור תוך 30 דקות"
 }

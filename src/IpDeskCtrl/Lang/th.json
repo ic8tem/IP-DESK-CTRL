@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "เวลา {0} {1} ปฏิเสธคำขอเชื่อมต่อ",
  "Avvisi sui PC della rubrica": "การแจ้งเตือนเกี่ยวกับพีซีในสมุดที่อยู่",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "แจ้งฉันเมื่อปิด เปิดอีกครั้ง หรือปฏิเสธคำขอ",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ แจ้งฉันเมื่อปิด เปิดอีกครั้ง หรือปฏิเสธคำขอ"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ แจ้งฉันเมื่อปิด เปิดอีกครั้ง หรือปฏิเสธคำขอ",
+ "Riprendo l'invio dopo la caduta del collegamento…": "กำลังส่งต่อหลังการเชื่อมต่อหลุด…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "หยุดส่งชั่วคราว: จะส่งต่อจากจุดเดิมหากการเชื่อมต่อกลับมาภายใน 30 นาที",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "กำลังรับต่อหลังการเชื่อมต่อหลุด…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "หยุดรับชั่วคราว: จะรับต่อจากจุดเดิมหากการเชื่อมต่อกลับมาภายใน 30 นาที"
 }

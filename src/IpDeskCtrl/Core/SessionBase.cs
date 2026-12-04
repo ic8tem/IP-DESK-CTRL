@@ -114,6 +114,8 @@ namespace IpDeskCtrl.Core
                         case Msg.FileChunk:
                         case Msg.FileDone:
                         case Msg.FileCancel:
+                        case Msg.FileOffer2:
+                        case Msg.FileResumeAt:
                             await OnFileMessageAsync(r);
                             break;
                         default: Handle(r); break;

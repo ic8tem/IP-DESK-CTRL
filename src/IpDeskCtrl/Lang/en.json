@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "At {0} {1} refused a connection request.",
  "Avvisi sui PC della rubrica": "Alerts about address-book PCs",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Alert me if it turns off, turns on again or refuses a request",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Alert me if it turns off, turns on again or refuses a request"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Alert me if it turns off, turns on again or refuses a request",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Resuming the upload after the connection dropped…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Upload paused: it resumes where it stopped if the connection returns within 30 minutes",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Resuming the download after the connection dropped…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Download paused: it resumes where it stopped if the connection returns within 30 minutes"
 }

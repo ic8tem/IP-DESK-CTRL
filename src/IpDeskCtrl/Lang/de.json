@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Um {0} hat {1} eine Verbindungsanfrage abgelehnt.",
  "Avvisi sui PC della rubrica": "Hinweise zu PCs im Adressbuch",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Benachrichtigen, wenn er ausgeht, wieder angeht oder eine Anfrage ablehnt",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Benachrichtigen, wenn er ausgeht, wieder angeht oder eine Anfrage ablehnt"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Benachrichtigen, wenn er ausgeht, wieder angeht oder eine Anfrage ablehnt",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Senden wird nach dem Verbindungsabbruch fortgesetzt…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Senden angehalten: es geht dort weiter, wo es stand, wenn die Verbindung binnen 30 Minuten zurückkommt",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Empfang wird nach dem Verbindungsabbruch fortgesetzt…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Empfang angehalten: er geht dort weiter, wo er stand, wenn die Verbindung binnen 30 Minuten zurückkommt"
 }

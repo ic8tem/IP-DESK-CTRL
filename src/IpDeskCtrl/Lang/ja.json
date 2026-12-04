@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} に {1} が接続リクエストを拒否しました。",
  "Avvisi sui PC della rubrica": "アドレス帳のPCに関する通知",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "電源オフ・再起動・リクエスト拒否のときに知らせる",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ 電源オフ・再起動・リクエスト拒否のときに知らせる"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ 電源オフ・再起動・リクエスト拒否のときに知らせる",
+ "Riprendo l'invio dopo la caduta del collegamento…": "接続が切れた後、送信を再開しています…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "送信を一時停止：30分以内に接続が戻れば中断した所から再開します",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "接続が切れた後、受信を再開しています…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "受信を一時停止：30分以内に接続が戻れば中断した所から再開します"
 }

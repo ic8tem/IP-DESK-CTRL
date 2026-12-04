@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} {1} atmetė prisijungimo užklausą.",
  "Avvisi sui PC della rubrica": "Įspėjimai apie adresų knygos kompiuterius",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Pranešti, jei išsijungs, vėl įsijungs ar atmes užklausą",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Pranešti, jei išsijungs, vėl įsijungs ar atmes užklausą"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Pranešti, jei išsijungs, vėl įsijungs ar atmes užklausą",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Tęsiu siuntimą po ryšio nutrūkimo…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Siuntimas pristabdytas: tęsis nuo tos vietos, jei ryšys grįš per 30 minučių",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Tęsiu gavimą po ryšio nutrūkimo…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Gavimas pristabdytas: tęsis nuo tos vietos, jei ryšys grįš per 30 minučių"
 }

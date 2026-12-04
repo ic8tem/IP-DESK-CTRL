@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "À {0}, {1} a refusé une demande de connexion.",
  "Avvisi sui PC della rubrica": "Alertes sur les PC du carnet",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "M'avertir s'il s'éteint, se rallume ou refuse une demande",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ M'avertir s'il s'éteint, se rallume ou refuse une demande"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ M'avertir s'il s'éteint, se rallume ou refuse une demande",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Reprise de l'envoi après la coupure…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Envoi suspendu : il reprend où il s'était arrêté si la connexion revient dans les 30 minutes",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Reprise de la réception après la coupure…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Réception suspendue : elle reprend où elle s'était arrêtée si la connexion revient dans les 30 minutes"
 }

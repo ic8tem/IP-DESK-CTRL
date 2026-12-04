@@ -95,6 +95,8 @@ namespace IpDeskCtrl.Net
         public const byte DragOut = 0x8E;        // visore -> host: il puntatore è uscito dalla finestra col tasto premuto (trascinamento verso chi comanda)
         public const byte Recording = 0x8A;      // visore -> host: u8 1 = sta registrando la sessione, 0 = ha smesso
         public const byte ClipImage = 0xA0;      // nei due versi: u8 0 = PNG, byte[] immagine negli appunti (miglioria di Claude)
+        public const byte FileOffer2 = 0xA2;     // come FileOffer, ripresa dopo una caduta: i32 id | str chiave | u8 ripresa | u8 scopo | i32 n | n × (str | i64) (miglioria di Claude)
+        public const byte FileResumeAt = 0xA3;   // chi riceve -> chi invia: i32 id | i32 file da cui ripartire | i64 byte già arrivati di quel file (miglioria di Claude)
         public const byte VirtualDisplays = 0xA1; // host -> visore: i32 monitor virtuali (-1 = driver assente); visore -> host: i32 quanti ne vuole (miglioria di Claude)
         public const byte ViewSize = 0x8F;       // visore -> host: i32 w, i32 h spazio della finestra in pixel veri (0 = immagine intera, zoom)
         public const byte Draw = 0x89;           // visore -> host: u8 op (0 continua, 1 nuovo tratto, 2 cancella), u16 n, n × (u16 x, u16 y) in 0..65535

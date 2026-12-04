@@ -211,6 +211,7 @@ namespace IpDeskCtrl.Core
                 _ = Task.Run(MaintenanceLoopAsync);
                 _ = Task.Run(() => SendAccess(true));
                 _ = Task.Run(ClipboardLoopAsync);
+                _ = Task.Run(ResumeParkedAsync);   // (miglioria di Claude) file rimasti a metà per una caduta
                 _ = Task.Run(ClipboardFilesLoopAsync);
                 var ext = P.PublicIp != null && P.ExternalPort > 0 ? new IPEndPoint(P.PublicIp, P.ExternalPort) : null;
                 await OfferUdpAsync(P.LocalPort, ext);

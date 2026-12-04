@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Στις {0} το {1} απέρριψε ένα αίτημα σύνδεσης.",
  "Avvisi sui PC della rubrica": "Ειδοποιήσεις για υπολογιστές του καταλόγου",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Ειδοποίησέ με αν κλείσει, ανάψει ξανά ή απορρίψει αίτημα",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Ειδοποίησέ με αν κλείσει, ανάψει ξανά ή απορρίψει αίτημα"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Ειδοποίησέ με αν κλείσει, ανάψει ξανά ή απορρίψει αίτημα",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Συνέχιση αποστολής μετά τη διακοπή της σύνδεσης…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Η αποστολή σε παύση: συνεχίζει από εκεί που σταμάτησε αν η σύνδεση επανέλθει μέσα σε 30 λεπτά",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Συνέχιση λήψης μετά τη διακοπή της σύνδεσης…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Η λήψη σε παύση: συνεχίζει από εκεί που σταμάτησε αν η σύνδεση επανέλθει μέσα σε 30 λεπτά"
 }

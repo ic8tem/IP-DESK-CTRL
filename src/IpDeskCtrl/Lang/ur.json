@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "{0} بجے {1} نے کنکشن کی درخواست مسترد کی۔",
  "Avvisi sui PC della rubrica": "ایڈریس بک کے پی سی کے بارے میں اطلاعات",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "مجھے بتائیں اگر یہ بند ہو، دوبارہ آن ہو یا درخواست مسترد کرے",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ مجھے بتائیں اگر یہ بند ہو، دوبارہ آن ہو یا درخواست مسترد کرے"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ مجھے بتائیں اگر یہ بند ہو، دوبارہ آن ہو یا درخواست مسترد کرے",
+ "Riprendo l'invio dopo la caduta del collegamento…": "کنکشن ٹوٹنے کے بعد بھیجنا دوبارہ شروع…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "بھیجنا موقوف: اگر کنکشن 30 منٹ میں واپس آئے تو وہیں سے جاری ہوگا",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "کنکشن ٹوٹنے کے بعد وصولی دوبارہ شروع…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "وصولی موقوف: اگر کنکشن 30 منٹ میں واپس آئے تو وہیں سے جاری ہوگی"
 }

@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Om {0} heeft {1} een verbindingsverzoek geweigerd.",
  "Avvisi sui PC della rubrica": "Meldingen over pc's in het adresboek",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Waarschuw me als hij uitgaat, weer aangaat of een verzoek weigert",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Waarschuw me als hij uitgaat, weer aangaat of een verzoek weigert"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Waarschuw me als hij uitgaat, weer aangaat of een verzoek weigert",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Verzenden wordt hervat na het wegvallen van de verbinding…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Verzenden gepauzeerd: het gaat verder waar het was als de verbinding binnen 30 minuten terugkomt",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Ontvangen wordt hervat na het wegvallen van de verbinding…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Ontvangen gepauzeerd: het gaat verder waar het was als de verbinding binnen 30 minuten terugkomt"
 }

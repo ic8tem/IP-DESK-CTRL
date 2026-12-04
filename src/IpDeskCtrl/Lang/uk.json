@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "О {0} {1} відхилив запит на підключення.",
  "Avvisi sui PC della rubrica": "Сповіщення про ПК з адресної книги",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Повідомляти, якщо вимкнеться, знову увімкнеться або відхилить запит",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Повідомляти, якщо вимкнеться, знову увімкнеться або відхилить запит"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Повідомляти, якщо вимкнеться, знову увімкнеться або відхилить запит",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Продовжую надсилання після обриву зв'язку…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Надсилання призупинено: продовжиться з того ж місця, якщо зв'язок повернеться протягом 30 хвилин",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Продовжую отримання після обриву зв'язку…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Отримання призупинено: продовжиться з того ж місця, якщо зв'язок повернеться протягом 30 хвилин"
 }

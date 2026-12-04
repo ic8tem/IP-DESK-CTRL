@@ -773,5 +773,9 @@
  "Alle {0} {1} ha rifiutato una richiesta di collegamento.": "Kell {0} keeldus {1} ühenduse taotlusest.",
  "Avvisi sui PC della rubrica": "Teavitused aadressiraamatu arvutite kohta",
  "Avvisami se si spegne, si riaccende o rifiuta una richiesta": "Teavita mind, kui see lülitub välja, uuesti sisse või keeldub taotlusest",
- "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Teavita mind, kui see lülitub välja, uuesti sisse või keeldub taotlusest"
+ "✓ Avvisami se si spegne, si riaccende o rifiuta una richiesta": "✓ Teavita mind, kui see lülitub välja, uuesti sisse või keeldub taotlusest",
+ "Riprendo l'invio dopo la caduta del collegamento…": "Jätkan saatmist pärast ühenduse katkemist…",
+ "Invio sospeso: riprende da dove era rimasto se il collegamento torna entro 30 minuti": "Saatmine peatatud: jätkub samast kohast, kui ühendus taastub 30 minuti jooksul",
+ "Riprendo la ricezione dopo la caduta del collegamento…": "Jätkan vastuvõtmist pärast ühenduse katkemist…",
+ "Ricezione sospesa: riprende da dove era rimasta se il collegamento torna entro 30 minuti": "Vastuvõtt peatatud: jätkub samast kohast, kui ühendus taastub 30 minuti jooksul"
 }
