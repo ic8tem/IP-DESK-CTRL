@@ -137,6 +137,8 @@ namespace IpDeskCtrl.UI
             Background = Brushes.Black;
             _view.ShowRemoteCursor = peer.S.ShowRemoteCursor;
             _view.FullScreenToggleRequested += ToggleFullScreen;
+            // (miglioria di Claude) tornando sulla finestra del visore dopo aver copiato altrove, il testo parte subito
+            _view.GotFocus += (_, _) => { var s = _session; if (s != null && s.State == AcceptState.Accepted) _ = s.PushClipboardNowAsync("ritorno sulla finestra"); };
             peer.S.TouchInput.Normalize();
             _view.Touch = peer.S.TouchInput;
             _view.ActionRequested += OnTouchAction;
@@ -333,6 +335,20 @@ namespace IpDeskCtrl.UI
             Item(L.T("Alt+F4"), KeyMap.LeftAlt, KeyMap.F4);
             Item(L.T("Ctrl+C"), KeyMap.LeftCtrl, 46);
             Item(L.T("Ctrl+V"), KeyMap.LeftCtrl, 47);
+            // (miglioria di Claude) scrive sul PC remoto, come da tastiera, il testo copiato qui: va anche dove gli
+            // appunti non arrivano (finestre da amministratore, schermata di accesso, campi che bloccano l'incolla)
+            var typeClip = new MenuItem { Header = L.T("Scrivi lì il testo copiato qui") };
+            typeClip.Click += async (_, _) =>
+            {
+                var s = _session;
+                string? t = null;
+                try { var cb = TopLevel.GetTopLevel(this)?.Clipboard; if (cb != null) t = await cb.GetTextAsync(); } catch { }
+                if (s == null || string.IsNullOrEmpty(t)) { ShowNote(L.T("Negli appunti di questo PC non c'è testo.")); return; }
+                if (t.Length > 20000) { ShowNote(L.T("Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.")); return; }
+                s.Text(t.Replace("\r\n", "\n"));
+                _view.Focus();
+            };
+            menu.Items.Add(typeClip);
             Item(L.T("Stamp"), KeyMap.PrintScreen);
             Item(L.T("Esc"), KeyMap.Escape);
             menu.Items.Add(new Separator());
@@ -1787,6 +1803,7 @@ namespace IpDeskCtrl.UI
                     HistoryChanged?.Invoke();
                     RefreshTitle();
                     _view.Focus();
+                    _ = s.PushClipboardNowAsync("inizio della sessione");      // (miglioria di Claude) il testo copiato prima di collegarsi
                     string verWarn = AppVersion.Compare(s.PeerVersion);
                     if (!s.InputAllowed) ShowNote(L.T("L'altro PC ha concesso solo la visione: mouse, tastiera e file non arrivano."));
                     else if (verWarn.Length > 0) ShowNote(verWarn);

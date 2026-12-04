@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Την προηγούμενη φορά το IP-DESK-CTRL έκλεισε μόνο του. Στείλτε αυτή τη λεπτομέρεια στον δημιουργό: χρειάζεται για να διορθωθεί το σφάλμα.",
  "arresto": "κατάρρευση",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Άμεση αφή: κάνει κλικ εκεί που αγγίζεις. Δύο δάχτυλα: ροδέλα· άνοιξέ τα για μεγέθυνση. Χειρονομίες και πλήκτρα: κουμπί «Χειρονομίες».",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Το δάχτυλο λειτουργεί ως touchpad. Χειρονομίες, χρόνους και ταχύτητα τα αλλάζεις με το κουμπί «Χειρονομίες»· δύο ανοιχτά δάχτυλα = μεγέθυνση."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Το δάχτυλο λειτουργεί ως touchpad. Χειρονομίες, χρόνους και ταχύτητα τα αλλάζεις με το κουμπί «Χειρονομίες»· δύο ανοιχτά δάχτυλα = μεγέθυνση.",
+ "Scrivi lì il testo copiato qui": "Πληκτρολόγηση εκεί του κειμένου που αντιγράφηκε εδώ",
+ "Negli appunti di questo PC non c'è testo.": "Δεν υπάρχει κείμενο στο πρόχειρο αυτού του υπολογιστή.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Πολύ μεγάλο κείμενο για πληκτρολόγηση (πάνω από 20000 χαρακτήρες): χρησιμοποιήστε Ctrl+V."
 }

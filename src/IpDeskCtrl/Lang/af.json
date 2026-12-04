@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Die vorige keer het IP-DESK-CTRL vanself gesluit. Stuur hierdie besonderhede aan die outeur: dit is nodig om die fout reg te stel.",
  "arresto": "ineenstorting",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Direkte aanraking: klik waar jy raak. Twee vingers: wiel; sprei hulle om te vergroot. Gebare en sleutels: knoppie «Gebare».",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Die vinger werk soos ’n raakblad. Gebare, tye en spoed verander jy met die «Gebare»-knoppie; twee gespreide vingers = zoem."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Die vinger werk soos ’n raakblad. Gebare, tye en spoed verander jy met die «Gebare»-knoppie; twee gespreide vingers = zoem.",
+ "Scrivi lì il testo copiato qui": "Tik daar die teks wat hier gekopieer is",
+ "Negli appunti di questo PC non c'è testo.": "Daar is geen teks op hierdie rekenaar se knipbord nie.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Teks te lank om te tik (meer as 20000 karakters): gebruik Ctrl+V."
 }

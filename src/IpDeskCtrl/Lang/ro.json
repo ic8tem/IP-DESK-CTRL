@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Data trecută IP-DESK-CTRL s-a închis singur. Trimite acest detaliu autorului: e necesar pentru corectarea erorii.",
  "arresto": "blocare",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Atingere directă: se face clic unde atingi. Două degete: rotiță; depărtează-le pentru a mări. Gesturi și taste: butonul «Gesturi».",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Degetul funcționează ca un touchpad. Gesturile, timpii și viteza le schimbi cu butonul «Gesturi»; două degete depărtate = zoom."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Degetul funcționează ca un touchpad. Gesturile, timpii și viteza le schimbi cu butonul «Gesturi»; două degete depărtate = zoom.",
+ "Scrivi lì il testo copiato qui": "Scrie acolo textul copiat aici",
+ "Negli appunti di questo PC non c'è testo.": "Nu există text în clipboardul acestui PC.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Text prea lung pentru scris (peste 20000 de caractere): folosește Ctrl+V."
 }

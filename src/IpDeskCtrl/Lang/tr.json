@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Geçen sefer IP-DESK-CTRL kendiliğinden kapandı. Bu ayrıntıyı yazara gönderin: hatayı düzeltmek için gerekli.",
  "arresto": "çökme",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Doğrudan dokunma: dokunduğun yere tıklar. İki parmak: tekerlek; büyütmek için aç. Hareketler ve tuşlar: «Hareketler» düğmesi.",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Parmak dokunmatik yüzey gibi çalışır. Hareketleri, süreleri ve hızı «Hareketler» düğmesiyle değiştirirsin; açılan iki parmak = yakınlaştırma."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Parmak dokunmatik yüzey gibi çalışır. Hareketleri, süreleri ve hızı «Hareketler» düğmesiyle değiştirirsin; açılan iki parmak = yakınlaştırma.",
+ "Scrivi lì il testo copiato qui": "Burada kopyalanan metni orada yaz",
+ "Negli appunti di questo PC non c'è testo.": "Bu bilgisayarın panosunda metin yok.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Yazmak için metin çok uzun (20000 karakterden fazla): Ctrl+V kullanın."
 }

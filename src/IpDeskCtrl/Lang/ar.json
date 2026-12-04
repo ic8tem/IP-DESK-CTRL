@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "في المرة السابقة أُغلق IP-DESK-CTRL من تلقاء نفسه. أرسل هذه التفاصيل إلى المؤلف: إنها ضرورية لإصلاح الخطأ.",
  "arresto": "انهيار",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "لمس مباشر: ينقر حيث تلمس. إصبعان: العجلة؛ باعدهما للتكبير. الإيماءات والمفاتيح: الزر «الإيماءات».",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "يعمل الإصبع كلوحة لمس. تغيّر الإيماءات والأوقات والسرعة بالزر «الإيماءات»؛ إصبعان متباعدان = تكبير."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "يعمل الإصبع كلوحة لمس. تغيّر الإيماءات والأوقات والسرعة بالزر «الإيماءات»؛ إصبعان متباعدان = تكبير.",
+ "Scrivi lì il testo copiato qui": "اكتب هناك النص المنسوخ هنا",
+ "Negli appunti di questo PC non c'è testo.": "لا يوجد نص في حافظة هذا الحاسوب.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "النص أطول من أن يُكتب (أكثر من 20000 حرف): استخدم Ctrl+V."
 }

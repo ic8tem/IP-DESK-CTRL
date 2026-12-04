@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Minule sa IP-DESK-CTRL zatvoril sám. Pošlite tento detail autorovi: je potrebný na opravu chyby.",
  "arresto": "pád",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Priamy dotyk: kliká sa tam, kam sa dotkneš. Dva prsty: koliesko; roztiahni ich na zväčšenie. Gestá a klávesy: tlačidlo «Gestá».",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Prst funguje ako touchpad. Gestá, časy a rýchlosť meníš tlačidlom «Gestá»; dva roztiahnuté prsty = zoom."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Prst funguje ako touchpad. Gestá, časy a rýchlosť meníš tlačidlom «Gestá»; dva roztiahnuté prsty = zoom.",
+ "Scrivi lì il testo copiato qui": "Napísať tam text skopírovaný tu",
+ "Negli appunti di questo PC non c'è testo.": "V schránke tohto počítača nie je text.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Text je na napísanie príliš dlhý (viac ako 20000 znakov): použite Ctrl+V."
 }

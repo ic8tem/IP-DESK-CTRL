@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "La última vez IP-DESK-CTRL se cerró solo. Envía este detalle al autor: sirve para corregir el error.",
  "arresto": "cierre",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Toque directo: se hace clic donde tocas. Dos dedos: rueda; sepáralos para ampliar. Gestos y teclas: botón «Gestos».",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "El dedo hace de touchpad. Gestos, tiempos y velocidad se cambian con el botón «Gestos»; dos dedos separados = zoom."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "El dedo hace de touchpad. Gestos, tiempos y velocidad se cambian con el botón «Gestos»; dos dedos separados = zoom.",
+ "Scrivi lì il testo copiato qui": "Escribir allí el texto copiado aquí",
+ "Negli appunti di questo PC non c'è testo.": "No hay texto en el portapapeles de este PC.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Texto demasiado largo para escribir (más de 20000 caracteres): usa Ctrl+V."
 }

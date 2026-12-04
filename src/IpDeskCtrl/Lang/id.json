@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Terakhir kali IP-DESK-CTRL tertutup sendiri. Kirim detail ini ke pembuatnya: diperlukan untuk memperbaiki kesalahan.",
  "arresto": "crash",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Sentuhan langsung: klik di tempat kamu menyentuh. Dua jari: roda; renggangkan untuk memperbesar. Gestur dan tombol: tombol «Gestur».",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Jari bekerja seperti touchpad. Gestur, waktu, dan kecepatan diubah dengan tombol «Gestur»; dua jari direnggangkan = zoom."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Jari bekerja seperti touchpad. Gestur, waktu, dan kecepatan diubah dengan tombol «Gestur»; dua jari direnggangkan = zoom.",
+ "Scrivi lì il testo copiato qui": "Ketik di sana teks yang disalin di sini",
+ "Negli appunti di questo PC non c'è testo.": "Tidak ada teks di papan klip PC ini.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Teks terlalu panjang untuk diketik (lebih dari 20000 karakter): gunakan Ctrl+V."
 }

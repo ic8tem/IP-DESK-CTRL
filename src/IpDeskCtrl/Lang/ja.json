@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "前回 IP-DESK-CTRL が自動的に終了しました。この詳細を作者に送ってください。エラーの修正に必要です。",
  "arresto": "クラッシュ",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "ダイレクトタッチ: 触れた場所をクリック。2 本指: ホイール、広げて拡大。ジェスチャーとキー: «ジェスチャー» ボタン。",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "指はタッチパッドとして動作します。ジェスチャー、時間、速度は «ジェスチャー» ボタンで変更。2 本指を広げる = ズーム。"
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "指はタッチパッドとして動作します。ジェスチャー、時間、速度は «ジェスチャー» ボタンで変更。2 本指を広げる = ズーム。",
+ "Scrivi lì il testo copiato qui": "ここでコピーした文字をあちらで入力",
+ "Negli appunti di questo PC non c'è testo.": "このPCのクリップボードに文字がありません。",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "入力するには長すぎます（20000文字超）：Ctrl+V を使ってください。"
 }

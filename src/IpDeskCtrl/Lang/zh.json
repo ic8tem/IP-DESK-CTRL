@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "上次 IP-DESK-CTRL 自行关闭了。请把这些信息发给作者：用于修复错误。",
  "arresto": "崩溃",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "直接触摸：点哪里就点击哪里。双指：滚轮；张开放大。手势和按键：«手势» 按钮。",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "手指像触控板一样工作。手势、时间和速度用 «手势» 按钮更改；双指张开 = 缩放。"
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "手指像触控板一样工作。手势、时间和速度用 «手势» 按钮更改；双指张开 = 缩放。",
+ "Scrivi lì il testo copiato qui": "在那边输入这里复制的文字",
+ "Negli appunti di questo PC non c'è testo.": "此电脑的剪贴板中没有文字。",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "文字太长无法输入（超过 20000 个字符）：请用 Ctrl+V。"
 }

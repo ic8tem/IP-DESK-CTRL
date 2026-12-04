@@ -102,11 +102,38 @@ namespace IpDeskCtrl.Core
                     _lastLocalClip = t;
                     if (t == _lastRemoteClip || t.Length == 0) continue;
                     if (t.Length > 1_000_000) { ClipLog($"testo copiato su questo PC troppo lungo ({t.Length} caratteri): non mandato"); continue; }
+                    if (t == _lastSentClip) continue;
+                    _lastSentClip = t;
                     await SendAsync(new MsgWriter(Msg.Clipboard).Str(t).Build());
                     ClipLog($"testo copiato su questo PC ({t.Length} caratteri): mandato negli appunti di {PeerLabel}");
                 }
                 catch (Exception ex) { ClipLog("di questo PC non leggibili: " + ex.Message, "read"); }
             }
+        }
+
+        private string? _lastSentClip;
+
+        /// <summary>
+        /// (miglioria di Claude) Manda subito il testo degli appunti di questo PC, se l'altro non ce l'ha già. Serve
+        /// quando si incolla (Ctrl+V) appena dopo aver copiato, prima del controllo di ogni secondo, e all'inizio della
+        /// sessione per il testo copiato prima di collegarsi. Ritorna dopo al massimo mezzo secondo.
+        /// </summary>
+        public async Task PushClipboardNowAsync(string why)
+        {
+            var clip = Platform.Clipboard;
+            if (clip == null || !FilesAllowed || IsClosed) return;
+            try
+            {
+                var read = clip.GetTextAsync();
+                if (await Task.WhenAny(read, Task.Delay(500)) != read) return;
+                string? t = read.Result;
+                if (string.IsNullOrEmpty(t) || t == _lastSentClip || t == _lastRemoteClip || t.Length > 1_000_000) return;
+                _lastLocalClip = t;
+                _lastSentClip = t;
+                await SendAsync(new MsgWriter(Msg.Clipboard).Str(t).Build());
+                ClipLog($"testo copiato su questo PC ({t.Length} caratteri): mandato negli appunti di {PeerLabel} ({why})");
+            }
+            catch (Exception ex) { ClipLog("di questo PC non leggibili: " + ex.Message, "read"); }
         }
 
         private void OnRemoteClipboard(string text)

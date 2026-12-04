@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "پچھلی بار IP-DESK-CTRL خود بند ہو گیا۔ یہ تفصیل مصنف کو بھیجیں: خرابی درست کرنے کے لیے ضروری ہے۔",
  "arresto": "کریش",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "براہ راست چھونا: جہاں چھوئیں وہاں کلک ہوتا ہے۔ دو انگلیاں: پہیہ؛ بڑا کرنے کے لیے انہیں پھیلائیں۔ اشارے اور کلیدیں: «اشارے» بٹن۔",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "انگلی ٹچ پیڈ کی طرح کام کرتی ہے۔ اشارے، اوقات اور رفتار «اشارے» بٹن سے بدلیں؛ دو پھیلی انگلیاں = زوم۔"
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "انگلی ٹچ پیڈ کی طرح کام کرتی ہے۔ اشارے، اوقات اور رفتار «اشارے» بٹن سے بدلیں؛ دو پھیلی انگلیاں = زوم۔",
+ "Scrivi lì il testo copiato qui": "یہاں کاپی کیا گیا متن وہاں ٹائپ کریں",
+ "Negli appunti di questo PC non c'è testo.": "اس پی سی کے کلپ بورڈ میں کوئی متن نہیں۔",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "ٹائپ کرنے کے لیے متن بہت لمبا ہے (20000 حروف سے زیادہ): Ctrl+V استعمال کریں۔"
 }

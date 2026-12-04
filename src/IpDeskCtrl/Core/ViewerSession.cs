@@ -5,6 +5,7 @@ using System.Collections.Concurrent;
 using System.Threading;
 using System.Threading.Tasks;
 using IpDeskCtrl.Audio;
+using IpDeskCtrl.Input;
 using IpDeskCtrl.Net;
 using IpDeskCtrl.Screen;
 
@@ -500,8 +501,27 @@ namespace IpDeskCtrl.Core
         public void Key(int evdev, bool down)
         {
             if (evdev <= 0 || evdev > 65535) return;
-            Send(new MsgWriter(Msg.Key).U16((ushort)evdev).Bool(down).Build());
+            // (miglioria di Claude) Ctrl+V, Cmd+V o Maiusc+Ins: prima si mandano gli appunti di qui, poi il tasto, così
+            // si incolla il testo appena copiato anche se il controllo di ogni secondo non l'ha ancora mandato
+            switch (evdev)
+            {
+                case KeyMap.LeftCtrl: case KeyMap.RightCtrl: _ctrl = down; break;
+                case KeyMap.LeftShift: case KeyMap.RightShift: _shift = down; break;
+                case KeyMap.LeftMeta: case KeyMap.RightMeta: _meta = down; break;
+            }
+            bool paste = down && ((evdev == 47 && (_ctrl || _meta)) || (evdev == 110 && _shift));
+            byte[] msg = new MsgWriter(Msg.Key).U16((ushort)evdev).Bool(down).Build();
+            lock (_keyLock)
+            {
+                if (paste) _keyGate = _keyGate.ContinueWith(_ => PushClipboardNowAsync("incolla")).Unwrap();
+                if (!_keyGate.IsCompleted) { _keyGate = _keyGate.ContinueWith(_ => Send(msg)); return; }
+            }
+            Send(msg);
         }
+
+        private readonly object _keyLock = new();
+        private Task _keyGate = Task.CompletedTask;
+        private bool _ctrl, _shift, _meta;
 
         public void ReleaseAll() => Send(new MsgWriter(Msg.ReleaseAll).Build());
 

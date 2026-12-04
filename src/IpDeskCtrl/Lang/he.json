@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "בפעם הקודמת IP-DESK-CTRL נסגר מעצמו. שלח את הפרט הזה למחבר: הוא נחוץ לתיקון השגיאה.",
  "arresto": "קריסה",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "מגע ישיר: לוחץ היכן שאתה נוגע. שתי אצבעות: גלגלת; פשק אותן להגדלה. מחוות ומקשים: כפתור «מחוות».",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "האצבע פועלת כמשטח מגע. את המחוות, הזמנים והמהירות משנים בכפתור «מחוות»; שתי אצבעות מפושקות = זום."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "האצבע פועלת כמשטח מגע. את המחוות, הזמנים והמהירות משנים בכפתור «מחוות»; שתי אצבעות מפושקות = זום.",
+ "Scrivi lì il testo copiato qui": "הקלד שם את הטקסט שהועתק כאן",
+ "Negli appunti di questo PC non c'è testo.": "אין טקסט בלוח של מחשב זה.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "הטקסט ארוך מדי להקלדה (מעל 20000 תווים): השתמש ב-Ctrl+V."
 }

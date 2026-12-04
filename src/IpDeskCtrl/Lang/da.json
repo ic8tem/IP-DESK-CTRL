@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Sidste gang lukkede IP-DESK-CTRL af sig selv. Send denne detalje til forfatteren: den bruges til at rette fejlen.",
  "arresto": "nedbrud",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Direkte berøring: der klikkes, hvor du trykker. To fingre: hjul; spred dem for at forstørre. Bevægelser og taster: knappen «Bevægelser».",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Fingeren fungerer som pegeplade. Bevægelser, tider og hastighed ændres med knappen «Bevægelser»; to spredte fingre = zoom."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Fingeren fungerer som pegeplade. Bevægelser, tider og hastighed ændres med knappen «Bevægelser»; to spredte fingre = zoom.",
+ "Scrivi lì il testo copiato qui": "Skriv dér teksten, der er kopieret her",
+ "Negli appunti di questo PC non c'è testo.": "Der er ingen tekst i denne pc's udklipsholder.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Teksten er for lang til at skrive (over 20000 tegn): brug Ctrl+V."
 }

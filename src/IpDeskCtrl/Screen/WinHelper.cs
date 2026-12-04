@@ -662,7 +662,21 @@ namespace IpDeskCtrl.Screen
             return st == 0 ? Encoding.UTF8.GetString(data) : null;
         });
 
-        public Task SetTextAsync(string text) => Task.Run(() => { WinHelper.Current?.Ask(WinHelper.CmdClipSet, w => w.Write(text)); });
+        // (miglioria di Claude) se gli appunti dell'utente sono occupati da un altro programma si riprova; se non va,
+        // l'errore finisce nel registro invece di risultare «messo negli appunti»
+        public Task SetTextAsync(string text) => Task.Run(() =>
+        {
+            byte st = 255;
+            for (int i = 0; i < 4; i++)
+            {
+                var c = WinHelper.Current;
+                if (c == null) throw new InvalidOperationException("processo di supporto nella sessione dell'utente non attivo");
+                st = c.Ask(WinHelper.CmdClipSet, w => w.Write(text)).status;
+                if (st == 0) return;
+                Thread.Sleep(150);
+            }
+            throw new InvalidOperationException(st == 255 ? "processo di supporto non raggiungibile" : "appunti occupati da un altro programma");
+        });
 
         public Task<List<string>> GetFilesAsync() => Task.Run(() =>
         {

@@ -752,5 +752,8 @@
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Eelmisel korral sulgus IP-DESK-CTRL ise. Saada see teave autorile: seda on vaja vea parandamiseks.",
  "arresto": "krahh",
  "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Otsene puudutus: klõpsatakse sinna, kuhu puudutad. Kaks sõrme: ratas; aja need laiali suurendamiseks. Žestid ja klahvid: nupp «Žestid».",
- "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Sõrm töötab puuteplaadina. Žeste, aegu ja kiirust muudad nupuga «Žestid»; kaks laiali aetud sõrme = suum."
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Sõrm töötab puuteplaadina. Žeste, aegu ja kiirust muudad nupuga «Žestid»; kaks laiali aetud sõrme = suum.",
+ "Scrivi lì il testo copiato qui": "Kirjuta sinna siin kopeeritud tekst",
+ "Negli appunti di questo PC non c'è testo.": "Selle arvuti lõikelaual pole teksti.",
+ "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekst on kirjutamiseks liiga pikk (üle 20000 märgi): kasuta Ctrl+V."
 }
