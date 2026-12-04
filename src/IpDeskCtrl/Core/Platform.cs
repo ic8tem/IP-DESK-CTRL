@@ -86,6 +86,8 @@ namespace IpDeskCtrl.Core
 
         /// <summary>Appunti del sistema; impostati dall'interfaccia all'avvio.</summary>
         public static IClipboardBridge? Clipboard { get; set; }
+        /// <summary>(miglioria di Claude) Android: appunti con le immagini attorno a quelli di Avalonia. null = così come sono.</summary>
+        public static Func<IClipboardBridge, IClipboardBridge>? WrapClipboard { get; set; }
 
         public static string Received
         {

@@ -53,6 +53,7 @@ namespace IpDeskCtrl.Android
             };
             // (miglioria di Claude) stampa arrivata dal PC remoto: il telefono non stampa da solo, il PDF si apre e si stampa da lì
             Platform.PrintFile = path => { Platform.Open?.Invoke(path); return L.T("aperta sul telefono: stampala dall'app che la mostra"); };
+            Platform.WrapClipboard = inner => new AndroidClipboard(inner, a.ApplicationContext ?? a);   // (miglioria di Claude) immagini negli appunti
             Platform.ScheduleWatch = on => WatchJob.Schedule(a.ApplicationContext ?? a, on);
             Platform.Dictate = () => MainActivity.Current?.DictateAsync() ?? Task.FromResult<string?>(null);
             IpDeskCtrl.Core.VolumeControl.Platform = action =>
