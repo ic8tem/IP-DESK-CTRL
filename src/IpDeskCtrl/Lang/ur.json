@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "ٹائپ کرنے کے لیے متن بہت لمبا ہے (20000 حروف سے زیادہ): Ctrl+V استعمال کریں۔",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · خود دوبارہ جڑ رہا ہوں (کوشش {1}، مزید {2} منٹ)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "ریموٹ پی سی کی دوسری اسکرین نئی ونڈو میں کھولیں",
- "{0} in una nuova finestra": "{0} نئی ونڈو میں"
+ "{0} in una nuova finestra": "{0} نئی ونڈو میں",
+ "Monitor virtuali non cambiati: {0}": "ورچوئل مانیٹر تبدیل نہیں ہوئے: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "ورچوئل مانیٹر شامل کر رہا ہوں: ریموٹ پی سی کی اسکرین چند سیکنڈ کے لیے دوبارہ ترتیب پاتی ہے…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "ورچوئل مانیٹر ہٹا رہا ہوں: ریموٹ پی سی کی اسکرین چند سیکنڈ کے لیے دوبارہ ترتیب پاتی ہے…",
+ "Aggiungi un monitor virtuale (ora {0})": "ورچوئل مانیٹر شامل کریں (اب {0})",
+ "Togli un monitor virtuale (ora {0})": "ورچوئل مانیٹر ہٹائیں (اب {0})"
 }

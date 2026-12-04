@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Yazmak için metin çok uzun (20000 karakterden fazla): Ctrl+V kullanın.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · kendiliğinden yeniden bağlanıyorum (deneme {1}, {2} dk daha)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Uzak bilgisayarın başka bir ekranını yeni pencerede aç",
- "{0} in una nuova finestra": "{0} yeni pencerede"
+ "{0} in una nuova finestra": "{0} yeni pencerede",
+ "Monitor virtuali non cambiati: {0}": "Sanal monitörler değişmedi: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Sanal monitör ekleniyor: uzak bilgisayarın ekranı birkaç saniye yeniden düzenlenir…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Sanal monitör kaldırılıyor: uzak bilgisayarın ekranı birkaç saniye yeniden düzenlenir…",
+ "Aggiungi un monitor virtuale (ora {0})": "Sanal monitör ekle (şu an {0})",
+ "Togli un monitor virtuale (ora {0})": "Sanal monitör kaldır (şu an {0})"
 }

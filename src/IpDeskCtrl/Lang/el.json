@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Πολύ μεγάλο κείμενο για πληκτρολόγηση (πάνω από 20000 χαρακτήρες): χρησιμοποιήστε Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · επανασυνδέομαι μόνος (προσπάθεια {1}, συνεχίζω άλλα {2} λεπτά)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Άνοιγμα άλλης οθόνης του απομακρυσμένου υπολογιστή σε νέο παράθυρο",
- "{0} in una nuova finestra": "{0} σε νέο παράθυρο"
+ "{0} in una nuova finestra": "{0} σε νέο παράθυρο",
+ "Monitor virtuali non cambiati: {0}": "Οι εικονικές οθόνες δεν άλλαξαν: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Προσθήκη εικονικής οθόνης: η οθόνη του απομακρυσμένου υπολογιστή αναδιατάσσεται για λίγα δευτερόλεπτα…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Αφαίρεση εικονικής οθόνης: η οθόνη του απομακρυσμένου υπολογιστή αναδιατάσσεται για λίγα δευτερόλεπτα…",
+ "Aggiungi un monitor virtuale (ora {0})": "Προσθήκη εικονικής οθόνης (τώρα {0})",
+ "Togli un monitor virtuale (ora {0})": "Αφαίρεση εικονικής οθόνης (τώρα {0})"
 }

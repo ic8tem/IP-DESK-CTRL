@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Текст задовгий для набору (понад 20000 символів): використайте Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · перепідключаюся сам (спроба {1}, ще {2} хв)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Відкрити інший екран віддаленого ПК у новому вікні",
- "{0} in una nuova finestra": "{0} у новому вікні"
+ "{0} in una nuova finestra": "{0} у новому вікні",
+ "Monitor virtuali non cambiati: {0}": "Віртуальні монітори не змінено: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Додаю віртуальний монітор: екран віддаленого ПК перебудовується кілька секунд…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Прибираю віртуальний монітор: екран віддаленого ПК перебудовується кілька секунд…",
+ "Aggiungi un monitor virtuale (ora {0})": "Додати віртуальний монітор (зараз {0})",
+ "Togli un monitor virtuale (ora {0})": "Прибрати віртуальний монітор (зараз {0})"
 }

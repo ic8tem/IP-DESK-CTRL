@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekst on kirjutamiseks liiga pikk (üle 20000 märgi): kasuta Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · ühendan ise uuesti (katse {1}, jätkan veel {2} min)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Ava kaugarvuti teine ekraan uues aknas",
- "{0} in una nuova finestra": "{0} uues aknas"
+ "{0} in una nuova finestra": "{0} uues aknas",
+ "Monitor virtuali non cambiati: {0}": "Virtuaalmonitore ei muudetud: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Lisan virtuaalmonitori: kaugarvuti ekraan järjestub mõne sekundi jooksul ümber…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Eemaldan virtuaalmonitori: kaugarvuti ekraan järjestub mõne sekundi jooksul ümber…",
+ "Aggiungi un monitor virtuale (ora {0})": "Lisa virtuaalmonitor (praegu {0})",
+ "Togli un monitor virtuale (ora {0})": "Eemalda virtuaalmonitor (praegu {0})"
 }

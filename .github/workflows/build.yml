@@ -53,6 +53,29 @@ jobs:
         run: dotnet publish src/IpDeskCtrl.Desktop/IpDeskCtrl.Desktop.csproj -c Release -r ${{ matrix.rid }} -p:Version=$VERSION -p:Windows7=${{ matrix.w7 == true }} -o dist/${{ env.NAME }}
 
       # ---------------------------------------------------------------- Windows: Setup.exe + zip portatile
+      # (miglioria di Claude) driver dei monitor virtuali per l'installatore x64 (Windows 10/11)
+      - name: Driver dei monitor virtuali
+        if: matrix.rid == 'win-x64' && !matrix.w7
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $d = "packaging/windows/vdd"
+          New-Item -ItemType Directory -Force $d | Out-Null
+          try {
+            gh release download 25.7.23 -R VirtualDrivers/Virtual-Display-Driver -p "VirtualDisplayDriver-x86.Driver.Only.zip" -O "$env:RUNNER_TEMP/vdd.zip" --clobber
+            Expand-Archive "$env:RUNNER_TEMP/vdd.zip" -DestinationPath $d -Force
+            gh release download v1.14.0 -R nefarius/nefcon -p "nefcon_v1.14.0.zip" -O "$env:RUNNER_TEMP/nefcon.zip" --clobber
+            Expand-Archive "$env:RUNNER_TEMP/nefcon.zip" -DestinationPath "$env:RUNNER_TEMP/nefcon" -Force
+            Copy-Item "$env:RUNNER_TEMP/nefcon/x64/nefconw.exe" $d
+            Invoke-WebRequest "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile "$d/vc_redist.x64.exe"
+            Get-ChildItem -Recurse $d | Select-Object FullName, Length | Format-Table -AutoSize
+            if (-not (Test-Path "$d/VirtualDisplayDriver/MttVDD.inf")) { throw "MttVDD.inf non trovato nel pacchetto" }
+          } catch {
+            Write-Host "::warning::driver dei monitor virtuali non incluso: $_"
+            Remove-Item -Recurse -Force $d -ErrorAction SilentlyContinue
+          }
+
       - name: Installatore Windows
         if: startsWith(matrix.rid, 'win')
         shell: pwsh

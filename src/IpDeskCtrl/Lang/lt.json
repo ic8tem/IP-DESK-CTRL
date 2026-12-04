@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekstas per ilgas rašyti (daugiau nei 20000 simbolių): naudokite Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · jungiuosi iš naujo pats (bandymas {1}, tęsiu dar {2} min.)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Atidaryti kitą nuotolinio kompiuterio ekraną naujame lange",
- "{0} in una nuova finestra": "{0} naujame lange"
+ "{0} in una nuova finestra": "{0} naujame lange",
+ "Monitor virtuali non cambiati: {0}": "Virtualūs monitoriai nepakeisti: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Pridedu virtualų monitorių: nuotolinio kompiuterio ekranas kelias sekundes persitvarko…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Šalinu virtualų monitorių: nuotolinio kompiuterio ekranas kelias sekundes persitvarko…",
+ "Aggiungi un monitor virtuale (ora {0})": "Pridėti virtualų monitorių (dabar {0})",
+ "Togli un monitor virtuale (ora {0})": "Pašalinti virtualų monitorių (dabar {0})"
 }

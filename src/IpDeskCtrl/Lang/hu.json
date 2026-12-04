@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Túl hosszú szöveg a begépeléshez (20000 karakter felett): használja a Ctrl+V-t.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · magától újracsatlakozom ({1}. kísérlet, még {2} percig)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "A távoli gép másik képernyőjének megnyitása új ablakban",
- "{0} in una nuova finestra": "{0} új ablakban"
+ "{0} in una nuova finestra": "{0} új ablakban",
+ "Monitor virtuali non cambiati: {0}": "A virtuális monitorok nem változtak: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Virtuális monitor hozzáadása: a távoli gép képernyője néhány másodpercig átrendeződik…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Virtuális monitor eltávolítása: a távoli gép képernyője néhány másodpercig átrendeződik…",
+ "Aggiungi un monitor virtuale (ora {0})": "Virtuális monitor hozzáadása (most {0})",
+ "Togli un monitor virtuale (ora {0})": "Virtuális monitor eltávolítása (most {0})"
 }

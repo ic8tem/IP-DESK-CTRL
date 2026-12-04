@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekst te lang om te typen (meer dan 20000 tekens): gebruik Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · ik maak zelf opnieuw verbinding (poging {1}, nog {2} min)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Een ander scherm van de externe pc in een nieuw venster openen",
- "{0} in una nuova finestra": "{0} in een nieuw venster"
+ "{0} in una nuova finestra": "{0} in een nieuw venster",
+ "Monitor virtuali non cambiati: {0}": "Virtuele monitors niet gewijzigd: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Virtuele monitor toevoegen: het scherm van de externe pc wordt enkele seconden herschikt…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Virtuele monitor verwijderen: het scherm van de externe pc wordt enkele seconden herschikt…",
+ "Aggiungi un monitor virtuale (ora {0})": "Virtuele monitor toevoegen (nu {0})",
+ "Togli un monitor virtuale (ora {0})": "Virtuele monitor verwijderen (nu {0})"
 }

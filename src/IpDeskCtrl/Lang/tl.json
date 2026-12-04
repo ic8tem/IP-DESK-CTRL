@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Masyadong mahaba ang teksto para i-type (higit 20000 karakter): gamitin ang Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · kusang kumokonekta muli (subok {1}, tuloy pa nang {2} min)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Buksan ang ibang screen ng remote PC sa bagong window",
- "{0} in una nuova finestra": "{0} sa bagong window"
+ "{0} in una nuova finestra": "{0} sa bagong window",
+ "Monitor virtuali non cambiati: {0}": "Hindi nabago ang mga virtual monitor: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Nagdaragdag ng virtual monitor: muling nag-aayos ang screen ng remote PC nang ilang segundo…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Nag-aalis ng virtual monitor: muling nag-aayos ang screen ng remote PC nang ilang segundo…",
+ "Aggiungi un monitor virtuale (ora {0})": "Magdagdag ng virtual monitor (ngayon {0})",
+ "Togli un monitor virtuale (ora {0})": "Mag-alis ng virtual monitor (ngayon {0})"
 }

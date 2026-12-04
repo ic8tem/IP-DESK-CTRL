@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "টাইপ করার জন্য লেখা খুব লম্বা (20000 অক্ষরের বেশি): Ctrl+V ব্যবহার করুন।",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · নিজে থেকে আবার যুক্ত হচ্ছি (চেষ্টা {1}, আরও {2} মিনিট)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "দূরবর্তী পিসির আরেকটি স্ক্রিন নতুন উইন্ডোতে খুলুন",
- "{0} in una nuova finestra": "{0} নতুন উইন্ডোতে"
+ "{0} in una nuova finestra": "{0} নতুন উইন্ডোতে",
+ "Monitor virtuali non cambiati: {0}": "ভার্চুয়াল মনিটর বদলায়নি: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "ভার্চুয়াল মনিটর যোগ করছি: দূরবর্তী পিসির স্ক্রিন কয়েক সেকেন্ড নতুন করে সাজে…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "ভার্চুয়াল মনিটর সরাচ্ছি: দূরবর্তী পিসির স্ক্রিন কয়েক সেকেন্ড নতুন করে সাজে…",
+ "Aggiungi un monitor virtuale (ora {0})": "ভার্চুয়াল মনিটর যোগ করুন (এখন {0})",
+ "Togli un monitor virtuale (ora {0})": "ভার্চুয়াল মনিটর সরান (এখন {0})"
 }

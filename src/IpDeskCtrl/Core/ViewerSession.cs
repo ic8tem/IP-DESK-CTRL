@@ -170,6 +170,10 @@ namespace IpDeskCtrl.Core
                     else Send(new MsgWriter(Msg.AuthResponse).I32(0).Build());
                     break;
                 }
+                case Msg.VirtualDisplays:
+                    VirtualCount = r.I32();
+                    MonitorsChanged?.Invoke();
+                    break;
                 case Msg.Monitors:
                 {
                     int n = Math.Clamp(r.I32(), 0, 32);
@@ -271,6 +275,9 @@ namespace IpDeskCtrl.Core
         }
 
         public void SelectMonitor(int index) => Send(new MsgWriter(Msg.SelectMonitor).I32(index).Build());
+        /// <summary>Monitor virtuali del PC remoto (-1 = driver assente o PC che non lo dice).</summary>
+        public int VirtualCount { get; private set; } = -1;
+        public void SetVirtualCount(int n) => Send(new MsgWriter(Msg.VirtualDisplays).I32(n).Build());
 
         // ------------------------------------------------------------------ 0.5: funzioni annunciate dall'altro PC
 

@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "النص أطول من أن يُكتب (أكثر من 20000 حرف): استخدم Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · أعيد الاتصال تلقائيًا (المحاولة {1}، أواصل {2} دقيقة أخرى)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "افتح شاشة أخرى للحاسوب البعيد في نافذة جديدة",
- "{0} in una nuova finestra": "{0} في نافذة جديدة"
+ "{0} in una nuova finestra": "{0} في نافذة جديدة",
+ "Monitor virtuali non cambiati: {0}": "لم تتغير الشاشات الافتراضية: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "إضافة شاشة افتراضية: تُعاد ترتيب شاشة الحاسوب البعيد لبضع ثوانٍ…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "إزالة شاشة افتراضية: تُعاد ترتيب شاشة الحاسوب البعيد لبضع ثوانٍ…",
+ "Aggiungi un monitor virtuale (ora {0})": "إضافة شاشة افتراضية (الآن {0})",
+ "Togli un monitor virtuale (ora {0})": "إزالة شاشة افتراضية (الآن {0})"
 }

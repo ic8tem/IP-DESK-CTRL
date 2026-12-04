@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "För lång text att skriva (över 20000 tecken): använd Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · ansluter igen själv (försök {1}, fortsätter {2} min till)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Öppna en annan skärm på fjärrdatorn i ett nytt fönster",
- "{0} in una nuova finestra": "{0} i ett nytt fönster"
+ "{0} in una nuova finestra": "{0} i ett nytt fönster",
+ "Monitor virtuali non cambiati: {0}": "Virtuella skärmar inte ändrade: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Lägger till en virtuell skärm: fjärrdatorns skärm ordnas om i några sekunder…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Tar bort en virtuell skärm: fjärrdatorns skärm ordnas om i några sekunder…",
+ "Aggiungi un monitor virtuale (ora {0})": "Lägg till en virtuell skärm (nu {0})",
+ "Togli un monitor virtuale (ora {0})": "Ta bort en virtuell skärm (nu {0})"
 }

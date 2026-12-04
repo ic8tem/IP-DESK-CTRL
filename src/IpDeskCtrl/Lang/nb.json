@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "For lang tekst å skrive (over 20000 tegn): bruk Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · kobler til igjen selv (forsøk {1}, fortsetter {2} min til)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Åpne en annen skjerm på den eksterne PC-en i et nytt vindu",
- "{0} in una nuova finestra": "{0} i et nytt vindu"
+ "{0} in una nuova finestra": "{0} i et nytt vindu",
+ "Monitor virtuali non cambiati: {0}": "Virtuelle skjermer ikke endret: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Legger til en virtuell skjerm: skjermen på den eksterne PC-en ordnes om i noen sekunder…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Fjerner en virtuell skjerm: skjermen på den eksterne PC-en ordnes om i noen sekunder…",
+ "Aggiungi un monitor virtuale (ora {0})": "Legg til en virtuell skjerm (nå {0})",
+ "Togli un monitor virtuale (ora {0})": "Fjern en virtuell skjerm (nå {0})"
 }

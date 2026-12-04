@@ -391,6 +391,25 @@ namespace IpDeskCtrl.UI
             monItem.Click += (_, _) => _moreMon.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
             menu.Opening += (_, _) => monItem.IsVisible = _moreMon.IsVisible;
             menu.Items.Add(monItem);
+            // (miglioria di Claude) monitor virtuali del PC remoto (driver Virtual Display Driver)
+            var vAdd = new MenuItem();
+            var vDel = new MenuItem();
+            vAdd.Click += (_, _) => { var s = _session; if (s != null && s.VirtualCount >= 0) { s.SetVirtualCount(s.VirtualCount + 1); ShowNote(L.T("Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…")); } };
+            vDel.Click += (_, _) => { var s = _session; if (s != null && s.VirtualCount >= 1) { s.SetVirtualCount(s.VirtualCount - 1); ShowNote(L.T("Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…")); } };
+            menu.Opening += (_, _) =>
+            {
+                var s = _session;
+                bool ok = s != null && s.VirtualCount >= 0 && s.InputAllowed;
+                vAdd.IsVisible = ok && s!.VirtualCount < 8;
+                vDel.IsVisible = ok && s!.VirtualCount >= 1;
+                if (ok)
+                {
+                    vAdd.Header = L.F("Aggiungi un monitor virtuale (ora {0})", s!.VirtualCount);
+                    vDel.Header = L.F("Togli un monitor virtuale (ora {0})", s.VirtualCount);
+                }
+            };
+            menu.Items.Add(vAdd);
+            menu.Items.Add(vDel);
             var panelItem = new MenuItem { Header = L.T("Pannello scorciatoie") };
             panelItem.Click += (_, _) => OpenPanel(false);
             menu.Items.Add(panelItem);

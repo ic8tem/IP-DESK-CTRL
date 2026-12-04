@@ -100,3 +100,15 @@ programma. Su Linux/macOS si usa quello del sistema. La build "gpl" contiene
 anche x264 e x265 (GNU GPL 2.0 o successiva): compatibili con la GPL 3.0 di
 IP-DESK-CTRL. IP-DESK-CTRL lo avvia come programma separato, senza collegarlo.
 Sorgenti: https://ffmpeg.org/download.html
+
+--------------------------------------------------------------------------------
+Virtual Display Driver (MttVDD) — monitor virtuali, solo installatore Windows x64
+https://github.com/VirtualDrivers/Virtual-Display-Driver — licenza MIT
+Copyright (c) VirtualDrivers / MikeTheTech e collaboratori.
+Distribuito senza modifiche (pacchetto «Driver Only» firmato dai suoi autori).
+
+nefcon (nefconw.exe) — installazione del dispositivo del driver
+https://github.com/nefarius/nefcon — vedi la licenza nel progetto (Nefarius Software Solutions e.U.)
+
+Microsoft Visual C++ Redistributable — richiesto dal driver dei monitor virtuali
+Distribuito secondo le condizioni di licenza di Microsoft per i componenti ridistribuibili.

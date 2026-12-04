@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Texte trop long à taper (plus de 20000 caractères) : utilisez Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · je me reconnecte tout seul (tentative {1}, encore {2} min)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Ouvrir un autre écran du PC distant dans une nouvelle fenêtre",
- "{0} in una nuova finestra": "{0} dans une nouvelle fenêtre"
+ "{0} in una nuova finestra": "{0} dans une nouvelle fenêtre",
+ "Monitor virtuali non cambiati: {0}": "Moniteurs virtuels non modifiés : {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Ajout d'un moniteur virtuel : l'écran du PC distant se réorganise quelques secondes…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Retrait d'un moniteur virtuel : l'écran du PC distant se réorganise quelques secondes…",
+ "Aggiungi un monitor virtuale (ora {0})": "Ajouter un moniteur virtuel (actuellement {0})",
+ "Togli un monitor virtuale (ora {0})": "Retirer un moniteur virtuel (actuellement {0})"
 }

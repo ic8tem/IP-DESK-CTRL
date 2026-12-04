@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "입력하기에 너무 긴 텍스트입니다(20000자 초과): Ctrl+V를 사용하세요.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · 자동으로 다시 연결 중 ({1}번째, {2}분 더 계속)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "원격 PC의 다른 화면을 새 창에서 열기",
- "{0} in una nuova finestra": "새 창에서 {0}"
+ "{0} in una nuova finestra": "새 창에서 {0}",
+ "Monitor virtuali non cambiati: {0}": "가상 모니터가 변경되지 않음: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "가상 모니터 추가 중: 원격 PC 화면이 몇 초 동안 다시 배치됩니다…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "가상 모니터 제거 중: 원격 PC 화면이 몇 초 동안 다시 배치됩니다…",
+ "Aggiungi un monitor virtuale (ora {0})": "가상 모니터 추가 (현재 {0})",
+ "Togli un monitor virtuale (ora {0})": "가상 모니터 제거 (현재 {0})"
 }

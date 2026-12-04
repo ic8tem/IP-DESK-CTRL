@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Of langur texti til að skrifa (yfir 20000 stafir): notaðu Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · tengist aftur sjálfkrafa (tilraun {1}, held áfram í {2} mín.)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Opna annan skjá fjartölvunnar í nýjum glugga",
- "{0} in una nuova finestra": "{0} í nýjum glugga"
+ "{0} in una nuova finestra": "{0} í nýjum glugga",
+ "Monitor virtuali non cambiati: {0}": "Sýndarskjáum ekki breytt: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Bæti við sýndarskjá: skjár fjartölvunnar raðast upp á nýtt í nokkrar sekúndur…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Fjarlægi sýndarskjá: skjár fjartölvunnar raðast upp á nýtt í nokkrar sekúndur…",
+ "Aggiungi un monitor virtuale (ora {0})": "Bæta við sýndarskjá (nú {0})",
+ "Togli un monitor virtuale (ora {0})": "Fjarlægja sýndarskjá (nú {0})"
 }

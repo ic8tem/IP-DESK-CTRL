@@ -758,5 +758,10 @@
  "Testo troppo lungo da scrivere (oltre 20000 caratteri): usa Ctrl+V.": "Tekst za długi do wpisania (ponad 20000 znaków): użyj Ctrl+V.",
  "{0} · mi ricollego da solo (tentativo {1}, continuo ancora per {2} min)…": "{0} · łączę się ponownie sam (próba {1}, jeszcze przez {2} min)…",
  "Apri un altro schermo del PC remoto in una nuova finestra": "Otwórz inny ekran zdalnego komputera w nowym oknie",
- "{0} in una nuova finestra": "{0} w nowym oknie"
+ "{0} in una nuova finestra": "{0} w nowym oknie",
+ "Monitor virtuali non cambiati: {0}": "Monitory wirtualne nie zmienione: {0}",
+ "Aggiungo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Dodaję monitor wirtualny: ekran zdalnego komputera przez kilka sekund się przestawia…",
+ "Tolgo un monitor virtuale: lo schermo del PC remoto si riorganizza per qualche secondo…": "Usuwam monitor wirtualny: ekran zdalnego komputera przez kilka sekund się przestawia…",
+ "Aggiungi un monitor virtuale (ora {0})": "Dodaj monitor wirtualny (teraz {0})",
+ "Togli un monitor virtuale (ora {0})": "Usuń monitor wirtualny (teraz {0})"
 }

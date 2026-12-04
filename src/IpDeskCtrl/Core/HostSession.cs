@@ -275,8 +275,16 @@ namespace IpDeskCtrl.Core
             Close(why);
         }
 
+        /// <summary>(miglioria di Claude) Quanti monitor virtuali ha questo PC (-1 = driver assente).</summary>
+        private void SendVirtualDisplays()
+        {
+            if (!AppVersion.Has(PeerCaps, "vdd")) return;
+            Send(new MsgWriter(Msg.VirtualDisplays).I32(IpDeskCtrl.Screen.VirtualDisplays.Count()).Build());
+        }
+
         private void SendMonitors()
         {
+            SendVirtualDisplays();
             if (_screen == null) return;
             _monitors = _screen.Monitors();
             if (_selected == -2 || _selected >= _monitors.Count)
@@ -406,6 +414,21 @@ namespace IpDeskCtrl.Core
                 }
                 case Msg.TunnelData: { int id = r.I32(); _tunnels?.OnData(id, r.Rest()); break; }
                 case Msg.TunnelClose: _tunnels?.OnClose(r.I32()); break;
+                case Msg.VirtualDisplays:
+                {
+                    int want = r.I32();
+                    if (!_allowInput) break;
+                    _ = Task.Run(() =>
+                    {
+                        string why = IpDeskCtrl.Screen.VirtualDisplays.SetCount(want);
+                        SessionLog.Write(why.Length == 0 ? $"SCHERMO monitor virtuali impostati a {Math.Clamp(want, 0, IpDeskCtrl.Screen.VirtualDisplays.Max)} da {Identity.Format(PeerNumber)}"
+                                                         : $"SCHERMO monitor virtuali non cambiati: {why}");
+                        if (why.Length > 0) Note(L.F("Monitor virtuali non cambiati: {0}", why));
+                        Thread.Sleep(4000);                   // il driver si riavvia: poi l'elenco dei monitor si aggiorna da solo
+                        SendVirtualDisplays();
+                    });
+                    break;
+                }
                 case Msg.SelectMonitor:
                     _selected = r.I32();
                     if (_selected < -1) _selected = 0;
