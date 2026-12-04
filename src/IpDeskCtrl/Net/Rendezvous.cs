@@ -74,13 +74,16 @@ namespace IpDeskCtrl.Net
                         SessionLog.Write($"MQTT {host}:{port} cifrato di nuovo raggiungibile");
                     return;
                 }
-                catch when (!ct.IsCancellationRequested)
+                catch (Exception ex) when (!ct.IsCancellationRequested)
                 {
                     int n = TlsFails.AddOrUpdate(host, 1, (_, v) => v + 1);
+                    // (miglioria di Claude) il motivo vero (certificato, rete, tempo scaduto) serve a capire cosa blocca il TLS
+                    string why = (ex.InnerException ?? ex).Message;
+                    if (why.Length > 120) why = why[..120];
                     int minutes = Math.Min(30 << Math.Min(n - 1, 5), 720);
                     PlainUntil[host] = DateTime.UtcNow.AddMinutes(minutes);
                     if (n <= 2 || (n & (n - 1)) == 0)   // nel registro solo le prime volte e poi di rado
-                        SessionLog.Write($"MQTT {host}:{port} cifrato non raggiungibile" + (n > 1 ? $" ({n} volte di fila)" : "") +
+                        SessionLog.Write($"MQTT {host}:{port} cifrato non raggiungibile ({why})" + (n > 1 ? $" ({n} volte di fila)" : "") +
                             $": uso la 1883 in chiaro per {(minutes < 60 ? minutes + " minuti" : minutes == 60 ? "1 ora" : minutes / 60 + " ore")} (i messaggi restano firmati e cifrati)");
                     try { await c.DisconnectAsync(); } catch { }
                 }
