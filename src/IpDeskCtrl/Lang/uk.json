@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "мережа цього пристрою змінилася",
  "L'app si è chiusa per un errore": "Застосунок закрився через помилку",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Минулого разу IP-DESK-CTRL закрився сам. Надішліть ці відомості автору: вони потрібні, щоб виправити помилку.",
- "arresto": "збій"
+ "arresto": "збій",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Прямий дотик: клацає там, де торкаєшся. Два пальці: коліщатко; розведи їх для збільшення. Жести й клавіші: кнопка «Жести».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Палець працює як тачпад. Жести, час і швидкість змінюються кнопкою «Жести»; два розведені пальці = масштаб."
 }

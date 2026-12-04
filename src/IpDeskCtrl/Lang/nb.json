@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "nettverket til denne enheten er endret",
  "L'app si è chiusa per un errore": "Appen ble lukket på grunn av en feil",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Forrige gang lukket IP-DESK-CTRL seg selv. Send denne detaljen til forfatteren: den trengs for å rette feilen.",
- "arresto": "krasj"
+ "arresto": "krasj",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Direkte berøring: det klikkes der du trykker. To fingre: hjul; spre dem for å forstørre. Bevegelser og taster: knappen «Bevegelser».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Fingeren fungerer som styreflate. Bevegelser, tider og hastighet endres med knappen «Bevegelser»; to spredte fingre = zoom."
 }

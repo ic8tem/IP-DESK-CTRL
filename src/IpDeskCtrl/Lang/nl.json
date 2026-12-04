@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "het netwerk van dit apparaat is gewijzigd",
  "L'app si è chiusa per un errore": "De app is gesloten door een fout",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "De vorige keer sloot IP-DESK-CTRL vanzelf. Stuur dit detail naar de auteur: het is nodig om de fout te verhelpen.",
- "arresto": "crash"
+ "arresto": "crash",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Direct aanraken: er wordt geklikt waar je tikt. Twee vingers: wiel; spreid ze om te vergroten. Gebaren en toetsen: knop «Gebaren».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "De vinger werkt als touchpad. Gebaren, tijden en snelheid wijzig je met de knop «Gebaren»; twee gespreide vingers = zoom."
 }

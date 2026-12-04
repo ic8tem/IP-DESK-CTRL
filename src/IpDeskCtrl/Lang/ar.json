@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "تغيّرت شبكة هذا الجهاز",
  "L'app si è chiusa per un errore": "أُغلق التطبيق بسبب خطأ",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "في المرة السابقة أُغلق IP-DESK-CTRL من تلقاء نفسه. أرسل هذه التفاصيل إلى المؤلف: إنها ضرورية لإصلاح الخطأ.",
- "arresto": "انهيار"
+ "arresto": "انهيار",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "لمس مباشر: ينقر حيث تلمس. إصبعان: العجلة؛ باعدهما للتكبير. الإيماءات والمفاتيح: الزر «الإيماءات».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "يعمل الإصبع كلوحة لمس. تغيّر الإيماءات والأوقات والسرعة بالزر «الإيماءات»؛ إصبعان متباعدان = تكبير."
 }

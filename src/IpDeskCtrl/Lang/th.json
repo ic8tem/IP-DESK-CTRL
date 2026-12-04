@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "เครือข่ายของอุปกรณ์นี้เปลี่ยนไป",
  "L'app si è chiusa per un errore": "แอปปิดลงเพราะข้อผิดพลาด",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "ครั้งก่อน IP-DESK-CTRL ปิดลงเอง ส่งรายละเอียดนี้ให้ผู้พัฒนา เพื่อใช้แก้ไขข้อผิดพลาด",
- "arresto": "แครช"
+ "arresto": "แครช",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "สัมผัสโดยตรง: คลิกที่จุดที่คุณแตะ สองนิ้ว: ล้อ กางออกเพื่อขยาย ท่าทางและปุ่ม: ปุ่ม «ท่าทาง»",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "นิ้วทำงานเหมือนทัชแพด เปลี่ยนท่าทาง เวลา และความเร็วด้วยปุ่ม «ท่าทาง» สองนิ้วกางออก = ซูม"
 }

@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "bu cihazın ağı değişti",
  "L'app si è chiusa per un errore": "Uygulama bir hata nedeniyle kapandı",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Geçen sefer IP-DESK-CTRL kendiliğinden kapandı. Bu ayrıntıyı yazara gönderin: hatayı düzeltmek için gerekli.",
- "arresto": "çökme"
+ "arresto": "çökme",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Doğrudan dokunma: dokunduğun yere tıklar. İki parmak: tekerlek; büyütmek için aç. Hareketler ve tuşlar: «Hareketler» düğmesi.",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Parmak dokunmatik yüzey gibi çalışır. Hareketleri, süreleri ve hızı «Hareketler» düğmesiyle değiştirirsin; açılan iki parmak = yakınlaştırma."
 }

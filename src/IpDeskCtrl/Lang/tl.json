@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "nagbago ang network ng device na ito",
  "L'app si è chiusa per un errore": "Nagsara ang app dahil sa isang error",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Noong nakaraan, kusang nagsara ang IP-DESK-CTRL. Ipadala ang detalyeng ito sa may-akda: kailangan ito para ayusin ang error.",
- "arresto": "pag-crash"
+ "arresto": "pag-crash",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Direktang pindot: kumiklik kung saan ka pumindot. Dalawang daliri: gulong; ibuka para palakihin. Mga galaw at key: button na «Mga galaw».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Gumagana ang daliri bilang touchpad. Ang galaw, oras at bilis ay binabago gamit ang button na «Mga galaw»; dalawang nakabukang daliri = zoom."
 }

@@ -1791,8 +1791,8 @@ namespace IpDeskCtrl.UI
                     if (!s.InputAllowed) ShowNote(L.T("L'altro PC ha concesso solo la visione: mouse, tastiera e file non arrivano."));
                     else if (verWarn.Length > 0) ShowNote(verWarn);
                     else if (Platform.IsMobile) ShowNote(_peer.S.TouchInput.IsDirect
-                        ? L.T("Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante ✋.")
-                        : L.T("Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante ✋; due dita allargate = zoom."));
+                        ? L.T("Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».")
+                        : L.T("Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom."));
                     break;
                 case AcceptState.Rejected:
                     Overlay(L.T("Collegamento rifiutato"), s.StateText.Length > 0 ? s.StateText : L.T("L'utente dell'altro PC non ha accettato."), (L.T("Riprova"), true, () => _ = ConnectAsync()), (L.T("Chiudi"), false, Disconnect));

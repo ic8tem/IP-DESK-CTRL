@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "this device's network changed",
  "L'app si è chiusa per un errore": "The app closed because of an error",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Last time IP-DESK-CTRL closed by itself. Send this detail to the author: it is needed to fix the error.",
- "arresto": "crash"
+ "arresto": "crash",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Direct touch: you click where you tap. Two fingers: wheel; spread them to zoom. Gestures and keys: «Gestures» button.",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "The finger acts as a touchpad. Gestures, timing and speed are changed with the «Gestures» button; two fingers spread = zoom."
 }

@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "此裝置的網路已改變",
  "L'app si è chiusa per un errore": "應用程式因錯誤而關閉",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "上次 IP-DESK-CTRL 自行關閉了。請把這些資訊傳給作者：用於修正錯誤。",
- "arresto": "當機"
+ "arresto": "當機",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "直接觸控：點哪裡就按哪裡。雙指：滾輪；張開放大。手勢和按鍵：«手勢» 按鈕。",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "手指像觸控板一樣運作。手勢、時間和速度用 «手勢» 按鈕變更；雙指張開 = 縮放。"
 }

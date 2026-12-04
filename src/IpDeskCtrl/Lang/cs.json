@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "síť tohoto zařízení se změnila",
  "L'app si è chiusa per un errore": "Aplikace se zavřela kvůli chybě",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Minule se IP-DESK-CTRL zavřel sám. Pošlete tento detail autorovi: je potřeba k opravě chyby.",
- "arresto": "pád"
+ "arresto": "pád",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Přímý dotyk: kliká se tam, kam se dotkneš. Dva prsty: kolečko; roztáhni je pro zvětšení. Gesta a klávesy: tlačítko «Gesta».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Prst funguje jako touchpad. Gesta, časy a rychlost měníš tlačítkem «Gesta»; dva roztažené prsty = zoom."
 }

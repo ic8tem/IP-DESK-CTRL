@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "הרשת של המכשיר הזה השתנתה",
  "L'app si è chiusa per un errore": "האפליקציה נסגרה בגלל שגיאה",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "בפעם הקודמת IP-DESK-CTRL נסגר מעצמו. שלח את הפרט הזה למחבר: הוא נחוץ לתיקון השגיאה.",
- "arresto": "קריסה"
+ "arresto": "קריסה",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "מגע ישיר: לוחץ היכן שאתה נוגע. שתי אצבעות: גלגלת; פשק אותן להגדלה. מחוות ומקשים: כפתור «מחוות».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "האצבע פועלת כמשטח מגע. את המחוות, הזמנים והמהירות משנים בכפתור «מחוות»; שתי אצבעות מפושקות = זום."
 }

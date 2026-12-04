@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "das Netzwerk dieses Geräts hat sich geändert",
  "L'app si è chiusa per un errore": "Die App wurde wegen eines Fehlers geschlossen",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Beim letzten Mal hat sich IP-DESK-CTRL von selbst geschlossen. Senden Sie diese Angaben an den Autor: Sie helfen, den Fehler zu beheben.",
- "arresto": "Absturz"
+ "arresto": "Absturz",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Direkte Berührung: geklickt wird, wo du tippst. Zwei Finger: Rad; spreize sie zum Vergrößern. Gesten und Tasten: Schaltfläche «Gesten».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Der Finger dient als Touchpad. Gesten, Zeiten und Geschwindigkeit änderst du mit der Schaltfläche «Gesten»; zwei gespreizte Finger = Zoom."
 }

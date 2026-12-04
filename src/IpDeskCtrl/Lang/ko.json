@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "이 기기의 네트워크가 바뀌었습니다",
  "L'app si è chiusa per un errore": "오류로 앱이 종료되었습니다",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "지난번에 IP-DESK-CTRL이 스스로 종료되었습니다. 이 내용을 작성자에게 보내 주세요. 오류를 고치는 데 필요합니다.",
- "arresto": "충돌"
+ "arresto": "충돌",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "직접 터치: 닿은 곳을 클릭. 두 손가락: 휠, 벌리면 확대. 제스처와 키: «제스처» 버튼.",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "손가락이 터치패드처럼 동작합니다. 제스처, 시간, 속도는 «제스처» 버튼으로 바꿉니다. 두 손가락 벌리기 = 확대/축소."
 }

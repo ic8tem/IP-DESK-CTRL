@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "এই ডিভাইসের নেটওয়ার্ক বদলেছে",
  "L'app si è chiusa per un errore": "একটি ত্রুটির কারণে অ্যাপ বন্ধ হয়ে গেছে",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "গতবার IP-DESK-CTRL নিজে থেকে বন্ধ হয়ে গিয়েছিল। এই বিবরণ লেখককে পাঠান: ত্রুটি সারাতে এটি দরকার।",
- "arresto": "ক্র্যাশ"
+ "arresto": "ক্র্যাশ",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "সরাসরি স্পর্শ: যেখানে স্পর্শ করেন সেখানে ক্লিক হয়। দুই আঙুল: চাকা; বড় করতে ছড়িয়ে দিন। অঙ্গভঙ্গি ও কী: «অঙ্গভঙ্গি» বোতাম।",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "আঙুল টাচপ্যাডের মতো কাজ করে। অঙ্গভঙ্গি, সময় ও গতি «অঙ্গভঙ্গি» বোতামে বদলান; দুই ছড়ানো আঙুল = জুম।"
 }

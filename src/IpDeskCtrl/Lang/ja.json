@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "このデバイスのネットワークが変わりました",
  "L'app si è chiusa per un errore": "エラーによりアプリが終了しました",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "前回 IP-DESK-CTRL が自動的に終了しました。この詳細を作者に送ってください。エラーの修正に必要です。",
- "arresto": "クラッシュ"
+ "arresto": "クラッシュ",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "ダイレクトタッチ: 触れた場所をクリック。2 本指: ホイール、広げて拡大。ジェスチャーとキー: «ジェスチャー» ボタン。",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "指はタッチパッドとして動作します。ジェスチャー、時間、速度は «ジェスチャー» ボタンで変更。2 本指を広げる = ズーム。"
 }

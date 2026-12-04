@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "net tækisins breyttist",
  "L'app si è chiusa per un errore": "Appið lokaðist vegna villu",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Síðast lokaðist IP-DESK-CTRL af sjálfu sér. Sendu höfundinum þessar upplýsingar: þær þarf til að laga villuna.",
- "arresto": "hrun"
+ "arresto": "hrun",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Bein snerting: smellt er þar sem þú snertir. Tveir fingur: hjól; dreifðu þeim til að stækka. Bendingar og lyklar: hnappurinn «Bendingar».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Fingurinn virkar sem snertiflötur. Bendingum, tímum og hraða er breytt með hnappinum «Bendingar»; tveir dreifðir fingur = aðdráttur."
 }

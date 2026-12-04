@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "इस डिवाइस का नेटवर्क बदल गया",
  "L'app si è chiusa per un errore": "ऐप एक त्रुटि के कारण बंद हो गया",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "पिछली बार IP-DESK-CTRL अपने-आप बंद हो गया। यह विवरण लेखक को भेजें: त्रुटि ठीक करने के लिए ज़रूरी है।",
- "arresto": "क्रैश"
+ "arresto": "क्रैश",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "सीधा स्पर्श: जहाँ छूते हैं वहाँ क्लिक होता है। दो उँगलियाँ: पहिया; बड़ा करने के लिए उन्हें फैलाएँ। जेस्चर और कुंजियाँ: «जेस्चर» बटन।",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "उँगली टचपैड की तरह काम करती है। जेस्चर, समय और गति «जेस्चर» बटन से बदलें; दो फैली उँगलियाँ = ज़ूम।"
 }

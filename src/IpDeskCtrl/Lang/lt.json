@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "šio įrenginio tinklas pasikeitė",
  "L'app si è chiusa per un errore": "Programa užsidarė dėl klaidos",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Praėjusį kartą IP-DESK-CTRL užsidarė pats. Nusiųskite šią informaciją autoriui: jos reikia klaidai ištaisyti.",
- "arresto": "strigtis"
+ "arresto": "strigtis",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Tiesioginis prisilietimas: spustelima ten, kur paliečiai. Du pirštai: ratukas; išskėsk juos, kad padidintum. Gestai ir klavišai: mygtukas «Gestai».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Pirštas veikia kaip jutiklinis kilimėlis. Gestus, laikus ir greitį keiti mygtuku «Gestai»; du išskėsti pirštai = mastelis."
 }

@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "jaringan perangkat ini berubah",
  "L'app si è chiusa per un errore": "Aplikasi tertutup karena kesalahan",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Terakhir kali IP-DESK-CTRL tertutup sendiri. Kirim detail ini ke pembuatnya: diperlukan untuk memperbaiki kesalahan.",
- "arresto": "crash"
+ "arresto": "crash",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Sentuhan langsung: klik di tempat kamu menyentuh. Dua jari: roda; renggangkan untuk memperbesar. Gestur dan tombol: tombol «Gestur».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Jari bekerja seperti touchpad. Gestur, waktu, dan kecepatan diubah dengan tombol «Gestur»; dua jari direnggangkan = zoom."
 }

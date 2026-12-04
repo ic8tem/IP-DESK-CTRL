@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "az eszköz hálózata megváltozott",
  "L'app si è chiusa per un errore": "Az alkalmazás hiba miatt bezárult",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Legutóbb az IP-DESK-CTRL magától bezárult. Küldje el ezt a részletet a szerzőnek: ez kell a hiba javításához.",
- "arresto": "összeomlás"
+ "arresto": "összeomlás",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Közvetlen érintés: ott kattint, ahol megérinted. Két ujj: kerék; széthúzva nagyít. Gesztusok és billentyűk: «Gesztusok» gomb.",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Az ujj érintőpadként működik. A gesztusokat, időket és sebességet a «Gesztusok» gombbal módosítod; két széthúzott ujj = nagyítás."
 }

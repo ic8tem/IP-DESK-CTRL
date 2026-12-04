@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "a rede deste dispositivo mudou",
  "L'app si è chiusa per un errore": "O app fechou por causa de um erro",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Da última vez o IP-DESK-CTRL fechou sozinho. Envie este detalhe ao autor: serve para corrigir o erro.",
- "arresto": "falha"
+ "arresto": "falha",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Toque direto: clica-se onde tocas. Dois dedos: roda; afasta-os para ampliar. Gestos e teclas: botão «Gestos».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "O dedo funciona como touchpad. Gestos, tempos e velocidade mudam-se com o botão «Gestos»; dois dedos afastados = zoom."
 }

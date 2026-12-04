@@ -750,5 +750,7 @@
  "la rete di questo dispositivo è cambiata": "το δίκτυο αυτής της συσκευής άλλαξε",
  "L'app si è chiusa per un errore": "Η εφαρμογή έκλεισε λόγω σφάλματος",
  "La volta scorsa IP-DESK-CTRL si è chiuso da solo. Manda questo dettaglio all'autore: serve per correggere l'errore.": "Την προηγούμενη φορά το IP-DESK-CTRL έκλεισε μόνο του. Στείλτε αυτή τη λεπτομέρεια στον δημιουργό: χρειάζεται για να διορθωθεί το σφάλμα.",
- "arresto": "κατάρρευση"
+ "arresto": "κατάρρευση",
+ "Tocco diretto: si clicca dove tocchi. Due dita: rotella; allargale per ingrandire. Gesti e tasti: pulsante «Gesti».": "Άμεση αφή: κάνει κλικ εκεί που αγγίζεις. Δύο δάχτυλα: ροδέλα· άνοιξέ τα για μεγέθυνση. Χειρονομίες και πλήκτρα: κουμπί «Χειρονομίες».",
+ "Il dito fa da touchpad. Gesti, tempi e velocità si cambiano col pulsante «Gesti»; due dita allargate = zoom.": "Το δάχτυλο λειτουργεί ως touchpad. Χειρονομίες, χρόνους και ταχύτητα τα αλλάζεις με το κουμπί «Χειρονομίες»· δύο ανοιχτά δάχτυλα = μεγέθυνση."
 }
