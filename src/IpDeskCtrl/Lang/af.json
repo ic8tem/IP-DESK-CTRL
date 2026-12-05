@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Dokumente om op die afgeleë rekenaar te druk",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Drukwerk van die afgeleë rekenaar na die drukker hier gestuur ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Drukwerk van die afgeleë rekenaar nie gedruk nie ({0}): die PDF is in {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "op die foon oopgemaak: druk dit uit die toep wat dit wys"
+ "aperta sul telefono: stampala dall'app che la mostra": "op die foon oopgemaak: druk dit uit die toep wat dit wys",
+ "Riduci a una riga": "Verklein tot een reël",
+ "Comandato da {0}": "Beheer deur {0}",
+ "Allarga": "Vergroot",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Sleep dit waarheen jy wil met die linkerknoppie ingedruk"
 }

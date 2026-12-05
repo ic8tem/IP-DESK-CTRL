@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Mga dokumentong ipi-print sa remote PC",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Naipadala sa printer dito ang print mula sa remote PC ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Hindi na-print ang print mula sa remote PC ({0}): nasa {1} ang PDF",
- "aperta sul telefono: stampala dall'app che la mostra": "binuksan sa telepono: i-print mula sa app na nagpapakita nito"
+ "aperta sul telefono: stampala dall'app che la mostra": "binuksan sa telepono: i-print mula sa app na nagpapakita nito",
+ "Riduci a una riga": "Paliitin sa isang linya",
+ "Comandato da {0}": "Kinokontrol ni {0}",
+ "Allarga": "Palakihin",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "I-drag kahit saan habang pinipindot ang kaliwang button"
 }

@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "要在远程电脑上打印的文档",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "来自远程电脑的打印已发送到这里的打印机（{0}）。",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "来自远程电脑的打印未完成（{0}）：PDF 在 {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "已在手机上打开：请从显示它的应用打印"
+ "aperta sul telefono: stampala dall'app che la mostra": "已在手机上打开：请从显示它的应用打印",
+ "Riduci a una riga": "缩成一行",
+ "Comandato da {0}": "由 {0} 控制",
+ "Allarga": "展开",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "按住左键可拖到任意位置"
 }

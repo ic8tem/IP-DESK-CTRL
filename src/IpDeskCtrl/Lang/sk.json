@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Dokumenty na tlač na vzdialenom počítači",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Tlač zo vzdialeného počítača poslaná na tlačiareň tu ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Tlač zo vzdialeného počítača nevytlačená ({0}): PDF je v {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "otvorené v telefóne: vytlač ho z aplikácie, ktorá ho zobrazuje"
+ "aperta sul telefono: stampala dall'app che la mostra": "otvorené v telefóne: vytlač ho z aplikácie, ktorá ho zobrazuje",
+ "Riduci a una riga": "Zmenšiť na jeden riadok",
+ "Comandato da {0}": "Ovláda {0}",
+ "Allarga": "Zväčšiť",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Potiahni ho kamkoľvek so stlačeným ľavým tlačidlom"
 }

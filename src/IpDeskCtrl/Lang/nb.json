@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Dokumenter som skal skrives ut på den eksterne PC-en",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Utskrift fra den eksterne PC-en sendt til skriveren her ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Utskrift fra den eksterne PC-en ikke skrevet ut ({0}): PDF-en ligger i {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "åpnet på telefonen: skriv ut fra appen som viser den"
+ "aperta sul telefono: stampala dall'app che la mostra": "åpnet på telefonen: skriv ut fra appen som viser den",
+ "Riduci a una riga": "Krymp til én linje",
+ "Comandato da {0}": "Styres av {0}",
+ "Allarga": "Utvid",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Dra den dit du vil mens du holder venstre knapp"
 }

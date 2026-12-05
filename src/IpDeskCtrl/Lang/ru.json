@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Документы для печати на удалённом ПК",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Печать с удалённого ПК отправлена на принтер здесь ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Печать с удалённого ПК не выполнена ({0}): PDF в {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "открыто на телефоне: печатайте из приложения, которое его показывает"
+ "aperta sul telefono: stampala dall'app che la mostra": "открыто на телефоне: печатайте из приложения, которое его показывает",
+ "Riduci a una riga": "Свернуть в одну строку",
+ "Comandato da {0}": "Управляет {0}",
+ "Allarga": "Развернуть",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Перетащите куда угодно, удерживая левую кнопку"
 }

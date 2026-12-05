@@ -72,6 +72,9 @@ namespace IpDeskCtrl.Core
         public string Quality { get; set; } = "auto";      // auto, alta, media, bassa
         public bool PlayAudio { get; set; } = true;
         public bool ShowRemoteCursor { get; set; } = true;
+        public int CornerX { get; set; } = int.MinValue;    // (miglioria di Claude) dove l'utente ha messo il riquadro «comandato da»
+        public int CornerY { get; set; } = int.MinValue;
+        public bool CornerSmall { get; set; }               // riquadro ridotto a una riga
         public bool HideNoticeShown { get; set; }           // avviso «resta attivo» già mostrato alla prima chiusura
         public bool SendMic { get; set; }                   // manda il microfono di qui al PC remoto
         public bool FitResolution { get; set; }             // chiedi al PC remoto la risoluzione della finestra

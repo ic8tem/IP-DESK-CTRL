@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Dokumenti drukāšanai attālajā datorā",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Izdruka no attālā datora nosūtīta uz šejienes printeri ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Izdruka no attālā datora nav izdrukāta ({0}): PDF ir mapē {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "atvērts tālrunī: drukā to no lietotnes, kas to rāda"
+ "aperta sul telefono: stampala dall'app che la mostra": "atvērts tālrunī: drukā to no lietotnes, kas to rāda",
+ "Riduci a una riga": "Samazināt līdz vienai rindai",
+ "Comandato da {0}": "Vada {0}",
+ "Allarga": "Paplašināt",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Velc to, kur vēlies, turot nospiestu kreiso pogu"
 }

@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "원격 PC에서 인쇄할 문서",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "원격 PC의 인쇄물을 여기 프린터로 보냈습니다 ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "원격 PC의 인쇄물이 인쇄되지 않음 ({0}): PDF는 {1}에 있습니다",
- "aperta sul telefono: stampala dall'app che la mostra": "휴대폰에서 열었습니다: 보여 주는 앱에서 인쇄하세요"
+ "aperta sul telefono: stampala dall'app che la mostra": "휴대폰에서 열었습니다: 보여 주는 앱에서 인쇄하세요",
+ "Riduci a una riga": "한 줄로 줄이기",
+ "Comandato da {0}": "{0}이(가) 제어 중",
+ "Allarga": "펼치기",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "왼쪽 버튼을 누른 채 원하는 곳으로 끌어 옮기세요"
 }

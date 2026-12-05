@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Dokumen untuk dicetak di PC jarak jauh",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Cetakan dari PC jarak jauh dikirim ke printer di sini ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Cetakan dari PC jarak jauh tidak dicetak ({0}): PDF ada di {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "dibuka di ponsel: cetak dari aplikasi yang menampilkannya"
+ "aperta sul telefono: stampala dall'app che la mostra": "dibuka di ponsel: cetak dari aplikasi yang menampilkannya",
+ "Riduci a una riga": "Kecilkan jadi satu baris",
+ "Comandato da {0}": "Dikendalikan oleh {0}",
+ "Allarga": "Perbesar",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Seret ke mana saja sambil menahan tombol kiri"
 }

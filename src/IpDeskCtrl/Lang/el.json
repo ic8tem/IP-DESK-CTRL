@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Έγγραφα για εκτύπωση στον απομακρυσμένο υπολογιστή",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Εκτύπωση από τον απομακρυσμένο υπολογιστή στάλθηκε στον εκτυπωτή εδώ ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Εκτύπωση από τον απομακρυσμένο υπολογιστή δεν εκτυπώθηκε ({0}): το PDF είναι στο {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "άνοιξε στο τηλέφωνο: εκτύπωσέ το από την εφαρμογή που το δείχνει"
+ "aperta sul telefono: stampala dall'app che la mostra": "άνοιξε στο τηλέφωνο: εκτύπωσέ το από την εφαρμογή που το δείχνει",
+ "Riduci a una riga": "Σμίκρυνση σε μία γραμμή",
+ "Comandato da {0}": "Ελέγχεται από {0}",
+ "Allarga": "Μεγέθυνση",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Σύρε το όπου θέλεις κρατώντας πατημένο το αριστερό κουμπί"
 }
