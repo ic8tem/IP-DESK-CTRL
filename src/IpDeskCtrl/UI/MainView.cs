@@ -70,6 +70,11 @@ namespace IpDeskCtrl.UI
             FlowDirection = L.IsRtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;   // arabo, ebraico, urdu
             _s = s;
             WatchCheck.Live = s;
+            // (miglioria di Claude) posizione e riduzione del riquadro «Questo PC è comandato da…»
+            if (s.CornerX != int.MinValue && s.CornerY != int.MinValue) Shell.CornerPos = new PixelPoint(s.CornerX, s.CornerY);
+            Shell.CornerSmall = s.CornerSmall;
+            Shell.CornerMoved = p => { s.CornerX = p.X; s.CornerY = p.Y; s.Save(); };
+            Shell.CornerSmallChanged = v => { s.CornerSmall = v; s.Save(); };
             // (miglioria di Claude) avvisi sul telefono: il controllo orario resta programmato se c'è almeno un PC «avvisami»
             if (Platform.ScheduleWatch != null && s.History.Any(h => h.Watch)) Platform.ScheduleWatch(true);
             // trascinamento dal PC comandato verso chi comanda (senza servizio: la finestrella la apre questo programma)

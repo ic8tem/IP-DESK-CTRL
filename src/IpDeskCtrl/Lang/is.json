@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Skjöl til að prenta á fjartölvunni",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Prentun frá fjartölvunni send í prentarann hér ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Prentun frá fjartölvunni ekki prentuð ({0}): PDF-skjalið er í {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "opnað í símanum: prentaðu úr appinu sem sýnir það"
+ "aperta sul telefono: stampala dall'app che la mostra": "opnað í símanum: prentaðu úr appinu sem sýnir það",
+ "Riduci a una riga": "Minnka í eina línu",
+ "Comandato da {0}": "Stjórnað af {0}",
+ "Allarga": "Stækka",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Dragðu hann hvert sem er með vinstri hnappinn niðri"
 }

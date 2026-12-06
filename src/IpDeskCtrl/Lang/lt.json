@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Dokumentai spausdinti nuotoliniame kompiuteryje",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Spaudinys iš nuotolinio kompiuterio išsiųstas į čia esantį spausdintuvą ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Spaudinys iš nuotolinio kompiuterio neatspausdintas ({0}): PDF yra {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "atidaryta telefone: spausdink iš ją rodančios programėlės"
+ "aperta sul telefono: stampala dall'app che la mostra": "atidaryta telefone: spausdink iš ją rodančios programėlės",
+ "Riduci a una riga": "Sumažinti iki vienos eilutės",
+ "Comandato da {0}": "Valdo {0}",
+ "Allarga": "Išplėsti",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Tempk kur nori laikydamas kairįjį mygtuką"
 }

@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "เอกสารที่จะพิมพ์บนพีซีระยะไกล",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "ส่งงานพิมพ์จากพีซีระยะไกลไปยังเครื่องพิมพ์ที่นี่แล้ว ({0})",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "งานพิมพ์จากพีซีระยะไกลไม่ได้พิมพ์ ({0}): PDF อยู่ที่ {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "เปิดบนโทรศัพท์แล้ว: พิมพ์จากแอปที่แสดงอยู่"
+ "aperta sul telefono: stampala dall'app che la mostra": "เปิดบนโทรศัพท์แล้ว: พิมพ์จากแอปที่แสดงอยู่",
+ "Riduci a una riga": "ย่อเหลือบรรทัดเดียว",
+ "Comandato da {0}": "ควบคุมโดย {0}",
+ "Allarga": "ขยาย",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "ลากไปที่ใดก็ได้โดยกดปุ่มซ้ายค้างไว้"
 }

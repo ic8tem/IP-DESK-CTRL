@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "מסמכים להדפסה במחשב המרוחק",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "הדפסה מהמחשב המרוחק נשלחה למדפסת כאן ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "הדפסה מהמחשב המרוחק לא הודפסה ({0}): ה-PDF נמצא ב-{1}",
- "aperta sul telefono: stampala dall'app che la mostra": "נפתח בטלפון: הדפס מהאפליקציה שמציגה אותו"
+ "aperta sul telefono: stampala dall'app che la mostra": "נפתח בטלפון: הדפס מהאפליקציה שמציגה אותו",
+ "Riduci a una riga": "כווץ לשורה אחת",
+ "Comandato da {0}": "בשליטת {0}",
+ "Allarga": "הרחב",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "גרור אותו לאן שתרצה תוך החזקת הלחצן השמאלי"
 }

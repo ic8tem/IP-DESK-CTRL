@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Documenten om af te drukken op de externe pc",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Afdruk van de externe pc naar de printer hier gestuurd ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Afdruk van de externe pc niet afgedrukt ({0}): de pdf staat in {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "geopend op de telefoon: druk het af vanuit de app die het toont"
+ "aperta sul telefono: stampala dall'app che la mostra": "geopend op de telefoon: druk het af vanuit de app die het toont",
+ "Riduci a una riga": "Verkleinen tot één regel",
+ "Comandato da {0}": "Bestuurd door {0}",
+ "Allarga": "Vergroten",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Sleep het waarheen je wilt met de linkerknop ingedrukt"
 }

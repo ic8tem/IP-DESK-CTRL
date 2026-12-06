@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Documente de tipărit pe PC-ul la distanță",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Tipărire de pe PC-ul la distanță trimisă la imprimanta de aici ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Tipărire de pe PC-ul la distanță netipărită ({0}): PDF-ul este în {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "deschis pe telefon: tipărește-l din aplicația care îl afișează"
+ "aperta sul telefono: stampala dall'app che la mostra": "deschis pe telefon: tipărește-l din aplicația care îl afișează",
+ "Riduci a una riga": "Redu la un rând",
+ "Comandato da {0}": "Controlat de {0}",
+ "Allarga": "Mărește",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Trage-l unde vrei ținând apăsat butonul stâng"
 }

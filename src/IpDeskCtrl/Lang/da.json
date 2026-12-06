@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Dokumenter der skal udskrives på fjern-pc'en",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Udskrift fra fjern-pc'en sendt til printeren her ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Udskrift fra fjern-pc'en ikke udskrevet ({0}): PDF'en ligger i {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "åbnet på telefonen: udskriv fra appen, der viser den"
+ "aperta sul telefono: stampala dall'app che la mostra": "åbnet på telefonen: udskriv fra appen, der viser den",
+ "Riduci a una riga": "Formindsk til én linje",
+ "Comandato da {0}": "Styres af {0}",
+ "Allarga": "Udvid",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Træk den hen hvor du vil med venstre knap nede"
 }

@@ -42,6 +42,13 @@ namespace IpDeskCtrl.UI
     public static class Shell
     {
         public static IShell Current { get; set; } = null!;
+
+        // (miglioria di Claude) riquadro «Questo PC è comandato da…»: si trascina dove si vuole e si può ridurre;
+        // posizione e riduzione restano per le volte successive (le salva MainView nelle impostazioni)
+        public static PixelPoint? CornerPos { get; set; }
+        public static Action<PixelPoint>? CornerMoved { get; set; }
+        public static bool CornerSmall { get; set; }
+        public static Action<bool>? CornerSmallChanged { get; set; }
     }
 
     // ===================================================================== appunti, uguali ovunque
@@ -238,9 +245,26 @@ namespace IpDeskCtrl.UI
             };
             w.Opened += (_, _) =>
             {
+                // (miglioria di Claude) torna dove l'utente l'ha lasciato, se quel punto è ancora su uno schermo
+                var saved = Shell.CornerPos;
+                if (saved is PixelPoint p && w.Screens.All.Any(s => s.WorkingArea.Contains(new PixelPoint(p.X + 10, p.Y + 10))))
+                {
+                    w.Position = p;
+                    return;
+                }
                 var sc = w.Screens.Primary;
                 if (sc != null) w.Position = new PixelPoint(sc.WorkingArea.Right - (int)(w.Bounds.Width * sc.Scaling) - 20, sc.WorkingArea.Y + 20);
             };
+            // (miglioria di Claude) si trascina tenendo premuto il tasto sinistro in un punto qualsiasi fuori dai pulsanti
+            w.PointerPressed += (_, e) =>
+            {
+                if (e.GetCurrentPoint(w).Properties.IsLeftButtonPressed) { try { w.BeginMoveDrag(e); } catch { } }
+            };
+            var save = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            save.Tick += (_, _) => { save.Stop(); Shell.CornerPos = w.Position; Shell.CornerMoved?.Invoke(w.Position); };
+            bool placed = false;
+            w.PositionChanged += (_, _) => { if (!placed) { placed = true; return; } save.Stop(); save.Start(); };
+            w.Closed += (_, _) => save.Stop();
             var h = new WinHandle(w);
             w.Show();
             return h;

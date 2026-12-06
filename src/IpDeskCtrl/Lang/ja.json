@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "リモートPCで印刷する文書",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "リモートPCからの印刷をこちらのプリンターに送りました（{0}）。",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "リモートPCからの印刷はされませんでした（{0}）：PDF は {1} にあります",
- "aperta sul telefono: stampala dall'app che la mostra": "スマートフォンで開きました：表示しているアプリから印刷してください"
+ "aperta sul telefono: stampala dall'app che la mostra": "スマートフォンで開きました：表示しているアプリから印刷してください",
+ "Riduci a una riga": "1行に縮小",
+ "Comandato da {0}": "{0} が操作中",
+ "Allarga": "拡大",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "左ボタンを押したまま好きな場所へドラッグできます"
 }

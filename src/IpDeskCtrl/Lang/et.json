@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Dokumendid kaugarvutis printimiseks",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Väljatrükk kaugarvutist saadetud siinsesse printerisse ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Väljatrükk kaugarvutist printimata ({0}): PDF on kaustas {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "avatud telefonis: prindi see rakendusest, mis seda näitab"
+ "aperta sul telefono: stampala dall'app che la mostra": "avatud telefonis: prindi see rakendusest, mis seda näitab",
+ "Riduci a una riga": "Vähenda üheks reaks",
+ "Comandato da {0}": "Juhib {0}",
+ "Allarga": "Laienda",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Lohista see vasakut nuppu all hoides kuhu tahes"
 }

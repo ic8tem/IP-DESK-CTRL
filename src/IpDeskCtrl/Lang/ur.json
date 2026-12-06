@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "ریموٹ پی سی پر پرنٹ کرنے کے لیے دستاویزات",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "ریموٹ پی سی سے آیا پرنٹ یہاں کے پرنٹر کو بھیج دیا ({0})۔",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "ریموٹ پی سی سے آیا پرنٹ نہیں ہوا ({0}): PDF یہاں ہے {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "فون پر کھل گیا: دکھانے والی ایپ سے پرنٹ کریں"
+ "aperta sul telefono: stampala dall'app che la mostra": "فون پر کھل گیا: دکھانے والی ایپ سے پرنٹ کریں",
+ "Riduci a una riga": "ایک سطر تک چھوٹا کریں",
+ "Comandato da {0}": "{0} کے کنٹرول میں",
+ "Allarga": "بڑا کریں",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "بایاں بٹن دبائے رکھ کر جہاں چاہیں گھسیٹیں"
 }

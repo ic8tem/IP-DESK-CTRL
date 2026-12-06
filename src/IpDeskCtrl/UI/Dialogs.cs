@@ -81,17 +81,36 @@ namespace IpDeskCtrl.UI
                 time.Text = L.T("da ") + HostSession.Duration(DateTime.UtcNow - hs.Started) + " · " + hs.Route + (obs > 0 ? L.F(" · altri {0} collegati", obs) : "");
             };
             timer.Start();
-            return new Border
+            // (miglioria di Claude) «–» riduce il riquadro a una riga sola; un clic sulla riga lo riapre.
+            // Il riquadro si trascina dove si vuole (Shell.ShowCorner) e ricorda posizione e riduzione.
+            var shrink = new Button { Content = "–", Padding = new Thickness(8, 0), MinWidth = 0, VerticalAlignment = VerticalAlignment.Top };
+            ToolTip.SetTip(shrink, L.T("Riduci a una riga"));
+            var title = new TextBlock { Text = L.T("Questo PC è comandato da ") + who, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center };
+            var head = new DockPanel();
+            DockPanel.SetDock(shrink, Dock.Right);
+            head.Children.Add(shrink);
+            head.Children.Add(title);
+            var full = Ui.Col(6, head, time, Ui.Row(10, input, stop));
+            // ridotto: la scritta resta trascinabile, il «+» lo riapre
+            var grow = new Button { Content = "+", Padding = new Thickness(8, 0), MinWidth = 0 };
+            ToolTip.SetTip(grow, L.T("Allarga"));
+            var small = Ui.Row(8, new TextBlock { Text = "● " + L.F("Comandato da {0}", who), FontSize = 12, VerticalAlignment = VerticalAlignment.Center }, grow);
+            var border = new Border
             {
-                Padding = new Thickness(14, 10),
                 Background = Themes.B(Themes.Current.Panel),
                 BorderBrush = Themes.B(Themes.Current.Tx),
-                BorderThickness = new Thickness(2),
-                Child = Ui.Col(6,
-                    new TextBlock { Text = L.T("Questo PC è comandato da ") + who, FontWeight = FontWeight.Bold },
-                    time,
-                    Ui.Row(10, input, stop))
+                BorderThickness = new Thickness(2)
             };
+            ToolTip.SetTip(border, L.T("Trascinalo dove vuoi tenendo premuto il tasto sinistro"));
+            void Show(bool s)
+            {
+                border.Padding = s ? new Thickness(4, 2) : new Thickness(14, 10);
+                border.Child = s ? small : full;
+            }
+            shrink.Click += (_, _) => { Shell.CornerSmall = true; Shell.CornerSmallChanged?.Invoke(true); Show(true); };
+            grow.Click += (_, _) => { Shell.CornerSmall = false; Shell.CornerSmallChanged?.Invoke(false); Show(false); };
+            Show(Shell.CornerSmall);
+            return border;
         }
 
         public static void About(Identity? me)

@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "रिमोट पीसी पर प्रिंट करने के दस्तावेज़",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "रिमोट पीसी का प्रिंट यहाँ के प्रिंटर को भेजा गया ({0})।",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "रिमोट पीसी का प्रिंट नहीं हुआ ({0}): PDF यहाँ है {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "फ़ोन पर खुला: दिखाने वाले ऐप से प्रिंट करें"
+ "aperta sul telefono: stampala dall'app che la mostra": "फ़ोन पर खुला: दिखाने वाले ऐप से प्रिंट करें",
+ "Riduci a una riga": "एक पंक्ति तक छोटा करें",
+ "Comandato da {0}": "{0} द्वारा नियंत्रित",
+ "Allarga": "बड़ा करें",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "बायाँ बटन दबाए रखकर जहाँ चाहें खींचें"
 }

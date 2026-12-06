@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "দূরবর্তী পিসিতে প্রিন্ট করার নথি",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "দূরবর্তী পিসির প্রিন্ট এখানকার প্রিন্টারে পাঠানো হয়েছে ({0})।",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "দূরবর্তী পিসির প্রিন্ট হয়নি ({0}): PDF আছে {1}-এ",
- "aperta sul telefono: stampala dall'app che la mostra": "ফোনে খোলা হয়েছে: যে অ্যাপ দেখাচ্ছে সেখান থেকে প্রিন্ট করুন"
+ "aperta sul telefono: stampala dall'app che la mostra": "ফোনে খোলা হয়েছে: যে অ্যাপ দেখাচ্ছে সেখান থেকে প্রিন্ট করুন",
+ "Riduci a una riga": "এক লাইনে ছোট করুন",
+ "Comandato da {0}": "{0} নিয়ন্ত্রণ করছে",
+ "Allarga": "বড় করুন",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "বাম বোতাম চেপে ধরে যেখানে খুশি টেনে নিন"
 }

@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "A távoli gépen nyomtatandó dokumentumok",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "A távoli gépről érkezett nyomtatás elküldve az itteni nyomtatóra ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "A távoli gépről érkezett nyomtatás nincs kinyomtatva ({0}): a PDF itt van: {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "megnyitva a telefonon: nyomtasd abból az appból, amely mutatja"
+ "aperta sul telefono: stampala dall'app che la mostra": "megnyitva a telefonon: nyomtasd abból az appból, amely mutatja",
+ "Riduci a una riga": "Kicsinyítés egy sorra",
+ "Comandato da {0}": "Irányítja: {0}",
+ "Allarga": "Nagyítás",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Húzd bárhová a bal gombot lenyomva tartva"
 }

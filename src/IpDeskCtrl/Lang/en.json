@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Documents to print on the remote PC",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Print from the remote PC sent to the printer here ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Print from the remote PC not printed ({0}): the PDF is in {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "opened on the phone: print it from the app showing it"
+ "aperta sul telefono: stampala dall'app che la mostra": "opened on the phone: print it from the app showing it",
+ "Riduci a una riga": "Shrink to one line",
+ "Comandato da {0}": "Controlled by {0}",
+ "Allarga": "Expand",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Drag it wherever you like holding the left button"
 }

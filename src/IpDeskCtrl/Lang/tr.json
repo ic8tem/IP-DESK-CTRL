@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Uzak bilgisayarda yazdırılacak belgeler",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Uzak bilgisayardan gelen çıktı buradaki yazıcıya gönderildi ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Uzak bilgisayardan gelen çıktı yazdırılmadı ({0}): PDF şurada: {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "telefonda açıldı: gösteren uygulamadan yazdırın"
+ "aperta sul telefono: stampala dall'app che la mostra": "telefonda açıldı: gösteren uygulamadan yazdırın",
+ "Riduci a una riga": "Tek satıra küçült",
+ "Comandato da {0}": "{0} tarafından yönetiliyor",
+ "Allarga": "Genişlet",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Sol tuşu basılı tutarak istediğiniz yere sürükleyin"
 }

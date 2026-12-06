@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Документи для друку на віддаленому ПК",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Друк з віддаленого ПК надіслано на принтер тут ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Друк з віддаленого ПК не виконано ({0}): PDF у {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "відкрито на телефоні: друкуйте з застосунку, який його показує"
+ "aperta sul telefono: stampala dall'app che la mostra": "відкрито на телефоні: друкуйте з застосунку, який його показує",
+ "Riduci a una riga": "Згорнути в один рядок",
+ "Comandato da {0}": "Керує {0}",
+ "Allarga": "Розгорнути",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Перетягніть куди завгодно, утримуючи ліву кнопку"
 }

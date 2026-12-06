@@ -795,5 +795,9 @@
  "Documenti da stampare sul PC remoto": "Documentos para imprimir en el PC remoto",
  "Stampa dal PC remoto mandata alla stampante di qua ({0}).": "Impresión del PC remoto enviada a la impresora de aquí ({0}).",
  "Stampa dal PC remoto non stampata ({0}): il PDF è in {1}": "Impresión del PC remoto no impresa ({0}): el PDF está en {1}",
- "aperta sul telefono: stampala dall'app che la mostra": "abierto en el teléfono: imprímelo desde la app que lo muestra"
+ "aperta sul telefono: stampala dall'app che la mostra": "abierto en el teléfono: imprímelo desde la app que lo muestra",
+ "Riduci a una riga": "Reducir a una línea",
+ "Comandato da {0}": "Controlado por {0}",
+ "Allarga": "Ampliar",
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Arrástralo donde quieras manteniendo pulsado el botón izquierdo"
 }
