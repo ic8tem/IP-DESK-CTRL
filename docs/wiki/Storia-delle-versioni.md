@@ -3,6 +3,9 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.6.2 — 6 dicembre 2026
+- **Riquadro «Questo PC è comandato da…»**: si trascina dove si vuole tenendo premuto il tasto sinistro, il pulsante «–» lo riduce a una riga («+» lo riapre); posizione e riduzione restano per i collegamenti successivi.
+
 ## 0.6.1 — 4 dicembre 2026
 - **Android**: corretta la chiusura improvvisa dell'app durante i collegamenti UDP (errore «Arg_CryptographyException»): la cifratura non viene più usata da più parti del programma nello stesso istante.
 
