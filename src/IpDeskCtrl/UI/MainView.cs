@@ -78,6 +78,7 @@ namespace IpDeskCtrl.UI
             // (miglioria di Claude) avvisi sul telefono: il controllo orario resta programmato se c'è almeno un PC «avvisami»
             if (Platform.ScheduleWatch != null && s.History.Any(h => h.Watch)) Platform.ScheduleWatch(true);
             // trascinamento dal PC comandato verso chi comanda (senza servizio: la finestrella la apre questo programma)
+            if (OperatingSystem.IsWindows()) Platform.DropFolder ??= DropPlace.FolderUnderCursorAsync;   // (miglioria di Claude)
             if (!Platform.IsMobile) Platform.CatchDrop ??= (x, y) => Dispatcher.UIThread.InvokeAsync(() => DropCatcher.CatchAsync(x, y));
             Content = Build();
             AttachedToVisualTree += (_, _) => EnsureStarted();
@@ -443,6 +444,11 @@ namespace IpDeskCtrl.UI
             {
                 var paths = await DropCatcher.CatchAsync(x, y);
                 _svc?.SendDropped(id, paths);
+            });
+            _svc.DropFolderRequested += id => _ = Task.Run(async () =>
+            {
+                string? f = await DropPlace.FolderUnderCursorAsync();
+                _svc?.SendDropFolder(id, f);
             });
             _svc.DrawReceived += e => Dispatcher.UIThread.Post(() => DrawOverlay.Show(e));
             _svc.ChatReceived += (n, text) => Dispatcher.UIThread.Post(() => OpenChat(n, text));

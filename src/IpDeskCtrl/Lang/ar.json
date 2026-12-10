@@ -799,5 +799,6 @@
  "Riduci a una riga": "تصغير إلى سطر واحد",
  "Comandato da {0}": "يتحكم به {0}",
  "Allarga": "تكبير",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "اسحبه حيث تشاء مع الضغط على الزر الأيسر"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "اسحبه حيث تشاء مع الضغط على الزر الأيسر",
+ "{0} copiati sul PC remoto nella cartella {1}.": "نُسخ {0} إلى الحاسوب البعيد في المجلد {1}."
 }

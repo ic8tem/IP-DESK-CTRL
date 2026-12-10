@@ -799,5 +799,6 @@
  "Riduci a una riga": "한 줄로 줄이기",
  "Comandato da {0}": "{0}이(가) 제어 중",
  "Allarga": "펼치기",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "왼쪽 버튼을 누른 채 원하는 곳으로 끌어 옮기세요"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "왼쪽 버튼을 누른 채 원하는 곳으로 끌어 옮기세요",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0}을(를) 원격 PC의 {1} 폴더에 복사했습니다."
 }

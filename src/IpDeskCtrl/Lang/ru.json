@@ -799,5 +799,6 @@
  "Riduci a una riga": "Свернуть в одну строку",
  "Comandato da {0}": "Управляет {0}",
  "Allarga": "Развернуть",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Перетащите куда угодно, удерживая левую кнопку"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Перетащите куда угодно, удерживая левую кнопку",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} скопированы на удалённый ПК в папку {1}."
 }

@@ -799,5 +799,6 @@
  "Riduci a una riga": "缩成一行",
  "Comandato da {0}": "由 {0} 控制",
  "Allarga": "展开",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "按住左键可拖到任意位置"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "按住左键可拖到任意位置",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} 已复制到远程电脑的文件夹 {1}。"
 }

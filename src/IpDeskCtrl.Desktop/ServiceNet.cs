@@ -93,6 +93,7 @@ namespace IpDeskCtrl.Desktop
                 _peer.HostStarted += hs => Broadcast($"START {hs.PeerNumber} {(hs.InputAllowed ? 1 : 0)}");
                 _peer.HostEnded += (hs, why) => Broadcast($"END {hs.PeerNumber} {why.Replace('\n', ' ')}");
                 Platform.CatchDrop = AskAppCatchDropAsync;
+                Platform.DropFolder = AskAppDropFolderAsync;   // (miglioria di Claude) file lasciati sopra una cartella
                 _peer.HostRecording += (hs, on) => Broadcast($"REC {hs.PeerNumber} {(on ? 1 : 0)}");
                 _peer.HostDraw += e => Broadcast(e.ToLine());
                 _peer.HostChat += (hs, text) => Broadcast($"CHAT {hs.PeerNumber} {Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(text))}");
@@ -188,6 +189,21 @@ namespace IpDeskCtrl.Desktop
         private static readonly Dictionary<string, TaskCompletionSource<List<string>>> _drops = new();
 
         /// <summary>Il servizio non ha finestre sul desktop dell'utente: la finestrella la apre il programma dell'utente.</summary>
+        // (miglioria di Claude) la cartella sotto il puntatore la vede solo il programma nella sessione dell'utente
+        private static readonly Dictionary<string, TaskCompletionSource<string?>> _dropFolders = new();
+
+        private static async Task<string?> AskAppDropFolderAsync()
+        {
+            string id = Guid.NewGuid().ToString("N")[..8];
+            var tcs = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            lock (_dropFolders) _dropFolders[id] = tcs;
+            Broadcast($"DROPFOLDER {id}");
+            var done = await Task.WhenAny(tcs.Task, Task.Delay(5000));
+            lock (_dropFolders) _dropFolders.Remove(id);
+            if (done != tcs.Task) SessionLog.Write("TRASCINAMENTO il programma dell'utente non ha detto quale cartella c'è sotto il puntatore (è aperto?)");
+            return done == tcs.Task ? tcs.Task.Result : null;
+        }
+
         private static async Task<List<string>> AskAppCatchDropAsync(int x, int y)
         {
             string id = Guid.NewGuid().ToString("N")[..8];
@@ -263,6 +279,13 @@ namespace IpDeskCtrl.Desktop
                         case "TRXDONE":
                             SessionLog.Write("SERVIZIO IP-TRX-CTRL nella sessione dell'utente: " + string.Join(' ', p.Skip(1)));
                             break;
+                        case "DROPFOLDERIS" when p.Length >= 3:
+                        {
+                            string? f = null;
+                            if (p[2] != "-") try { f = System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(p[2])); } catch { }
+                            lock (_dropFolders) if (_dropFolders.Remove(p[1], out var t)) t.TrySetResult(f);
+                            break;
+                        }
                         case "DROPPED" when p.Length >= 2:
                         {
                             var list = new List<string>();

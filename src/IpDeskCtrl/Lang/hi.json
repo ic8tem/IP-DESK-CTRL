@@ -799,5 +799,6 @@
  "Riduci a una riga": "एक पंक्ति तक छोटा करें",
  "Comandato da {0}": "{0} द्वारा नियंत्रित",
  "Allarga": "बड़ा करें",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "बायाँ बटन दबाए रखकर जहाँ चाहें खींचें"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "बायाँ बटन दबाए रखकर जहाँ चाहें खींचें",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} रिमोट पीसी पर फ़ोल्डर {1} में कॉपी किए गए।"
 }

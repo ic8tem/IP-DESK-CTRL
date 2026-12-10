@@ -799,5 +799,6 @@
  "Riduci a una riga": "ย่อเหลือบรรทัดเดียว",
  "Comandato da {0}": "ควบคุมโดย {0}",
  "Allarga": "ขยาย",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "ลากไปที่ใดก็ได้โดยกดปุ่มซ้ายค้างไว้"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "ลากไปที่ใดก็ได้โดยกดปุ่มซ้ายค้างไว้",
+ "{0} copiati sul PC remoto nella cartella {1}.": "คัดลอก {0} ไปยังโฟลเดอร์ {1} บนพีซีระยะไกลแล้ว"
 }

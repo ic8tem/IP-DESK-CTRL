@@ -799,5 +799,6 @@
  "Riduci a una riga": "Tek satıra küçült",
  "Comandato da {0}": "{0} tarafından yönetiliyor",
  "Allarga": "Genişlet",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Sol tuşu basılı tutarak istediğiniz yere sürükleyin"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Sol tuşu basılı tutarak istediğiniz yere sürükleyin",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} uzak bilgisayarda {1} klasörüne kopyalandı."
 }

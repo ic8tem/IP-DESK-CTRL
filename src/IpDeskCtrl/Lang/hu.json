@@ -799,5 +799,6 @@
  "Riduci a una riga": "Kicsinyítés egy sorra",
  "Comandato da {0}": "Irányítja: {0}",
  "Allarga": "Nagyítás",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Húzd bárhová a bal gombot lenyomva tartva"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Húzd bárhová a bal gombot lenyomva tartva",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} átmásolva a távoli gépre, ide: {1}."
 }

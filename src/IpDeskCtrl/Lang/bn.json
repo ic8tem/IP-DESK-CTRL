@@ -799,5 +799,6 @@
  "Riduci a una riga": "এক লাইনে ছোট করুন",
  "Comandato da {0}": "{0} নিয়ন্ত্রণ করছে",
  "Allarga": "বড় করুন",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "বাম বোতাম চেপে ধরে যেখানে খুশি টেনে নিন"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "বাম বোতাম চেপে ধরে যেখানে খুশি টেনে নিন",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} দূরবর্তী পিসির {1} ফোল্ডারে কপি হয়েছে।"
 }

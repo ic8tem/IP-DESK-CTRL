@@ -799,5 +799,6 @@
  "Riduci a una riga": "Згорнути в один рядок",
  "Comandato da {0}": "Керує {0}",
  "Allarga": "Розгорнути",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Перетягніть куди завгодно, утримуючи ліву кнопку"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Перетягніть куди завгодно, утримуючи ліву кнопку",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} скопійовано на віддалений ПК у папку {1}."
 }

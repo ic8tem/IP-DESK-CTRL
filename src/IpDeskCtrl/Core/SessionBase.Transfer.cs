@@ -232,6 +232,9 @@ namespace IpDeskCtrl.Core
             return list;
         }
 
+        /// <summary>(miglioria di Claude) Sono stati offerti dei file (prima che arrivino): il PC comandato guarda dove sono stati lasciati.</summary>
+        protected virtual void OnOffer(TransferPurpose purpose) { }
+
         public Task SendFilesAsync(List<TransferItem> items, TransferPurpose purpose) =>
             SendCoreAsync(items, purpose, Guid.NewGuid().ToString("N"), false);
 
@@ -382,6 +385,7 @@ namespace IpDeskCtrl.Core
                     inc.Total = inc.Files.Sum(f => f.size);
                     inc.Folder = Platform.Received;
                     _incoming[id] = inc;
+                    OnOffer(purpose);
                     SessionLog.Write($"FILE ricevo {n} file ({inc.Total / 1024} kB) da {Identity.Format(PeerNumber)} in {inc.Folder}");
                     Report(new TransferProgress(id, false, n, 0, inc.Total, false, L.T("Ricevo file…")));
                     if (n == 0) { await FinishAsync(id, inc); }
@@ -435,6 +439,7 @@ namespace IpDeskCtrl.Core
                     }
                     inc.Key = key;
                     _incoming[id] = inc;
+                    if (!resume) OnOffer(inc.Purpose);
                     if (resume) await SendAsync(new MsgWriter(Msg.FileResumeAt).I32(id).I32(inc.Index >= 0 ? idx : 0).I64(off).Build());
                     if (n == 0) { await FinishAsync(id, inc); }
                     break;

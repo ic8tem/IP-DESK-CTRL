@@ -799,5 +799,6 @@
  "Riduci a una riga": "Paliitin sa isang linya",
  "Comandato da {0}": "Kinokontrol ni {0}",
  "Allarga": "Palakihin",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "I-drag kahit saan habang pinipindot ang kaliwang button"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "I-drag kahit saan habang pinipindot ang kaliwang button",
+ "{0} copiati sul PC remoto nella cartella {1}.": "Nakopya ang {0} sa remote PC sa folder na {1}."
 }
