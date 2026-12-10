@@ -799,5 +799,6 @@
  "Riduci a una riga": "Zmniejsz do jednej linii",
  "Comandato da {0}": "Sterowany przez {0}",
  "Allarga": "Powiększ",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Przeciągnij go, gdzie chcesz, trzymając lewy przycisk"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Przeciągnij go, gdzie chcesz, trzymając lewy przycisk",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} skopiowano na zdalny komputer do folderu {1}."
 }

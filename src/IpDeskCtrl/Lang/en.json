@@ -799,5 +799,6 @@
  "Riduci a una riga": "Shrink to one line",
  "Comandato da {0}": "Controlled by {0}",
  "Allarga": "Expand",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Drag it wherever you like holding the left button"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Drag it wherever you like holding the left button",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} copied to the remote PC into the folder {1}."
 }

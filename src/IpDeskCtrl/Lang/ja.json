@@ -799,5 +799,6 @@
  "Riduci a una riga": "1行に縮小",
  "Comandato da {0}": "{0} が操作中",
  "Allarga": "拡大",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "左ボタンを押したまま好きな場所へドラッグできます"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "左ボタンを押したまま好きな場所へドラッグできます",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} をリモートPCのフォルダー {1} にコピーしました。"
 }

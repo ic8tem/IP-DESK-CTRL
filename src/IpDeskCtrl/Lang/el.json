@@ -799,5 +799,6 @@
  "Riduci a una riga": "Σμίκρυνση σε μία γραμμή",
  "Comandato da {0}": "Ελέγχεται από {0}",
  "Allarga": "Μεγέθυνση",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Σύρε το όπου θέλεις κρατώντας πατημένο το αριστερό κουμπί"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Σύρε το όπου θέλεις κρατώντας πατημένο το αριστερό κουμπί",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} αντιγράφηκαν στον απομακρυσμένο υπολογιστή στον φάκελο {1}."
 }

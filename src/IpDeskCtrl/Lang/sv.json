@@ -799,5 +799,6 @@
  "Riduci a una riga": "Minska till en rad",
  "Comandato da {0}": "Styrs av {0}",
  "Allarga": "Förstora",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Dra den vart du vill med vänster knapp nedtryckt"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Dra den vart du vill med vänster knapp nedtryckt",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} kopierade till fjärrdatorn i mappen {1}."
 }

@@ -799,5 +799,6 @@
  "Riduci a una riga": "Kecilkan jadi satu baris",
  "Comandato da {0}": "Dikendalikan oleh {0}",
  "Allarga": "Perbesar",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Seret ke mana saja sambil menahan tombol kiri"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Seret ke mana saja sambil menahan tombol kiri",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} disalin ke PC jarak jauh di folder {1}."
 }

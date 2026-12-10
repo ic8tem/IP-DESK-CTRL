@@ -799,5 +799,6 @@
  "Riduci a una riga": "כווץ לשורה אחת",
  "Comandato da {0}": "בשליטת {0}",
  "Allarga": "הרחב",
- "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "גרור אותו לאן שתרצה תוך החזקת הלחצן השמאלי"
+ "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "גרור אותו לאן שתרצה תוך החזקת הלחצן השמאלי",
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} הועתקו למחשב המרוחק לתיקייה {1}."
 }

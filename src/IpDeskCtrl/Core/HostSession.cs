@@ -635,6 +635,51 @@ namespace IpDeskCtrl.Core
                 }
                 catch { }
             }
+            // (miglioria di Claude) file lasciati sopra una cartella (Esplora file, Scrivania, icona di una cartella):
+            // si copiano proprio lì, invece di cliccare e incollare con Ctrl+V nella cartella aperta
+            if (purpose == TransferPurpose.Drop && _dropTarget != null)
+            {
+                var target = _dropTarget;
+                _dropTarget = null;
+                var items = new List<string>(topLevel);
+                _ = Task.Run(async () =>
+                {
+                    string? into = null;
+                    try { into = await target.WaitAsync(TimeSpan.FromSeconds(10)); } catch { }
+                    if (into != null)
+                    {
+                        var done = new List<string>();
+                        (int, byte[]) Work() { done = UI.DropPlace.CopyInto(items, into); return (0, Array.Empty<byte>()); }
+                        try { if (Platform.AsUser != null) Platform.AsUser(Work); else Work(); }
+                        catch (Exception ex) { SessionLog.Write("TRASCINAMENTO copia nella cartella non riuscita: " + ex.Message); }
+                        if (done.Count > 0)
+                        {
+                            SessionLog.Write($"FILE trascinati da {Identity.Format(PeerNumber)}: copiati nella cartella {into}");
+                            Note(L.F("{0} copiati sul PC remoto nella cartella {1}.", what, into));
+                            return;
+                        }
+                    }
+                    FinishDrop(purpose, what, folder, onClipboard);
+                });
+                return;
+            }
+            FinishDrop(purpose, what, folder, onClipboard);
+        }
+
+        // (miglioria di Claude) dove sono stati lasciati i file trascinati qui: la cartella sotto il puntatore, cercata appena arrivano
+        private Task<string?>? _dropTarget;
+
+        protected override void OnOffer(TransferPurpose purpose)
+        {
+            if (purpose != TransferPurpose.Drop || Platform.DropFolder == null || !_allowInput || Platform.IsMobile) { _dropTarget = null; return; }
+            var ask = Platform.DropFolder;
+            // il puntatore viaggia a parte (anche su UDP): si lascia il tempo di arrivare dove sono stati lasciati i file
+            _dropTarget = Task.Run(async () => { await Task.Delay(400); return await ask(); });
+        }
+
+        /// <summary>File trascinati qui e non lasciati su una cartella: clic dove sono stati lasciati e Ctrl+V (o restano negli appunti).</summary>
+        private void FinishDrop(TransferPurpose purpose, string what, string folder, bool onClipboard)
+        {
             if (purpose == TransferPurpose.Drop && onClipboard && _input != null && _allowInput && !Platform.IsMobile)
             {
                 try

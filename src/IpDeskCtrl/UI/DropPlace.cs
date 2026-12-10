@@ -28,6 +28,7 @@ namespace IpDeskCtrl.UI
         [DllImport("user32.dll")] private static extern IntPtr GetParent(IntPtr h);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr h, StringBuilder s, int n);
         [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+        [DllImport("oleacc.dll")] private static extern int AccessibleObjectFromPoint(Pt pt, [MarshalAs(UnmanagedType.IDispatch)] out object acc, out object child);
 
         [ComImport, Guid("6D5140C1-7436-11CE-8034-00AA006009FA"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
         private interface IServiceProvider { [PreserveSig] int QueryService(ref Guid sid, ref Guid iid, out IntPtr ppv); }
@@ -73,17 +74,45 @@ namespace IpDeskCtrl.UI
                 if ((GetAsyncKeyState(vk) & 0x8000) == 0) break;
                 Thread.Sleep(25);
             }
+            return FolderAt(pt, true);
+        }
+
+        /// <summary>
+        /// (miglioria di Claude) Cartella sotto il puntatore, adesso: serve al PC comandato quando chi comanda lascia
+        /// dei file sulla sua immagine. null = non c'è una cartella (un altro programma: lì si incolla con Ctrl+V).
+        /// </summary>
+        public static Task<string?> FolderUnderCursorAsync()
+        {
+            if (!OperatingSystem.IsWindows()) return Task.FromResult<string?>(null);
+            var tcs = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var th = new Thread(() =>
+            {
+                string? r = null;
+                try { GetCursorPos(out Pt pt); r = FolderAt(pt, false); }
+                catch (Exception ex) { SessionLog.Write("TRASCINAMENTO cartella sotto il puntatore non riconosciuta: " + ex.Message); }
+                tcs.TrySetResult(r);
+            }) { IsBackground = true, Name = "DropPlace" };
+            th.SetApartmentState(ApartmentState.STA);
+            th.Start();
+            return tcs.Task;
+        }
+
+        private static string? FolderAt(Pt pt, bool skipSelf)
+        {
             IntPtr hit = WindowFromPoint(pt);
             if (hit == IntPtr.Zero) return null;
             IntPtr root = GetAncestor(hit, 2 /* GA_ROOT */);
             GetWindowThreadProcessId(root, out uint pid);
-            if (pid == (uint)Environment.ProcessId) return null;          // lasciato di nuovo sul visore
+            if (skipSelf && pid == (uint)Environment.ProcessId) return null;          // lasciato di nuovo sul visore
             string rc = Class(root);
             if (rc == "Progman" || rc == "WorkerW")
             {
                 string desk = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-                SessionLog.Write($"TRASCINAMENTO lasciato sulla Scrivania ({pt.X},{pt.Y})");
-                return Directory.Exists(desk) ? desk : null;
+                if (!Directory.Exists(desk)) return null;
+                // (miglioria di Claude) lasciato sopra l'icona di una cartella: dentro quella cartella
+                string? sub = FolderItemAt(pt, desk, Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory));
+                SessionLog.Write(sub != null ? $"TRASCINAMENTO lasciato sulla cartella {sub} della Scrivania" : $"TRASCINAMENTO lasciato sulla Scrivania ({pt.X},{pt.Y})");
+                return sub ?? desk;
             }
             if (rc != "CabinetWClass" && rc != "ExploreWClass")
             {
@@ -95,9 +124,73 @@ namespace IpDeskCtrl.UI
             for (IntPtr h = hit; h != IntPtr.Zero && h != root; h = GetParent(h))
                 if (Class(h) == "ShellTabWindowClass") { tab = h; break; }
             string? path = ExplorerFolder(root, tab);
+            // (miglioria di Claude) lasciato sopra una cartella dell'elenco: dentro quella cartella
+            string? inner = path != null ? FolderItemAt(pt, path) : null;
+            if (inner != null) { SessionLog.Write($"TRASCINAMENTO lasciato sulla cartella {inner}"); return inner; }
             SessionLog.Write(path != null ? $"TRASCINAMENTO lasciato nella cartella {path}"
                 : "TRASCINAMENTO lasciato in Esplora file, ma la cartella non è una cartella del disco: i file restano in Scaricati e negli appunti");
             return path;
+        }
+
+        /// <summary>
+        /// (miglioria di Claude) L'elemento dell'elenco sotto il puntatore (Esplora file o Scrivania), letto con
+        /// l'accessibilità di Windows: se è una cartella dentro <paramref name="bases"/> ne dà il percorso.
+        /// Si risale al massimo di tre livelli (in «Dettagli» il punto può cadere su una colonna della riga).
+        /// </summary>
+        private static string? FolderItemAt(Pt pt, params string[] bases)
+        {
+            try
+            {
+                if (AccessibleObjectFromPoint(pt, out object acc, out object child) != 0 || acc == null) return null;
+                object cur = acc, id = child ?? 0;
+                for (int level = 0; level < 4; level++)
+                {
+                    int role = 0;
+                    try { role = Convert.ToInt32(cur.GetType().InvokeMember("accRole", BindingFlags.GetProperty, null, cur, new[] { id })); } catch { }
+                    if (role == 34 /* ROLE_SYSTEM_LISTITEM */)
+                    {
+                        string? name = null;
+                        try { name = cur.GetType().InvokeMember("accName", BindingFlags.GetProperty, null, cur, new[] { id }) as string; } catch { }
+                        if (string.IsNullOrWhiteSpace(name) || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) return null;
+                        foreach (string b in bases)
+                        {
+                            if (string.IsNullOrEmpty(b)) continue;
+                            string p = Path.Combine(b, name);
+                            if (Directory.Exists(p)) return p;
+                        }
+                        return null;   // un file o una voce speciale: vale la cartella che lo contiene
+                    }
+                    // un livello sopra: prima l'oggetto stesso (se il punto era un suo figlio semplice), poi il genitore
+                    if (id is int i && i != 0) { id = 0; continue; }
+                    object? parent = null;
+                    try { parent = cur.GetType().InvokeMember("accParent", BindingFlags.GetProperty, null, cur, null); } catch { }
+                    if (parent == null) return null;
+                    cur = parent; id = 0;
+                }
+            }
+            catch { }
+            return null;
+        }
+
+        /// <summary>(miglioria di Claude) Copia gli elementi ricevuti in una cartella, senza sovrascrivere.</summary>
+        public static List<string> CopyInto(IEnumerable<string> items, string folder)
+        {
+            var done = new List<string>();
+            foreach (string src in items)
+            {
+                try
+                {
+                    string name = Path.GetFileName(src.TrimEnd('\\', '/'));
+                    bool dir = Directory.Exists(src);
+                    string stem = dir ? name : Path.GetFileNameWithoutExtension(name), ext = dir ? "" : Path.GetExtension(name);
+                    string dst = Path.Combine(folder, name);
+                    for (int k = 2; File.Exists(dst) || Directory.Exists(dst); k++) dst = Path.Combine(folder, $"{stem} ({k}){ext}");
+                    if (dir) CopyDir(src, dst); else File.Copy(src, dst);
+                    done.Add(dst);
+                }
+                catch (Exception ex) { SessionLog.Write($"TRASCINAMENTO {Path.GetFileName(src)} non copiato in {folder}: {ex.Message}"); }
+            }
+            return done;
         }
 
         private static object? Get(object o, string name) =>

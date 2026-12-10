@@ -37,6 +37,10 @@ namespace IpDeskCtrl.Core
         public event Action<string, string>? ChatReceived;   // numero, testo
         public event Action<DrawEvent>? DrawReceived;
         public event Action<string, int, int>? DropCatchRequested;   // id, x, y
+        public event Action<string>? DropFolderRequested;            // (miglioria di Claude) id: quale cartella c'è sotto il puntatore?
+
+        public void SendDropFolder(string id, string? folder) =>
+            Write($"DROPFOLDERIS {id} " + (string.IsNullOrEmpty(folder) ? "-" : Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(folder))));
 
         public void SendDropped(string id, System.Collections.Generic.List<string> paths) =>
             Write($"DROPPED {id} " + (paths.Count == 0 ? "-" : Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(string.Join("\n", paths)))));
@@ -164,6 +168,9 @@ namespace IpDeskCtrl.Core
                             break;
                         case "REC" when p.Length >= 3:
                             RecordingChanged?.Invoke(p[1], p[2].StartsWith('1'));
+                            break;
+                        case "DROPFOLDER" when p.Length >= 2:
+                            DropFolderRequested?.Invoke(p[1].Trim());
                             break;
                         case "DROPCATCH" when p.Length >= 3:
                         {
