@@ -134,6 +134,9 @@ Nella cartella dei dati (Impostazioni › Apri cartella dati): `sessioni.log`, u
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+### 0.6.3 — 10 dicembre 2026
+- **Trascinamento dentro una cartella (Windows)**: i file lasciati sopra l'icona di una cartella, in Esplora file o sulla Scrivania, finiscono dentro quella cartella, in tutti e due i versi; lasciati nello spazio vuoto di Esplora file vanno nella cartella aperta, lasciati su un altro programma si incollano lì come prima.
+
 ### 0.6.2 — 6 dicembre 2026
 - **Riquadro «Questo PC è comandato da…»**: si trascina dove si vuole tenendo premuto il tasto sinistro, il pulsante «–» lo riduce a una riga («+» lo riapre); posizione e riduzione restano per i collegamenti successivi.
 
