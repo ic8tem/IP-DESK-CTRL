@@ -277,12 +277,29 @@ namespace IpDeskCtrl.Net.Udp
                     L($"previsione porta: provo 32 porte da {list[0].Port + step} con passo {step}");
                 }
             }
+            // (miglioria di Claude) NAT simmetrico dall'altra parte (tipico dei telefoni sulla rete mobile, CGNAT):
+            // la porta che quel NAT apre verso di noi di solito è vicina a quelle viste dai server STUN ma non prevedibile
+            // con un passo fisso. Si bussa a tutte le porte ±512 attorno all'ultima vista, 48 per volta a giro: basta che
+            // un colpo cada sulla porta giusta perché il nostro NAT lasci passare le risposte.
+            var spray = new List<IPEndPoint>();
+            if (remoteDelta != 0 && list.Count > 0 && list[0].Address.AddressFamily == AddressFamily.InterNetwork)
+            {
+                int b0 = list[0].Port;
+                for (int d = 1; d <= 512; d++)
+                {
+                    if (b0 + d < 65536) spray.Add(new IPEndPoint(list[0].Address, b0 + d));
+                    if (b0 - d > 1023) spray.Add(new IPEndPoint(list[0].Address, b0 - d));
+                }
+                L($"porte vicine: busso anche a {spray.Count} porte attorno a {b0}");
+            }
+            int next = 0;
             var sw = System.Diagnostics.Stopwatch.StartNew();
             while (Remote == null && sw.Elapsed < timeout && !ct.IsCancellationRequested)
             {
                 IPEndPoint[] eps;
                 lock (_lock) eps = _candidates.ToArray();
                 foreach (var ep in eps) Send(Punch, _id, ep);
+                for (int k = 0; k < 48 && spray.Count > 0; k++, next = (next + 1) % spray.Count) Send(Punch, _id, spray[next]);
                 try { await Task.Delay(50, ct); } catch { break; }
             }
             if (Remote != null) { L($"perforazione riuscita in {sw.Elapsed.TotalSeconds:F2} s"); return true; }
