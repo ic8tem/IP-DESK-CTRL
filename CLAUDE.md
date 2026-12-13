@@ -36,13 +36,9 @@ Autore: Costantino Cerrotta IC8TEM. Rispondere sempre in **italiano**.
 - **Monitor virtuali** (0.6.0): da provare sul mini PC di IW2DNI (numero 630 705 7520), che ha già 3 monitor virtuali di un driver esterno.
 - **winget**: richiesta aperta microsoft/winget-pkgs #494888 (serve la firma del CLA da parte dell'autore).
 - **Flathub**: NON aprire richieste con l'IA (regola di Flathub, AGENTS.md del loro repository). Fork `ic8tem/flathub`, ramo `io.github.ic8tem.IP-DESK-CTRL`, pronto ma senza richiesta.
+- «Schermo nero» dopo il collegamento dal telefono in rete mobile verso 727 747 6528: serve il registro completo da «SESSIONE» in poi. Router di casa (192.168.68.x, TP-Link Deco?) senza UPnP: consigliato attivarlo.
+- Pulsante Start sui monitor virtuali (0.6.4: puntatore corretto con SetCursorPos): da confermare con una prova reale.
 - Drag & drop verso il proprio PC (0.5.41): da confermare con una prova reale; nel registro le righe «TRASCINAMENTO lasciato…».
 
-## Pronti per la 0.6.4 (sul ramo `lavoro`, compilati, NON pubblicati: aspettare il «sì» dell'autore)
-- Perforazione UDP con NAT simmetrico dall'altra parte (telefono su rete mobile/CGNAT): oltre alle 32 porte previste si bussa
-  anche alle 1024 porte vicine a quella vista dallo STUN, 48 per giro (`UdpLink.PunchAsync`). Prova riuscita: run 48867929391.
-- Da capire: «schermo nero» dopo il collegamento dal telefono in rete mobile verso 727 747 6528 (serve il registro completo
-  da «SESSIONE» in poi). Il router di casa (192.168.68.x, probabilmente TP-Link Deco) non fa UPnP: consigliato attivarlo.
-
 ## Già presenti (non rifarli)
-Lavagna sullo schermo (`DrawOverlay.cs`), registrazione MP4, chat, barra dei tasti speciali su Android, comando del telefono Android (Accessibilità), ricollegamento automatico, registro «Accessi a questo PC» (`AccessLog.cs`, 0.5.43); nella 0.6.0: monitor virtuali + finestre ⧉, stampa remota (`Printing.cs`), avvisi sul telefono (`WatchCheck.cs`, `WatchJob.cs`), ripresa dei file, immagini negli appunti.
+Lavagna sullo schermo (`DrawOverlay.cs`), registrazione MP4, chat, barra dei tasti speciali su Android, comando del telefono Android (Accessibilità), ricollegamento automatico, registro «Accessi a questo PC» (`AccessLog.cs`, 0.5.43); nella 0.6.0: monitor virtuali + finestre ⧉, stampa remota (`Printing.cs`), avvisi sul telefono (`WatchCheck.cs`, `WatchJob.cs`), ripresa dei file, immagini negli appunti; nella 0.6.4: «Sposta un programma su un nuovo monitor virtuale» (`WinWindows.cs`, messaggi 0xA5–0xA7, cap `vddmove`).
