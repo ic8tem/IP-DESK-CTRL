@@ -800,5 +800,13 @@
  "Comandato da {0}": "ควบคุมโดย {0}",
  "Allarga": "ขยาย",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "ลากไปที่ใดก็ได้โดยกดปุ่มซ้ายค้างไว้",
- "{0} copiati sul PC remoto nella cartella {1}.": "คัดลอก {0} ไปยังโฟลเดอร์ {1} บนพีซีระยะไกลแล้ว"
+ "{0} copiati sul PC remoto nella cartella {1}.": "คัดลอก {0} ไปยังโฟลเดอร์ {1} บนพีซีระยะไกลแล้ว",
+ "Su questo PC i monitor virtuali non sono disponibili.": "พีซีเครื่องนี้ไม่มีจอเสมือน",
+ "Ci sono già {0} monitor virtuali, il massimo.": "มีจอเสมือนแล้ว {0} จอ ซึ่งเป็นจำนวนสูงสุด",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "จอเสมือนใหม่ไม่ปรากฏทันเวลา: หน้าต่างอยู่ที่เดิม",
+ "Programma spostato sul nuovo monitor virtuale.": "ย้ายโปรแกรมไปยังจอเสมือนใหม่แล้ว",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "เพิ่มจอเสมือนแล้วแต่หน้าต่างไม่ได้ย้าย: ลากไปยังจอใหม่เอง",
+ "Sposta un programma su un nuovo monitor virtuale…": "ย้ายโปรแกรมไปยังจอเสมือนใหม่…",
+ "Nessun programma aperto sul PC remoto": "ไม่มีโปรแกรมเปิดอยู่บนพีซีระยะไกล",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "กำลังสร้างจอเสมือนและย้ายโปรแกรมไปที่นั่น: หน้าจอของพีซีระยะไกลจะจัดเรียงใหม่สักครู่…"
 }

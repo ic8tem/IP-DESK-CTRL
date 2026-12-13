@@ -800,5 +800,13 @@
  "Comandato da {0}": "Contrôlé par {0}",
  "Allarga": "Agrandir",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Faites-le glisser où vous voulez en maintenant le bouton gauche",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} copiés sur le PC distant dans le dossier {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} copiés sur le PC distant dans le dossier {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Les écrans virtuels ne sont pas disponibles sur ce PC.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Il y a déjà {0} écrans virtuels, le maximum.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Le nouvel écran virtuel n'est pas apparu à temps : la fenêtre reste où elle est.",
+ "Programma spostato sul nuovo monitor virtuale.": "Programme déplacé sur le nouvel écran virtuel.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Écran virtuel ajouté, mais la fenêtre n'a pas bougé : faites-la glisser vous-même sur le nouvel écran.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Déplacer un programme sur un nouvel écran virtuel…",
+ "Nessun programma aperto sul PC remoto": "Aucun programme ouvert sur le PC distant",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Je crée un écran virtuel et j'y déplace le programme : l'écran du PC distant se réorganise quelques secondes…"
 }

@@ -3,6 +3,11 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.6.4 — 13 dicembre 2026
+- **Sposta un programma su un nuovo monitor virtuale** (Windows x64): dal menu Tasti si sceglie un programma aperto sul PC remoto; IP-DESK-CTRL crea un monitor virtuale, ci porta la finestra a tutto schermo e lo apre in una nuova finestra del visore.
+- **Monitor virtuali**: il puntatore arriva nel punto esatto anche sui monitor virtuali e con scale diverse tra i monitor (barra delle applicazioni e pulsante Start).
+- **Collegamento dal telefono in rete mobile**: se dall'altra parte c'è un NAT simmetrico (CGNAT degli operatori), la perforazione UDP prova anche le 1024 porte vicine a quella prevista.
+
 ## 0.6.3 — 10 dicembre 2026
 - **Trascinamento dentro una cartella (Windows)**: i file lasciati sopra l'icona di una cartella, in Esplora file o sulla Scrivania, finiscono dentro quella cartella, in tutti e due i versi; lasciati nello spazio vuoto di Esplora file vanno nella cartella aperta, lasciati su un altro programma si incollano lì come prima.
 

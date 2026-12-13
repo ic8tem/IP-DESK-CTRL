@@ -800,5 +800,13 @@
  "Comandato da {0}": "{0} द्वारा नियंत्रित",
  "Allarga": "बड़ा करें",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "बायाँ बटन दबाए रखकर जहाँ चाहें खींचें",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} रिमोट पीसी पर फ़ोल्डर {1} में कॉपी किए गए।"
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} रिमोट पीसी पर फ़ोल्डर {1} में कॉपी किए गए।",
+ "Su questo PC i monitor virtuali non sono disponibili.": "इस पीसी पर वर्चुअल मॉनिटर उपलब्ध नहीं हैं।",
+ "Ci sono già {0} monitor virtuali, il massimo.": "पहले से {0} वर्चुअल मॉनिटर हैं, यही अधिकतम है।",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "नया वर्चुअल मॉनिटर समय पर नहीं दिखा: विंडो वहीं रहेगी।",
+ "Programma spostato sul nuovo monitor virtuale.": "प्रोग्राम नए वर्चुअल मॉनिटर पर ले जाया गया।",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "वर्चुअल मॉनिटर जोड़ा गया, पर विंडो नहीं हिली: उसे खुद नए मॉनिटर पर खींचें।",
+ "Sposta un programma su un nuovo monitor virtuale…": "किसी प्रोग्राम को नए वर्चुअल मॉनिटर पर ले जाएँ…",
+ "Nessun programma aperto sul PC remoto": "रिमोट पीसी पर कोई प्रोग्राम खुला नहीं",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "वर्चुअल मॉनिटर बनाकर प्रोग्राम वहाँ ले जा रहा हूँ: रिमोट पीसी की स्क्रीन कुछ सेकंड के लिए फिर से व्यवस्थित होगी…"
 }

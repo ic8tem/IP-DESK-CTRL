@@ -800,5 +800,13 @@
  "Comandato da {0}": "Styrs av {0}",
  "Allarga": "Förstora",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Dra den vart du vill med vänster knapp nedtryckt",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} kopierade till fjärrdatorn i mappen {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} kopierade till fjärrdatorn i mappen {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Virtuella skärmar finns inte på den här datorn.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Det finns redan {0} virtuella skärmar, max.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Den nya virtuella skärmen dök inte upp i tid: fönstret stannar där det är.",
+ "Programma spostato sul nuovo monitor virtuale.": "Programmet flyttat till den nya virtuella skärmen.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtuell skärm tillagd, men fönstret flyttades inte: dra det själv till den nya skärmen.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Flytta ett program till en ny virtuell skärm…",
+ "Nessun programma aperto sul PC remoto": "Inget program öppet på fjärrdatorn",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Skapar en virtuell skärm och flyttar dit programmet: fjärrdatorns skärm ordnas om några sekunder…"
 }

@@ -800,5 +800,13 @@
  "Comandato da {0}": "Kinokontrol ni {0}",
  "Allarga": "Palakihin",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "I-drag kahit saan habang pinipindot ang kaliwang button",
- "{0} copiati sul PC remoto nella cartella {1}.": "Nakopya ang {0} sa remote PC sa folder na {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "Nakopya ang {0} sa remote PC sa folder na {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Walang virtual monitor sa PC na ito.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Mayroon nang {0} virtual monitor, ang pinakamarami.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Hindi lumabas sa oras ang bagong virtual monitor: mananatili ang window kung nasaan ito.",
+ "Programma spostato sul nuovo monitor virtuale.": "Nailipat ang programa sa bagong virtual monitor.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Naidagdag ang virtual monitor pero hindi lumipat ang window: ikaw na ang mag-drag nito sa bagong monitor.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Ilipat ang isang programa sa bagong virtual monitor…",
+ "Nessun programma aperto sul PC remoto": "Walang bukas na programa sa remote PC",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Gumagawa ng virtual monitor at inililipat doon ang programa: aayusin muli ang screen ng remote PC nang ilang segundo…"
 }

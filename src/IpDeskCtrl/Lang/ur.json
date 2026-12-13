@@ -800,5 +800,13 @@
  "Comandato da {0}": "{0} کے کنٹرول میں",
  "Allarga": "بڑا کریں",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "بایاں بٹن دبائے رکھ کر جہاں چاہیں گھسیٹیں",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} ریموٹ پی سی پر فولڈر {1} میں کاپی ہو گئے۔"
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} ریموٹ پی سی پر فولڈر {1} میں کاپی ہو گئے۔",
+ "Su questo PC i monitor virtuali non sono disponibili.": "اس پی سی پر ورچوئل مانیٹر دستیاب نہیں۔",
+ "Ci sono già {0} monitor virtuali, il massimo.": "پہلے ہی {0} ورچوئل مانیٹر ہیں، یہی زیادہ سے زیادہ ہے۔",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "نیا ورچوئل مانیٹر وقت پر ظاہر نہیں ہوا: ونڈو وہیں رہے گی۔",
+ "Programma spostato sul nuovo monitor virtuale.": "پروگرام نئے ورچوئل مانیٹر پر منتقل ہو گیا۔",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "ورچوئل مانیٹر شامل ہو گیا مگر ونڈو منتقل نہیں ہوئی: اسے خود نئے مانیٹر پر گھسیٹیں۔",
+ "Sposta un programma su un nuovo monitor virtuale…": "کسی پروگرام کو نئے ورچوئل مانیٹر پر منتقل کریں…",
+ "Nessun programma aperto sul PC remoto": "ریموٹ پی سی پر کوئی پروگرام کھلا نہیں",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "ورچوئل مانیٹر بنا کر پروگرام وہاں منتقل کر رہا ہوں: ریموٹ پی سی کی اسکرین چند سیکنڈ کے لیے ترتیب بدلے گی…"
 }

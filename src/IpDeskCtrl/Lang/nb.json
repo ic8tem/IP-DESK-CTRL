@@ -800,5 +800,13 @@
  "Comandato da {0}": "Styres av {0}",
  "Allarga": "Utvid",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Dra den dit du vil mens du holder venstre knapp",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} kopiert til den eksterne PC-en i mappen {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} kopiert til den eksterne PC-en i mappen {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Virtuelle skjermer er ikke tilgjengelige på denne PC-en.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Det finnes allerede {0} virtuelle skjermer, maksimum.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Den nye virtuelle skjermen dukket ikke opp i tide: vinduet blir der det er.",
+ "Programma spostato sul nuovo monitor virtuale.": "Programmet flyttet til den nye virtuelle skjermen.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtuell skjerm lagt til, men vinduet ble ikke flyttet: dra det selv til den nye skjermen.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Flytt et program til en ny virtuell skjerm…",
+ "Nessun programma aperto sul PC remoto": "Ingen programmer åpne på den eksterne PC-en",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Lager en virtuell skjerm og flytter programmet dit: skjermen på den eksterne PC-en ordnes om noen sekunder…"
 }

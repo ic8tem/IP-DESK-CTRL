@@ -800,5 +800,13 @@
  "Comandato da {0}": "Dikendalikan oleh {0}",
  "Allarga": "Perbesar",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Seret ke mana saja sambil menahan tombol kiri",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} disalin ke PC jarak jauh di folder {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} disalin ke PC jarak jauh di folder {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Monitor virtual tidak tersedia di PC ini.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Sudah ada {0} monitor virtual, jumlah maksimum.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Monitor virtual baru tidak muncul tepat waktu: jendela tetap di tempatnya.",
+ "Programma spostato sul nuovo monitor virtuale.": "Program dipindahkan ke monitor virtual baru.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Monitor virtual ditambahkan, tetapi jendela tidak berpindah: seret sendiri ke monitor baru.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Pindahkan program ke monitor virtual baru…",
+ "Nessun programma aperto sul PC remoto": "Tidak ada program terbuka di PC jarak jauh",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Membuat monitor virtual dan memindahkan program ke sana: layar PC jarak jauh menata ulang selama beberapa detik…"
 }

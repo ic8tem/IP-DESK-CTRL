@@ -800,5 +800,13 @@
  "Comandato da {0}": "Керує {0}",
  "Allarga": "Розгорнути",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Перетягніть куди завгодно, утримуючи ліву кнопку",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} скопійовано на віддалений ПК у папку {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} скопійовано на віддалений ПК у папку {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Віртуальні монітори на цьому ПК недоступні.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Віртуальних моніторів уже {0}, це максимум.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Новий віртуальний монітор не з'явився вчасно: вікно залишається на місці.",
+ "Programma spostato sul nuovo monitor virtuale.": "Програму перенесено на новий віртуальний монітор.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Віртуальний монітор додано, але вікно не перемістилося: перетягніть його самі на новий монітор.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Перенести програму на новий віртуальний монітор…",
+ "Nessun programma aperto sul PC remoto": "На віддаленому ПК немає відкритих програм",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Створюю віртуальний монітор і переношу туди програму: екран віддаленого ПК кілька секунд перебудовується…"
 }

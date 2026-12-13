@@ -800,5 +800,13 @@
  "Comandato da {0}": "Valdo {0}",
  "Allarga": "Išplėsti",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Tempk kur nori laikydamas kairįjį mygtuką",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} nukopijuota į nuotolinį kompiuterį, aplanką {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} nukopijuota į nuotolinį kompiuterį, aplanką {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Virtualūs monitoriai šiame kompiuteryje negalimi.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Jau yra {0} virtualūs monitoriai – daugiausia.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Naujas virtualus monitorius laiku neatsirado: langas lieka vietoje.",
+ "Programma spostato sul nuovo monitor virtuale.": "Programa perkelta į naują virtualų monitorių.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtualus monitorius pridėtas, bet langas nepasislinko: nutempk jį pats į naują monitorių.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Perkelti programą į naują virtualų monitorių…",
+ "Nessun programma aperto sul PC remoto": "Nuotoliniame kompiuteryje nėra atvirų programų",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Kuriu virtualų monitorių ir perkeliu ten programą: nuotolinio kompiuterio ekranas kelias sekundes persitvarko…"
 }

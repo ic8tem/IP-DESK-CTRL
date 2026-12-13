@@ -800,5 +800,13 @@
  "Comandato da {0}": "Controlled by {0}",
  "Allarga": "Expand",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Drag it wherever you like holding the left button",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} copied to the remote PC into the folder {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} copied to the remote PC into the folder {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Virtual monitors are not available on this PC.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "There are already {0} virtual monitors, the maximum.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "The new virtual monitor did not appear in time: the window stays where it is.",
+ "Programma spostato sul nuovo monitor virtuale.": "Program moved to the new virtual monitor.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtual monitor added, but the window did not move: drag it to the new monitor yourself.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Move a program to a new virtual monitor…",
+ "Nessun programma aperto sul PC remoto": "No program open on the remote PC",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Creating a virtual monitor and moving the program there: the remote PC's screen rearranges for a few seconds…"
 }

@@ -800,5 +800,13 @@
  "Comandato da {0}": "Sterowany przez {0}",
  "Allarga": "Powiększ",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Przeciągnij go, gdzie chcesz, trzymając lewy przycisk",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} skopiowano na zdalny komputer do folderu {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} skopiowano na zdalny komputer do folderu {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Monitory wirtualne nie są dostępne na tym komputerze.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Jest już {0} monitorów wirtualnych, maksimum.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Nowy monitor wirtualny nie pojawił się na czas: okno zostaje na miejscu.",
+ "Programma spostato sul nuovo monitor virtuale.": "Program przeniesiony na nowy monitor wirtualny.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Monitor wirtualny dodany, ale okno się nie przesunęło: przeciągnij je sam na nowy monitor.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Przenieś program na nowy monitor wirtualny…",
+ "Nessun programma aperto sul PC remoto": "Brak otwartych programów na zdalnym komputerze",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Tworzę monitor wirtualny i przenoszę tam program: ekran zdalnego komputera przez kilka sekund się przestawia…"
 }

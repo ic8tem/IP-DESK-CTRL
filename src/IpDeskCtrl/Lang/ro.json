@@ -800,5 +800,13 @@
  "Comandato da {0}": "Controlat de {0}",
  "Allarga": "Mărește",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Trage-l unde vrei ținând apăsat butonul stâng",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} copiate pe PC-ul la distanță în dosarul {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} copiate pe PC-ul la distanță în dosarul {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Monitoarele virtuale nu sunt disponibile pe acest PC.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Există deja {0} monitoare virtuale, maximul.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Noul monitor virtual nu a apărut la timp: fereastra rămâne unde este.",
+ "Programma spostato sul nuovo monitor virtuale.": "Program mutat pe noul monitor virtual.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Monitor virtual adăugat, dar fereastra nu s-a mutat: trage-o tu pe noul monitor.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Mută un program pe un monitor virtual nou…",
+ "Nessun programma aperto sul PC remoto": "Niciun program deschis pe PC-ul la distanță",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Creez un monitor virtual și mut programul acolo: ecranul PC-ului la distanță se rearanjează câteva secunde…"
 }

@@ -800,5 +800,13 @@
  "Comandato da {0}": "{0} が操作中",
  "Allarga": "拡大",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "左ボタンを押したまま好きな場所へドラッグできます",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} をリモートPCのフォルダー {1} にコピーしました。"
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} をリモートPCのフォルダー {1} にコピーしました。",
+ "Su questo PC i monitor virtuali non sono disponibili.": "このPCでは仮想モニターを使えません。",
+ "Ci sono già {0} monitor virtuali, il massimo.": "仮想モニターはすでに {0} 台で、上限です。",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "新しい仮想モニターが時間内に現れませんでした：ウィンドウはそのままです。",
+ "Programma spostato sul nuovo monitor virtuale.": "プログラムを新しい仮想モニターに移しました。",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "仮想モニターを追加しましたが、ウィンドウは移動しませんでした：新しいモニターへご自分でドラッグしてください。",
+ "Sposta un programma su un nuovo monitor virtuale…": "プログラムを新しい仮想モニターに移す…",
+ "Nessun programma aperto sul PC remoto": "リモートPCで開いているプログラムはありません",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "仮想モニターを作成してプログラムを移しています：リモートPCの画面が数秒間並べ替わります…"
 }

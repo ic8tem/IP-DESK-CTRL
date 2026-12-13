@@ -72,6 +72,27 @@ namespace IpDeskCtrl.UI
         private bool _startMonitorDone;
         /// <summary>Chiesta un'altra finestra per il monitor indicato dello stesso PC.</summary>
         public event Action<int>? ExtraWindowRequested;
+        private Control? _windowsMenuAt;   // (miglioria di Claude) dove mostrare l'elenco dei programmi del PC remoto
+
+        private void ShowRemoteWindows(List<(long Handle, string Title, string App)> list)
+        {
+            var at = _windowsMenuAt ?? this;
+            var fl = new MenuFlyout();
+            if (list.Count == 0) fl.Items.Add(new MenuItem { Header = L.T("Nessun programma aperto sul PC remoto"), IsEnabled = false });
+            foreach (var w in list.Take(40))
+            {
+                long h = w.Handle;
+                string title = w.Title.Length > 70 ? w.Title[..67] + "…" : w.Title;
+                var mi = new MenuItem { Header = w.App.Length > 0 ? $"{title}  ({w.App})" : title };
+                mi.Click += (_, _) =>
+                {
+                    _session?.MoveWindowToVirtual(h);
+                    ShowNote(L.T("Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…"));
+                };
+                fl.Items.Add(mi);
+            }
+            fl.ShowAt(at);
+        }
         /// <summary>Finestra in più per un altro monitor: niente audio, che c'è già nella prima.</summary>
         public bool IsExtraWindow => StartMonitor != int.MinValue;
         private readonly ComboBox _quality = new() { MinWidth = 120 };
@@ -410,6 +431,15 @@ namespace IpDeskCtrl.UI
             };
             menu.Items.Add(vAdd);
             menu.Items.Add(vDel);
+            // (miglioria di Claude) un programma del PC remoto su un monitor virtuale nuovo, aperto in una nuova finestra
+            var vMove = new MenuItem { Header = L.T("Sposta un programma su un nuovo monitor virtuale…") };
+            vMove.Click += (_, _) => { _session?.RequestWindows(); _windowsMenuAt = keys; };
+            menu.Opening += (_, _) =>
+            {
+                var s = _session;
+                vMove.IsVisible = s != null && s.VirtualCount >= 0 && s.VirtualCount < 8 && s.InputAllowed && s.PeerHas("vddmove");
+            };
+            menu.Items.Add(vMove);
             var panelItem = new MenuItem { Header = L.T("Pannello scorciatoie") };
             panelItem.Click += (_, _) => OpenPanel(false);
             menu.Items.Add(panelItem);
@@ -1698,6 +1728,8 @@ namespace IpDeskCtrl.UI
                              (onClip ? (Platform.IsMobile ? "." : L.T(": sono negli appunti, incollali con Ctrl+V dove vuoi.")) : "."), true);
                 });
                 s.TunnelMessage += m => Dispatcher.UIThread.Post(() => ShowNote(m));
+                s.WindowsListed += l => Dispatcher.UIThread.Post(() => ShowRemoteWindows(l));
+                s.OpenMonitorRequested += i => Dispatcher.UIThread.Post(() => { if (!IsExtraWindow) ExtraWindowRequested?.Invoke(i); });
                 s.PrintArrived += (pdf, err) => Dispatcher.UIThread.Post(() =>
                     ShowNote(err.Length == 0 ? L.F("Stampa dal PC remoto mandata alla stampante di qua ({0}).", System.IO.Path.GetFileName(pdf))
                                              : L.F("Stampa dal PC remoto non stampata ({0}): il PDF è in {1}", err, System.IO.Path.GetDirectoryName(pdf) ?? ""), true,
