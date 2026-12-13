@@ -800,5 +800,13 @@
  "Comandato da {0}": "{0} নিয়ন্ত্রণ করছে",
  "Allarga": "বড় করুন",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "বাম বোতাম চেপে ধরে যেখানে খুশি টেনে নিন",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} দূরবর্তী পিসির {1} ফোল্ডারে কপি হয়েছে।"
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} দূরবর্তী পিসির {1} ফোল্ডারে কপি হয়েছে।",
+ "Su questo PC i monitor virtuali non sono disponibili.": "এই পিসিতে ভার্চুয়াল মনিটর উপলব্ধ নয়।",
+ "Ci sono già {0} monitor virtuali, il massimo.": "ইতিমধ্যে {0}টি ভার্চুয়াল মনিটর আছে, এটাই সর্বোচ্চ।",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "নতুন ভার্চুয়াল মনিটর সময়মতো দেখা যায়নি: উইন্ডো যেখানে আছে সেখানেই থাকবে।",
+ "Programma spostato sul nuovo monitor virtuale.": "প্রোগ্রাম নতুন ভার্চুয়াল মনিটরে সরানো হয়েছে।",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "ভার্চুয়াল মনিটর যোগ হয়েছে, কিন্তু উইন্ডো সরেনি: নিজে টেনে নতুন মনিটরে নিন।",
+ "Sposta un programma su un nuovo monitor virtuale…": "একটি প্রোগ্রাম নতুন ভার্চুয়াল মনিটরে সরান…",
+ "Nessun programma aperto sul PC remoto": "দূরবর্তী পিসিতে কোনো প্রোগ্রাম খোলা নেই",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "ভার্চুয়াল মনিটর তৈরি করে প্রোগ্রাম সেখানে সরাচ্ছি: দূরবর্তী পিসির স্ক্রিন কয়েক সেকেন্ড নতুন করে সাজবে…"
 }

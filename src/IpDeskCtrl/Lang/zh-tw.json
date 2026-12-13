@@ -800,5 +800,13 @@
  "Comandato da {0}": "由 {0} 控制",
  "Allarga": "展開",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "按住左鍵可拖到任意位置",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} 已複製到遠端電腦的資料夾 {1}。"
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} 已複製到遠端電腦的資料夾 {1}。",
+ "Su questo PC i monitor virtuali non sono disponibili.": "此電腦上沒有虛擬顯示器。",
+ "Ci sono già {0} monitor virtuali, il massimo.": "已有 {0} 個虛擬顯示器，已達上限。",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "新的虛擬顯示器沒有及時出現：視窗保持原位。",
+ "Programma spostato sul nuovo monitor virtuale.": "程式已移到新的虛擬顯示器。",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "已新增虛擬顯示器，但視窗沒有移動：請自己把它拖到新顯示器上。",
+ "Sposta un programma su un nuovo monitor virtuale…": "把一個程式移到新的虛擬顯示器…",
+ "Nessun programma aperto sul PC remoto": "遠端電腦上沒有開啟的程式",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "正在建立虛擬顯示器並把程式移過去：遠端電腦的螢幕會重新排列幾秒鐘…"
 }

@@ -171,6 +171,18 @@ namespace IpDeskCtrl.Core
                     else Send(new MsgWriter(Msg.AuthResponse).I32(0).Build());
                     break;
                 }
+                case Msg.WindowList:
+                {
+                    // (miglioria di Claude) finestre aperte sul PC remoto
+                    int n = Math.Clamp(r.I32(), 0, 500);
+                    var list = new List<(long Handle, string Title, string App)>();
+                    for (int i = 0; i < n; i++) list.Add((r.I64(), r.Str(), r.Str()));
+                    WindowsListed?.Invoke(list);
+                    break;
+                }
+                case Msg.OpenMonitor:
+                    OpenMonitorRequested?.Invoke(r.I32());
+                    break;
                 case Msg.VirtualDisplays:
                     VirtualCount = r.I32();
                     MonitorsChanged?.Invoke();
@@ -278,6 +290,11 @@ namespace IpDeskCtrl.Core
         public void SelectMonitor(int index) => Send(new MsgWriter(Msg.SelectMonitor).I32(index).Build());
         /// <summary>Monitor virtuali del PC remoto (-1 = driver assente o PC che non lo dice).</summary>
         public int VirtualCount { get; private set; } = -1;
+        // (miglioria di Claude) «Sposta un programma su un nuovo monitor virtuale»
+        public event Action<List<(long Handle, string Title, string App)>>? WindowsListed;
+        public event Action<int>? OpenMonitorRequested;
+        public void RequestWindows() => Send(new MsgWriter(Msg.WindowList).Build());
+        public void MoveWindowToVirtual(long handle) => Send(new MsgWriter(Msg.WindowToVirtual).I64(handle).Build());
         public void SetVirtualCount(int n) => Send(new MsgWriter(Msg.VirtualDisplays).I32(n).Build());
 
         // ------------------------------------------------------------------ 0.5: funzioni annunciate dall'altro PC

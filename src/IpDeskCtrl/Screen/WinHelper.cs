@@ -36,7 +36,7 @@ namespace IpDeskCtrl.Screen
         // comandi della pipe del supporto: [u8 comando][i32 lunghezza][dati] → risposta [u8 esito][i32 lunghezza][dati]
         public const byte CmdMonitors = 1, CmdCapture = 2, CmdCursor = 3,
                           CmdMove = 10, CmdButton = 11, CmdWheel = 12, CmdKey = 13, CmdText = 14,
-                          CmdClipGet = 20, CmdClipSet = 21, CmdClipFiles = 22, CmdClipSetFiles = 23, CmdUserFolder = 24, CmdFitDisplay = 25, CmdClipSeq = 26, CmdClipImgGet = 27, CmdClipImgSet = 28, CmdBye = 99;
+                          CmdClipGet = 20, CmdClipSet = 21, CmdClipFiles = 22, CmdClipSetFiles = 23, CmdUserFolder = 24, CmdFitDisplay = 25, CmdClipSeq = 26, CmdClipImgGet = 27, CmdClipImgSet = 28, CmdWindows = 29, CmdMoveWindow = 30, CmdBye = 99;
 
         public static HelperClient? Current { get; private set; }
 
@@ -174,6 +174,25 @@ namespace IpDeskCtrl.Screen
             Platform.Input = () => Current != null ? new HelperInput(Current) : new WindowsInput();
             // il servizio gira nella sessione 0, che non ha gli appunti dell'utente: passano dal processo di supporto
             Platform.Clipboard = new HelperClipboard();
+            // (miglioria di Claude) le finestre dell'utente le vede solo il processo di supporto nella sua sessione
+            Platform.ListWindows = () =>
+            {
+                var list = new List<WinWindows.Item>();
+                var c = Current;
+                if (c == null || !c.Alive) return list;
+                var (st, data) = c.Ask(CmdWindows);
+                if (st != 0 || data.Length < 4) return list;
+                var br = new BinaryReader(new MemoryStream(data), Encoding.UTF8);
+                int n = br.ReadInt32();
+                for (int i = 0; i < n; i++) list.Add(new WinWindows.Item(br.ReadInt64(), br.ReadString(), br.ReadString()));
+                return list;
+            };
+            Platform.MoveWindow = (h, x, y, w, hh) =>
+            {
+                var c = Current;
+                if (c == null || !c.Alive) return false;
+                return c.Ask(CmdMoveWindow, bw => { bw.Write(h); bw.Write(x); bw.Write(y); bw.Write(w); bw.Write(hh); }).status == 0;
+            };
         }
 
         /// <summary>
@@ -336,6 +355,25 @@ namespace IpDeskCtrl.Screen
                         case CmdClipSeq:
                             Reply(bw, 0, BitConverter.GetBytes(WinClip.Sequence()));
                             break;
+                        case CmdWindows:
+                        {
+                            // (miglioria di Claude) finestre dei programmi aperti, per spostarne una su un monitor virtuale
+                            var wms = new MemoryStream();
+                            var wbw = new BinaryWriter(wms, Encoding.UTF8);
+                            var wins = WinWindows.List();
+                            wbw.Write(wins.Count);
+                            foreach (var it in wins) { wbw.Write(it.Handle); wbw.Write(it.Title); wbw.Write(it.App); }
+                            wbw.Flush();
+                            Reply(bw, 0, wms.ToArray());
+                            break;
+                        }
+                        case CmdMoveWindow:
+                        {
+                            long hnd = r.ReadInt64();
+                            int mvx = r.ReadInt32(), mvy = r.ReadInt32(), mvw = r.ReadInt32(), mvh = r.ReadInt32();
+                            Reply(bw, WinWindows.MoveTo(hnd, mvx, mvy, mvw, mvh) ? (byte)0 : (byte)1, Array.Empty<byte>());
+                            break;
+                        }
                         case CmdClipImgGet:
                         {
                             var img = WinClip.GetImageBmp();

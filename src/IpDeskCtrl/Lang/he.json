@@ -800,5 +800,13 @@
  "Comandato da {0}": "בשליטת {0}",
  "Allarga": "הרחב",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "גרור אותו לאן שתרצה תוך החזקת הלחצן השמאלי",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} הועתקו למחשב המרוחק לתיקייה {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} הועתקו למחשב המרוחק לתיקייה {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "מסכים וירטואליים אינם זמינים במחשב זה.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "כבר יש {0} מסכים וירטואליים, המקסימום.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "המסך הווירטואלי החדש לא הופיע בזמן: החלון נשאר במקומו.",
+ "Programma spostato sul nuovo monitor virtuale.": "התוכנה הועברה למסך הווירטואלי החדש.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "נוסף מסך וירטואלי, אך החלון לא זז: גרור אותו בעצמך למסך החדש.",
+ "Sposta un programma su un nuovo monitor virtuale…": "העבר תוכנה למסך וירטואלי חדש…",
+ "Nessun programma aperto sul PC remoto": "אין תוכנות פתוחות במחשב המרוחק",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "יוצר מסך וירטואלי ומעביר אליו את התוכנה: מסך המחשב המרוחק יסתדר מחדש לכמה שניות…"
 }

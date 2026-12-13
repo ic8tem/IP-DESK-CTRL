@@ -800,5 +800,13 @@
  "Comandato da {0}": "Bestuurd door {0}",
  "Allarga": "Vergroten",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Sleep het waarheen je wilt met de linkerknop ingedrukt",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} gekopieerd naar de externe pc in de map {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} gekopieerd naar de externe pc in de map {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Virtuele monitoren zijn niet beschikbaar op deze pc.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Er zijn al {0} virtuele monitoren, het maximum.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "De nieuwe virtuele monitor verscheen niet op tijd: het venster blijft waar het is.",
+ "Programma spostato sul nuovo monitor virtuale.": "Programma verplaatst naar de nieuwe virtuele monitor.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtuele monitor toegevoegd, maar het venster is niet verplaatst: sleep het zelf naar de nieuwe monitor.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Een programma naar een nieuwe virtuele monitor verplaatsen…",
+ "Nessun programma aperto sul PC remoto": "Geen programma open op de externe pc",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Ik maak een virtuele monitor en verplaats het programma erheen: het scherm van de externe pc herschikt zich enkele seconden…"
 }

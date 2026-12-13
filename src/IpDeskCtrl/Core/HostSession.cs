@@ -297,6 +297,48 @@ namespace IpDeskCtrl.Core
             }
         }
 
+        // (miglioria di Claude) «Sposta un programma su un nuovo monitor virtuale»: crea il monitor, ci porta la
+        // finestra ingrandita e dice al visore di aprirlo in una nuova finestra
+        private static List<IpDeskCtrl.Screen.WinWindows.Item> ListWindows() =>
+            Platform.ListWindows?.Invoke() ?? (OperatingSystem.IsWindows() ? IpDeskCtrl.Screen.WinWindows.List() : new());
+
+        private void MoveToNewVirtual(long hwnd)
+        {
+            try
+            {
+                int count = IpDeskCtrl.Screen.VirtualDisplays.Count();
+                if (count < 0) { Note(L.T("Su questo PC i monitor virtuali non sono disponibili.")); return; }
+                if (count >= IpDeskCtrl.Screen.VirtualDisplays.Max) { Note(L.F("Ci sono già {0} monitor virtuali, il massimo.", count)); return; }
+                var before = _screen?.Monitors() ?? new List<MonitorInfo>();
+                string why = IpDeskCtrl.Screen.VirtualDisplays.SetCount(count + 1);
+                if (why.Length > 0) { Note(L.F("Monitor virtuali non cambiati: {0}", why)); return; }
+                MonitorInfo? fresh = null;
+                for (int i = 0; i < 30 && fresh == null; i++)
+                {
+                    Thread.Sleep(500);
+                    var now = _screen?.Monitors();
+                    if (now == null) continue;
+                    // il monitor nuovo: un nome che prima non c'era (il driver può spostare anche quelli che c'erano già)
+                    fresh = now.FirstOrDefault(m => !before.Any(b => b.Name == m.Name)) ?? now.FirstOrDefault(m => !before.Contains(m) && now.Count > before.Count);
+                }
+                if (fresh == null)
+                {
+                    SessionLog.Write("SCHERMO monitor virtuale aggiunto ma non ancora visto: la finestra resta dov'è");
+                    Note(L.T("Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è."));
+                    SendMonitors();
+                    return;
+                }
+                Thread.Sleep(500);
+                bool moved = (Platform.MoveWindow ?? (Func<long, int, int, int, int, bool>)IpDeskCtrl.Screen.WinWindows.MoveTo)(hwnd, fresh.X, fresh.Y, fresh.W, fresh.H);
+                SessionLog.Write($"SCHERMO finestra {hwnd:X} " + (moved ? "spostata" : "non spostata") + $" sul nuovo monitor virtuale {fresh.Name} a {fresh.X},{fresh.Y} ({fresh.W}×{fresh.H})");
+                SendMonitors();
+                int idx = _monitors.FindIndex(m => m.Name == fresh.Name);
+                if (idx >= 0 && AppVersion.Has(PeerCaps, "vddmove")) Send(new MsgWriter(Msg.OpenMonitor).I32(idx).Build());
+                Note(moved ? L.T("Programma spostato sul nuovo monitor virtuale.") : L.T("Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor."));
+            }
+            catch (Exception ex) { SessionLog.Write("SCHERMO spostamento sul monitor virtuale: " + ex.Message); }
+        }
+
         /// <summary>(miglioria di Claude) Quanti monitor virtuali ha questo PC (-1 = driver assente).</summary>
         private void SendVirtualDisplays()
         {
@@ -457,6 +499,25 @@ namespace IpDeskCtrl.Core
                         Thread.Sleep(4000);                   // il driver si riavvia: poi l'elenco dei monitor si aggiorna da solo
                         SendVirtualDisplays();
                     });
+                    break;
+                }
+                case Msg.WindowList:
+                {
+                    if (!_allowInput) break;
+                    _ = Task.Run(() =>
+                    {
+                        var wins = ListWindows();
+                        var w = new MsgWriter(Msg.WindowList).I32(wins.Count);
+                        foreach (var it in wins) w.I64(it.Handle).Str(it.Title).Str(it.App);
+                        Send(w.Build());
+                    });
+                    break;
+                }
+                case Msg.WindowToVirtual:
+                {
+                    long hwnd = r.I64();
+                    if (!_allowInput) break;
+                    _ = Task.Run(() => MoveToNewVirtual(hwnd));
                     break;
                 }
                 case Msg.SelectMonitor:

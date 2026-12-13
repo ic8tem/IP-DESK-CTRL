@@ -800,5 +800,13 @@
  "Comandato da {0}": "Juhib {0}",
  "Allarga": "Laienda",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Lohista see vasakut nuppu all hoides kuhu tahes",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} kopeeritud kaugarvutisse kausta {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} kopeeritud kaugarvutisse kausta {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Virtuaalseid monitore selles arvutis pole.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Virtuaalseid monitore on juba {0}, rohkem ei saa.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Uus virtuaalne monitor ei ilmunud õigel ajal: aken jääb paigale.",
+ "Programma spostato sul nuovo monitor virtuale.": "Programm viidi uuele virtuaalsele monitorile.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtuaalne monitor lisati, kuid aken ei liikunud: lohista see ise uuele monitorile.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Vii programm uuele virtuaalsele monitorile…",
+ "Nessun programma aperto sul PC remoto": "Kaugarvutis pole ühtki programmi avatud",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Loon virtuaalse monitori ja viin programmi sinna: kaugarvuti ekraan korraldub mõne sekundi ümber…"
 }

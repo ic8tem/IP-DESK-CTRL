@@ -800,5 +800,13 @@
  "Comandato da {0}": "{0}이(가) 제어 중",
  "Allarga": "펼치기",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "왼쪽 버튼을 누른 채 원하는 곳으로 끌어 옮기세요",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0}을(를) 원격 PC의 {1} 폴더에 복사했습니다."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0}을(를) 원격 PC의 {1} 폴더에 복사했습니다.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "이 PC에서는 가상 모니터를 사용할 수 없습니다.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "가상 모니터가 이미 {0}개로 최대입니다.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "새 가상 모니터가 제때 나타나지 않았습니다: 창은 그대로 있습니다.",
+ "Programma spostato sul nuovo monitor virtuale.": "프로그램을 새 가상 모니터로 옮겼습니다.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "가상 모니터는 추가했지만 창이 옮겨지지 않았습니다: 새 모니터로 직접 끌어 옮기세요.",
+ "Sposta un programma su un nuovo monitor virtuale…": "프로그램을 새 가상 모니터로 옮기기…",
+ "Nessun programma aperto sul PC remoto": "원격 PC에 열린 프로그램이 없습니다",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "가상 모니터를 만들고 프로그램을 옮기는 중: 원격 PC 화면이 몇 초 동안 다시 배열됩니다…"
 }

@@ -69,6 +69,10 @@ namespace IpDeskCtrl.Core
         public static Func<int, int, Task<System.Collections.Generic.List<string>>>? CatchDrop { get; set; }
         /// <summary>(miglioria di Claude) Cartella sotto il puntatore di questo PC (Esplora file, Scrivania, icona di una cartella); null = nessuna.</summary>
         public static Func<Task<string?>>? DropFolder { get; set; }
+        /// <summary>(miglioria di Claude) Finestre dei programmi aperti (Windows). null = quelle di questo processo/sessione.</summary>
+        public static Func<System.Collections.Generic.List<IpDeskCtrl.Screen.WinWindows.Item>>? ListWindows { get; set; }
+        /// <summary>(miglioria di Claude) Sposta una finestra su un monitor (x, y, larghezza, altezza) e la ingrandisce.</summary>
+        public static Func<long, int, int, int, int, bool>? MoveWindow { get; set; }
 
         // ---- accesso completo di Windows (servizio, UAC)
         /// <summary>0 = non c'entra (non Windows), 1 = servizio attivo, 2 = servizio assente ma installabile da qui, 3 = assente e non installabile.</summary>

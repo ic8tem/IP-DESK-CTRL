@@ -800,5 +800,13 @@
  "Comandato da {0}": "Ovláda {0}",
  "Allarga": "Zväčšiť",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Potiahni ho kamkoľvek so stlačeným ľavým tlačidlom",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} skopírované na vzdialený počítač do priečinka {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} skopírované na vzdialený počítač do priečinka {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Virtuálne monitory nie sú na tomto počítači k dispozícii.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Virtuálnych monitorov je už {0}, viac nejde.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Nový virtuálny monitor sa neobjavil včas: okno zostáva na mieste.",
+ "Programma spostato sul nuovo monitor virtuale.": "Program presunutý na nový virtuálny monitor.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtuálny monitor pridaný, ale okno sa nepresunulo: potiahni ho sám na nový monitor.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Presunúť program na nový virtuálny monitor…",
+ "Nessun programma aperto sul PC remoto": "Na vzdialenom počítači nie je otvorený žiadny program",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Vytváram virtuálny monitor a presúvam naň program: obrazovka vzdialeného počítača sa na pár sekúnd preusporiada…"
 }

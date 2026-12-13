@@ -800,5 +800,13 @@
  "Comandato da {0}": "Stjórnað af {0}",
  "Allarga": "Stækka",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Dragðu hann hvert sem er með vinstri hnappinn niðri",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} afritað á fjartölvuna í möppuna {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} afritað á fjartölvuna í möppuna {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Sýndarskjáir eru ekki í boði á þessari tölvu.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Það eru þegar {0} sýndarskjáir, hámarkið.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Nýi sýndarskjárinn birtist ekki í tæka tíð: glugginn verður kyrr.",
+ "Programma spostato sul nuovo monitor virtuale.": "Forritið fært á nýja sýndarskjáinn.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Sýndarskjá bætt við en glugginn færðist ekki: dragðu hann sjálf(ur) á nýja skjáinn.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Færa forrit á nýjan sýndarskjá…",
+ "Nessun programma aperto sul PC remoto": "Ekkert forrit opið á fjartölvunni",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Bý til sýndarskjá og færi forritið þangað: skjár fjartölvunnar endurraðast í nokkrar sekúndur…"
 }

@@ -800,5 +800,13 @@
  "Comandato da {0}": "يتحكم به {0}",
  "Allarga": "تكبير",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "اسحبه حيث تشاء مع الضغط على الزر الأيسر",
- "{0} copiati sul PC remoto nella cartella {1}.": "نُسخ {0} إلى الحاسوب البعيد في المجلد {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "نُسخ {0} إلى الحاسوب البعيد في المجلد {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "الشاشات الافتراضية غير متاحة على هذا الحاسوب.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "توجد بالفعل {0} شاشات افتراضية، وهو الحد الأقصى.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "لم تظهر الشاشة الافتراضية الجديدة في الوقت المناسب: تبقى النافذة مكانها.",
+ "Programma spostato sul nuovo monitor virtuale.": "نُقل البرنامج إلى الشاشة الافتراضية الجديدة.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "أُضيفت شاشة افتراضية لكن النافذة لم تنتقل: اسحبها بنفسك إلى الشاشة الجديدة.",
+ "Sposta un programma su un nuovo monitor virtuale…": "انقل برنامجًا إلى شاشة افتراضية جديدة…",
+ "Nessun programma aperto sul PC remoto": "لا توجد برامج مفتوحة على الحاسوب البعيد",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "أُنشئ شاشة افتراضية وأنقل البرنامج إليها: تُعاد ترتيب شاشة الحاسوب البعيد لبضع ثوانٍ…"
 }

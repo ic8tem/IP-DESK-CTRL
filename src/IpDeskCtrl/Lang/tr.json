@@ -800,5 +800,13 @@
  "Comandato da {0}": "{0} tarafından yönetiliyor",
  "Allarga": "Genişlet",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Sol tuşu basılı tutarak istediğiniz yere sürükleyin",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} uzak bilgisayarda {1} klasörüne kopyalandı."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} uzak bilgisayarda {1} klasörüne kopyalandı.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Bu bilgisayarda sanal monitörler kullanılamıyor.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Zaten {0} sanal monitör var, en fazla bu kadar.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Yeni sanal monitör zamanında görünmedi: pencere yerinde kalıyor.",
+ "Programma spostato sul nuovo monitor virtuale.": "Program yeni sanal monitöre taşındı.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Sanal monitör eklendi ama pencere taşınmadı: yeni monitöre kendiniz sürükleyin.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Bir programı yeni bir sanal monitöre taşı…",
+ "Nessun programma aperto sul PC remoto": "Uzak bilgisayarda açık program yok",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Bir sanal monitör oluşturup programı oraya taşıyorum: uzak bilgisayarın ekranı birkaç saniye yeniden düzenlenir…"
 }

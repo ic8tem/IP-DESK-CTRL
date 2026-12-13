@@ -800,5 +800,13 @@
  "Comandato da {0}": "Irányítja: {0}",
  "Allarga": "Nagyítás",
  "Trascinalo dove vuoi tenendo premuto il tasto sinistro": "Húzd bárhová a bal gombot lenyomva tartva",
- "{0} copiati sul PC remoto nella cartella {1}.": "{0} átmásolva a távoli gépre, ide: {1}."
+ "{0} copiati sul PC remoto nella cartella {1}.": "{0} átmásolva a távoli gépre, ide: {1}.",
+ "Su questo PC i monitor virtuali non sono disponibili.": "Ezen a gépen nincsenek virtuális monitorok.",
+ "Ci sono già {0} monitor virtuali, il massimo.": "Már {0} virtuális monitor van, ez a legtöbb.",
+ "Il nuovo monitor virtuale non è comparso in tempo: la finestra resta dov'è.": "Az új virtuális monitor nem jelent meg időben: az ablak a helyén marad.",
+ "Programma spostato sul nuovo monitor virtuale.": "Program áthelyezve az új virtuális monitorra.",
+ "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtuális monitor hozzáadva, de az ablak nem mozdult: húzd át te az új monitorra.",
+ "Sposta un programma su un nuovo monitor virtuale…": "Program áthelyezése új virtuális monitorra…",
+ "Nessun programma aperto sul PC remoto": "Nincs nyitott program a távoli gépen",
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Létrehozok egy virtuális monitort és áthelyezem rá a programot: a távoli gép képernyője néhány másodpercig átrendeződik…"
 }

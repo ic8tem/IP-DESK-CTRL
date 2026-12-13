@@ -130,6 +130,12 @@ namespace IpDeskCtrl.Input
             int nx = (int)Math.Round((x - vx) * 65535.0 / (vw - 1));
             int ny = (int)Math.Round((y - vy) * 65535.0 / (vh - 1));
             Send(Mouse(MOVE | ABSOLUTE | VIRTUALDESK, nx, ny));
+            // (miglioria di Claude) con monitor virtuali o con scale diverse tra i monitor la conversione in 0…65535
+            // dello schermo virtuale può sbagliare di qualche punto (o finire sul monitor accanto, ai bordi: barra delle
+            // applicazioni e pulsante Start). Si controlla dove è arrivato davvero il puntatore e, se serve, lo si
+            // rimette nel punto esatto.
+            if (Win32.GetCursorPos(out var at) && (Math.Abs(at.X - x) > 1 || Math.Abs(at.Y - y) > 1))
+                Win32.SetCursorPos(x, y);
         }
 
         public void Button(int button, bool down)
