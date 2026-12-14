@@ -515,9 +515,21 @@ namespace IpDeskCtrl.Core
                 var (mx, my) = _pendingMove;
                 byte[] m = new MsgWriter(Msg.MouseMove).I32(mx).I32(my).Build();
                 var udp = Udp;
-                if (udp != null) udp.SendDatagram(m); else await SendAsync(m);
+                if (udp == null) { await SendAsync(m); return; }
+                udp.SendDatagram(m);
+                // (miglioria di Claude) sulla rete mobile l'UDP può passare in un verso solo: il puntatore non si muoveva.
+                // Si manda anche dal canale sicuro, al massimo 10 volte al secondo più la posizione finale; il PC remoto
+                // la usa solo se dall'UDP non gli arriva niente.
+                if (!PeerHas("mousedual")) return;
+                int ver = Interlocked.Increment(ref _moveVer);
+                long now = Environment.TickCount64;
+                if (now - _lastSafeMove >= 100) { _lastSafeMove = now; await SendAsync(m); return; }
+                await Task.Delay(150);
+                if (Volatile.Read(ref _moveVer) == ver) { _lastSafeMove = Environment.TickCount64; await SendAsync(m); }
             });
         }
+        private int _moveVer;
+        private long _lastSafeMove;
 
         public void MouseButton(int button, bool down, int x, int y) =>
             Send(new MsgWriter(Msg.MouseButton).U8((byte)button).Bool(down).I32(x).I32(y).Build());
