@@ -547,6 +547,8 @@ namespace IpDeskCtrl.Core
                     break;
                 }
                 default:
+                    // (miglioria di Claude) la copia del movimento dal canale sicuro serve solo se dall'UDP non arriva niente
+                    if (r.Type == Msg.MouseMove && Environment.TickCount64 - _lastUdpMove < 400) break;
                     if (_accepted) HandleInput(r);
                     break;
             }
@@ -843,9 +845,19 @@ namespace IpDeskCtrl.Core
             await SendFilesAsync(FromPaths(files), TransferPurpose.Fetch);
         }
 
+        private long _lastUdpMove = -1_000_000;   // (miglioria di Claude) ultimo movimento del mouse arrivato via UDP
+
         protected override void OnDatagram(byte[] m)
         {
-            try { if (m.Length > 0 && m[0] == Msg.MouseMove && _accepted) HandleInput(new MsgReader(m)); } catch { }
+            try
+            {
+                if (m.Length > 0 && m[0] == Msg.MouseMove && _accepted)
+                {
+                    _lastUdpMove = Environment.TickCount64;
+                    HandleInput(new MsgReader(m));
+                }
+            }
+            catch { }
         }
 
         /// <summary>Coordinate dell'immagine → coordinate del desktop.</summary>
