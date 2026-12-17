@@ -65,6 +65,11 @@ namespace IpDeskCtrl.Core
         private int _videoGen, _videoWritten, _videoAcked, _videoGenAcked;
         private volatile bool _videoRestart = true;
         private long _videoBlockedSince;
+        // 0.6.6: banda del video in automatico presa da quanto la linea porta davvero
+        private int _autoKbps;                   // 0 = non ancora misurata (si parte dal massimo)
+        private long _rateWinStart, _rateWinBlocked, _rateWinBytes, _rateLastCall, _rateLastChange;
+        private int _audioSkipped;
+        private long _rateBytesTotal;            // byte di video partiti dall'inizio (non azzerati dalle statistiche)
         private bool _videoOff;          // ffmpeg fallito: riquadri fino a nuova scelta
         private volatile int _viewW, _viewH;     // spazio della finestra del visore in pixel veri (0 = immagine intera)
         private bool _lanFast;                   // rete locale veloce: più fotogrammi al secondo
@@ -1240,9 +1245,15 @@ namespace IpDeskCtrl.Core
             byte[] enc = Adpcm.Encode(stereo, _aL, _aR);
             uint seq = ++_audioSeq;
             var udp = Udp;
-            if (udp != null) udp.SendAudio(enc);
+            if (udp != null) { udp.SendAudio(enc); return; }
             // in TCP l'audio non può aspettare dietro ai fotogrammi: se la coda è lunga si salta
-            else Send(new MsgWriter(Msg.Audio).U32(seq).Bytes(enc).Build());
+            // (0.6.6: prima il commento c'era ma il salto no, e sulle linee lente l'audio arrivava secondi dopo)
+            if (Link.Pending > 2)
+            {
+                if (++_audioSkipped == 1 || _audioSkipped % 500 == 0) SessionLog.Write($"AUDIO linea lenta: {_audioSkipped} pezzi d'audio saltati per non accumulare ritardo");
+                return;
+            }
+            Send(new MsgWriter(Msg.Audio).U32(seq).Bytes(enc).Build());
         }
 
         protected override void OnClosing()
@@ -1453,7 +1464,8 @@ namespace IpDeskCtrl.Core
                     _videoOff = true;
                     return false;
                 }
-                int kbps = quality switch { "rapida" => 20000, "alta" => 12000, "media" => 4000, "bassa" => 1500, _ => _lanFast ? 10000 : 6000 };
+                int kbps = quality switch { "rapida" => 20000, "alta" => 12000, "media" => 4000, "bassa" => 1500, _ => AutoKbpsCap };
+                if (quality == "auto" && _autoKbps > 0) kbps = Math.Min(kbps, _autoKbps);
                 if (enc.Hardware) { fps = Math.Min(fps, 1000 / HwMinInterval); kbps = Math.Min(kbps, HwMaxKbps); }
                 int gen = ++_videoGen;
                 _videoWritten = 0; _videoAcked = 0;
@@ -1464,6 +1476,7 @@ namespace IpDeskCtrl.Core
                     {
                         try { Link.SendAsync(new MsgWriter(Msg.VideoData).I32(gen).Bytes(data).Build(), Cts.Token).Wait(Cts.Token); } catch { }
                         Interlocked.Add(ref _statBytesVideo, data.Length);
+                        Interlocked.Add(ref _rateBytesTotal, data.Length);
                     });
                 }
                 catch (Exception ex)
@@ -1476,8 +1489,10 @@ namespace IpDeskCtrl.Core
                 _frameW = w; _frameH = h;
                 SessionLog.Write($"VIDEO {Ffmpeg.CodecNames[enc.Codec]} con {enc.Name} ({(enc.Hardware ? "hardware" : "software")}) {w}×{h} a {kbps} kbit/s, {fps} fotogrammi/s");
             }
+            bool blocked = _videoWritten - _videoAcked >= 4;
+            if (quality == "auto") AdaptVideoRate(blocked);
             // al massimo 4 fotogrammi in viaggio (codifica, rete, decodifica): niente ritardo che cresce
-            if (_videoWritten - _videoAcked >= 4)
+            if (blocked)
             {
                 if (_videoBlockedSince == 0) _videoBlockedSince = Environment.TickCount64;
                 else if (Environment.TickCount64 - _videoBlockedSince > 4000)
@@ -1505,6 +1520,47 @@ namespace IpDeskCtrl.Core
 
         private long _statBytesVideo;
         private int _videoDead;
+
+        private int AutoKbpsCap => _lanFast ? 10000 : 6000;
+
+        /// <summary>
+        /// 0.6.6: in qualità automatica la banda chiesta al codificatore segue la linea. Ogni 2 s si guarda per quanto
+        /// tempo il video è rimasto fermo ad aspettare le conferme (4 fotogrammi in viaggio) e quanti byte sono partiti:
+        /// fermo più di un quarto del tempo = la linea non porta questa banda, si scende a poco meno di quello che passa
+        /// davvero (al più ogni 4 s); mai fermo per 15 s = si risale del 30 % fino al massimo. Prima la banda restava
+        /// fissa a 6 Mbit/s e sul 4G (spesso 1-5 Mbit/s in uscita, variabili) si accumulava ritardo.
+        /// </summary>
+        private void AdaptVideoRate(bool blocked)
+        {
+            long now = Environment.TickCount64;
+            if (_rateWinStart == 0)
+            {
+                _rateWinStart = now; _rateLastCall = now; _rateLastChange = now; _rateWinBytes = Interlocked.Read(ref _rateBytesTotal);
+                return;
+            }
+            if (blocked) _rateWinBlocked += Math.Min(now - _rateLastCall, 200);
+            _rateLastCall = now;
+            long span = now - _rateWinStart;
+            if (span < 2000) return;
+            long bytes = Interlocked.Read(ref _rateBytesTotal);
+            double sentKbps = (bytes - _rateWinBytes) * 8.0 / span;
+            double blockedFrac = (double)_rateWinBlocked / span;
+            _rateWinStart = now; _rateWinBlocked = 0; _rateWinBytes = bytes;
+
+            int cap = AutoKbpsCap;
+            if (_video is { Hardware: true }) cap = Math.Min(cap, HwMaxKbps);
+            int cur = _autoKbps > 0 ? Math.Min(_autoKbps, cap) : cap;
+            int next = cur;
+            if (blockedFrac > 0.25 && now - _rateLastChange > 4000)
+                next = (int)Math.Clamp(Math.Min(cur * 0.6, sentKbps * 0.85), 300, cap);
+            else if (blockedFrac < 0.02 && cur < cap && now - _rateLastChange > 15000)
+                next = (int)Math.Min(cap, cur * 1.3);
+            if (next == cur || Math.Abs(next - cur) < cur / 10) return;
+            SessionLog.Write($"VIDEO banda adattata alla linea: {cur} → {next} kbit/s (passati {sentKbps:F0} kbit/s, video fermo il {blockedFrac * 100:F0} % del tempo)");
+            _autoKbps = next;
+            _rateLastChange = now;
+            _videoRestart = true;
+        }
 
         private void StopVideo()
         {

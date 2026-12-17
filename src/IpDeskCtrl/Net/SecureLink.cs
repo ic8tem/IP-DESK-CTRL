@@ -42,6 +42,10 @@ namespace IpDeskCtrl.Net
         private readonly AesGcm _tx, _rx;
         private readonly SemaphoreSlim _writeLock = new(1, 1);
         private ulong _txCounter, _rxCounter;
+        private int _pending;
+
+        /// <summary>0.6.6: messaggi in attesa di essere scritti (in coda dietro a quello in corso).</summary>
+        public int Pending => Volatile.Read(ref _pending);
         private int _disposed;
 
         public LinkRole MyRole { get; }
@@ -91,7 +95,9 @@ namespace IpDeskCtrl.Net
             try
             {
                 tcp.NoDelay = true;
-                tcp.SendBufferSize = 1 << 20;
+                // 0.6.6: 256 kB e non più 1 MB, la coda di TCP resta corta sulle linee lente (1 MB a 2 Mbit/s sono 4 s
+                // di ritardo); bastano comunque per 20 Mbit/s con 100 ms di andata e ritorno
+                tcp.SendBufferSize = 256 * 1024;
                 tcp.ReceiveBufferSize = 1 << 20;
                 t = new Transport(tcp.GetStream(), tcp, (IPEndPoint)tcp.Client.RemoteEndPoint!, tcp.Client.LocalEndPoint as IPEndPoint, null);
             }
@@ -205,7 +211,9 @@ namespace IpDeskCtrl.Net
             // collegamento già chiuso (per esempio un invio di file ancora in corso quando si chiude la finestra):
             // errore normale di rete, non «oggetto eliminato» che finiva nel registro come errore del programma
             if (Volatile.Read(ref _disposed) == 1) throw new IOException("collegamento chiuso");
-            await _writeLock.WaitAsync(ct);
+            Interlocked.Increment(ref _pending);
+            try { await _writeLock.WaitAsync(ct); }
+            catch { Interlocked.Decrement(ref _pending); throw; }
             try
             {
                 if (Volatile.Read(ref _disposed) == 1) throw new IOException("collegamento chiuso");
@@ -219,7 +227,7 @@ namespace IpDeskCtrl.Net
                 await _stream.WriteAsync(packet, ct);
                 Interlocked.Add(ref BytesSent, packet.Length);
             }
-            finally { _writeLock.Release(); }
+            finally { Interlocked.Decrement(ref _pending); _writeLock.Release(); }
         }
 
         /// <summary>Restituisce null quando la connessione si chiude.</summary>

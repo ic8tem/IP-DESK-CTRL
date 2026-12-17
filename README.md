@@ -134,6 +134,11 @@ Nella cartella dei dati (Impostazioni › Apri cartella dati): `sessioni.log`, u
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+### 0.6.6 — 17 dicembre 2026
+- **Linee lente (4G, collegamento misto)**: in qualità automatica la banda del video compresso segue quello che la linea porta davvero. Se il video resta fermo ad aspettare le conferme scende sotto la velocità misurata; se scorre libero per 15 secondi risale del 30 %, fino al massimo di prima (6 Mbit/s, 10 in rete locale). Prima restava fissa a 6 Mbit/s e sul 4G si accumulava ritardo fino al blocco.
+- **Code più corte**: 256 kB in TCP (prima 1 MB) e 512 kB nel collegamento solo UDP (prima 4 MB), così l'immagine non arriva più con secondi di ritardo.
+- **Audio in TCP**: quando non c'è il canale UDP, i pezzi d'audio che troverebbero la coda piena si saltano invece di arrivare secondi dopo.
+
 ### 0.6.5 — 14 dicembre 2026
 - **Cursore sulla rete mobile**: il movimento del mouse viaggia anche dal canale sicuro (al massimo 10 volte al secondo più la posizione finale); il PC comandato lo usa solo se dall'UDP non arriva niente. Il cursore si muove anche quando l'UDP della rete telefonica passa in un verso solo.
 

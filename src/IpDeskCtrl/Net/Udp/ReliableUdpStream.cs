@@ -22,7 +22,9 @@ namespace IpDeskCtrl.Net.Udp
     public sealed class ReliableUdpStream : Stream
     {
         public const int Mss = 1150;
-        private const int MaxBuffered = 4 * 1024 * 1024;   // oltre, Write aspetta (contropressione)
+        // 0.6.6: 512 kB e non più 4 MB. Su una linea lenta (4G, collegamento misto) 4 MB in coda erano più di
+        // 15 secondi di ritardo prima che la contropressione fermasse il video
+        private const int MaxBuffered = 512 * 1024;        // oltre, Write aspetta (contropressione)
         private const int RecvWindow = 4096;               // segmenti fuori ordine tenuti da parte
         private const int MaxTries = 40;
         private const int BurstPerTick = 128;              // segmenti nuovi al massimo ogni giro (circa 5 ms)
