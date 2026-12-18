@@ -4,9 +4,9 @@
 cask "ip-desk-ctrl" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.6.6"
-  sha256 arm:   "a7bcf061b27b57c6e6f37bbe814af47446f40fdcda5bc259888d30e7b226cf9f",
-         intel: "42da5ab3b546ba876452abfef173bedb69a6c3f8b1492f41637fcddc6ad82298"
+  version "0.6.7"
+  sha256 arm:   "f8860cf70b90c3ab325aef702f1e6d8d76f6d8ddf95f4347bb6604cf00848bb2",
+         intel: "80ee45d2430cb45405e039c16df3a43e609f3f760b461199917e5d5a9b7eb454"
 
   url "https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v#{version}/IP-DESK-CTRL-#{version}-osx-#{arch}.dmg"
   name "IP-DESK-CTRL"
