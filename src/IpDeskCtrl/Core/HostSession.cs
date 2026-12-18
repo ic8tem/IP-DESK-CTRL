@@ -1465,7 +1465,8 @@ namespace IpDeskCtrl.Core
                     return false;
                 }
                 int kbps = quality switch { "rapida" => 20000, "alta" => 12000, "media" => 4000, "bassa" => 1500, _ => AutoKbpsCap };
-                if (quality == "auto" && _autoKbps > 0) kbps = Math.Min(kbps, _autoKbps);
+                if (quality == "auto" && _autoKbps > 0)
+                    kbps = Math.Min(kbps, Math.Max(_autoKbps, Math.Clamp((int)((long)w * h * 3 / 4000), 500, kbps)));   // (miglioria di Claude) soglia minima
                 if (enc.Hardware) { fps = Math.Min(fps, 1000 / HwMinInterval); kbps = Math.Min(kbps, HwMaxKbps); }
                 int gen = ++_videoGen;
                 _videoWritten = 0; _videoAcked = 0;
@@ -1551,10 +1552,18 @@ namespace IpDeskCtrl.Core
             if (_video is { Hardware: true }) cap = Math.Min(cap, HwMaxKbps);
             int cur = _autoKbps > 0 ? Math.Min(_autoKbps, cap) : cap;
             int next = cur;
+            // (miglioria di Claude) 0.6.7: con la 0.6.6 la banda poteva crollare fino a 300 kbit/s anche su linee buone
+            // (bastava che il visore confermasse in ritardo mentre lo schermo era quasi fermo, quindi con pochi byte
+            // passati): a 1920×1080 l'immagine diventava sfocata e piena di aloni. Ora:
+            //  - mai sotto una soglia che dipende dalla risoluzione (1920×1080 → circa 1500 kbit/s): se la linea porta
+            //    meno, calano i fotogrammi al secondo (al massimo 4 in viaggio) ma l'immagine resta nitida;
+            //  - si scende al più del 30 % per volta;
+            //  - si risale dopo 6 s senza blocchi invece di 15.
+            int floor = Math.Clamp((int)((long)Math.Max(_frameW, 640) * Math.Max(_frameH, 360) * 3 / 4000), 500, cap);
             if (blockedFrac > 0.25 && now - _rateLastChange > 4000)
-                next = (int)Math.Clamp(Math.Min(cur * 0.6, sentKbps * 0.85), 300, cap);
-            else if (blockedFrac < 0.02 && cur < cap && now - _rateLastChange > 15000)
-                next = (int)Math.Min(cap, cur * 1.3);
+                next = (int)Math.Clamp(Math.Max(cur * 0.7, sentKbps * 0.85), floor, cap);
+            else if (blockedFrac < 0.02 && cur < cap && now - _rateLastChange > 6000)
+                next = (int)Math.Min(cap, Math.Max(floor, cur * 1.3));
             if (next == cur || Math.Abs(next - cur) < cur / 10) return;
             SessionLog.Write($"VIDEO banda adattata alla linea: {cur} → {next} kbit/s (passati {sentKbps:F0} kbit/s, video fermo il {blockedFrac * 100:F0} % del tempo)");
             _autoKbps = next;
