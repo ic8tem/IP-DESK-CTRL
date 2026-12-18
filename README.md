@@ -134,6 +134,9 @@ Nella cartella dei dati (Impostazioni › Apri cartella dati): `sessioni.log`, u
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+### 0.6.7 — 18 dicembre 2026
+- **Immagine nitida in qualità automatica**: con la 0.6.6 la banda del video poteva scendere fino a 300 kbit/s anche su linee buone e l'immagine diventava sfocata e piena di aloni. Ora non scende sotto una soglia legata alla risoluzione (circa 1,5 Mbit/s a 1920×1080), cala al più del 30 % per volta e risale dopo 6 s senza blocchi.
+
 ### 0.6.6 — 17 dicembre 2026
 - **Linee lente (4G, collegamento misto)**: in qualità automatica la banda del video compresso segue quello che la linea porta davvero. Se il video resta fermo ad aspettare le conferme scende sotto la velocità misurata; se scorre libero per 15 secondi risale del 30 %, fino al massimo di prima (6 Mbit/s, 10 in rete locale). Prima restava fissa a 6 Mbit/s e sul 4G si accumulava ritardo fino al blocco.
 - **Code più corte**: 256 kB in TCP (prima 1 MB) e 512 kB nel collegamento solo UDP (prima 4 MB), così l'immagine non arriva più con secondi di ritardo.
