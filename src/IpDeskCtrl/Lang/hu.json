@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg eltávolítva: a képernyő JPEG-csempékben megy. Bármikor újra letöltheted.",
  "Ne resta uno installato nel sistema: ": "Egy a rendszerben telepítve marad: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Eltávolítás: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Eltávolítás: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Eltávolítás: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Doboz megjelenítése",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Teljes méretben újra előtérbe hozza a «Ezt a gépet irányítja…» dobozt"
 }

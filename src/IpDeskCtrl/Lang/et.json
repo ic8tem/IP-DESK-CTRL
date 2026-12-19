@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg eemaldatud: ekraan liigub JPEG-ruutudena. Saad selle millal tahes uuesti alla laadida.",
  "Ne resta uno installato nel sistema: ": "Süsteemi jääb üks paigaldatuna: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Eemaldamiseks: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Eemaldamiseks: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Eemaldamiseks: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Näita kasti",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Toob kasti «Seda arvutit juhib…» täissuuruses uuesti esiplaanile"
 }

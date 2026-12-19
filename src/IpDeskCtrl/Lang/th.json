@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ถอนการติดตั้ง ffmpeg แล้ว: หน้าจอส่งเป็นภาพ JPEG ทีละส่วน ดาวน์โหลดใหม่ได้ทุกเมื่อ",
  "Ne resta uno installato nel sistema: ": "ยังมีตัวที่ติดตั้งในระบบอยู่: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "หากต้องการลบ: «brew uninstall ffmpeg»",
- "Per toglierlo: «sudo apt remove ffmpeg».": "หากต้องการลบ: «sudo apt remove ffmpeg»"
+ "Per toglierlo: «sudo apt remove ffmpeg».": "หากต้องการลบ: «sudo apt remove ffmpeg»",
+ "Mostra il riquadro": "แสดงกรอบ",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "นำกรอบ «พีซีนี้ถูกควบคุมโดย…» กลับมาด้านหน้าในขนาดเต็ม"
 }

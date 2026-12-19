@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg をアンインストールしました：画面は JPEG タイルで送られます。いつでも再ダウンロードできます。",
  "Ne resta uno installato nel sistema: ": "システムにインストールされたものが残っています：",
  "Per toglierlo: «brew uninstall ffmpeg».": "削除するには：«brew uninstall ffmpeg»。",
- "Per toglierlo: «sudo apt remove ffmpeg».": "削除するには：«sudo apt remove ffmpeg»。"
+ "Per toglierlo: «sudo apt remove ffmpeg».": "削除するには：«sudo apt remove ffmpeg»。",
+ "Mostra il riquadro": "表示枠を出す",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "「このPCは…が操作中」の枠をフルサイズで再び前面に出します"
 }

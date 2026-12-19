@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg 已解除安裝：螢幕以 JPEG 圖塊傳輸。隨時可以重新下載。",
  "Ne resta uno installato nel sistema: ": "系統中仍裝有一個：",
  "Per toglierlo: «brew uninstall ffmpeg».": "移除方法：«brew uninstall ffmpeg»。",
- "Per toglierlo: «sudo apt remove ffmpeg».": "移除方法：«sudo apt remove ffmpeg»。"
+ "Per toglierlo: «sudo apt remove ffmpeg».": "移除方法：«sudo apt remove ffmpeg»。",
+ "Mostra il riquadro": "顯示提示框",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "把「此電腦正被…控制」提示框以完整大小重新放到最前面"
 }

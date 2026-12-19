@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg desinstalado: o ecrã viaja em mosaicos JPEG. Pode voltar a descarregá-lo quando quiser.",
  "Ne resta uno installato nel sistema: ": "Continua um instalado no sistema: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Para o remover: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Para o remover: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Para o remover: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Mostrar o quadro",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Volta a pôr à frente o quadro «Este PC é controlado por…», em tamanho completo"
 }

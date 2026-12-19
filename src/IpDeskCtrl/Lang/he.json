@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg הוסר: המסך עובר כאריחי JPEG. אפשר להוריד אותו שוב מתי שתרצה.",
  "Ne resta uno installato nel sistema: ": "נשאר אחד מותקן במערכת: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "להסרה: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "להסרה: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "להסרה: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "הצג את המסגרת",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "מחזיר לחזית את המסגרת «המחשב הזה בשליטת…» בגודל מלא"
 }

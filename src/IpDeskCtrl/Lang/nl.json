@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg verwijderd: het scherm gaat als JPEG-tegels. Je kunt het altijd opnieuw downloaden.",
  "Ne resta uno installato nel sistema: ": "Er blijft er een in het systeem geïnstalleerd: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Verwijderen: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Verwijderen: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Verwijderen: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Kader tonen",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Zet het kader «Deze pc wordt bestuurd door…» weer op de voorgrond, op volle grootte"
 }

@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "أُلغي تثبيت ffmpeg: تنتقل الشاشة كمربعات JPEG. يمكنك تنزيله مجددًا متى شئت.",
  "Ne resta uno installato nel sistema: ": "يبقى واحد مثبتًا في النظام: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "لإزالته: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "لإزالته: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "لإزالته: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "إظهار الإطار",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "يعيد إطار «هذا الحاسوب يتحكم به…» إلى الواجهة بالحجم الكامل"
 }

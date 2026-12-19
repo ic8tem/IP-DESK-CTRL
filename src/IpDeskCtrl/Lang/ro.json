@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg dezinstalat: ecranul circulă în plăci JPEG. Îl poți descărca din nou oricând.",
  "Ne resta uno installato nel sistema: ": "Rămâne unul instalat în sistem: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Pentru eliminare: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Pentru eliminare: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Pentru eliminare: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Arată caseta",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Readuce în față caseta «Acest PC este controlat de…», la dimensiune completă"
 }

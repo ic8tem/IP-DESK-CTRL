@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg pašalintas: ekranas siunčiamas JPEG plytelėmis. Gali vėl atsisiųsti kada nori.",
  "Ne resta uno installato nel sistema: ": "Sistemoje lieka vienas įdiegtas: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Kad pašalintum: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Kad pašalintum: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Kad pašalintum: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Rodyti langelį",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Vėl iškelia į priekį langelį «Šį kompiuterį valdo…», visu dydžiu"
 }

@@ -178,7 +178,12 @@ namespace IpDeskCtrl.UI
             var chat = Ui.Btn(L.T("Chat"));
             chat.IsVisible = !Platform.IsMobile;
             chat.Click += (_, _) => { if (_incomingNumber.Length > 0) OpenChat(_incomingNumber, null); };
-            _incomingBanner.Child = Ui.Col(8, _incomingText, _incomingRec, Ui.Row(10, _incomingInput, chat, stop));
+            // (miglioria di Claude) il riquadro «Questo PC è comandato da…» si riapre da qui (anche se chiuso o ridotto)
+            var corner = Ui.Btn(L.T("Mostra il riquadro"));
+            corner.IsVisible = !Platform.IsMobile;
+            ToolTip.SetTip(corner, L.T("Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera"));
+            corner.Click += (_, _) => ShowControlledCorner(true);
+            _incomingBanner.Child = Ui.Col(8, _incomingText, _incomingRec, Ui.Row(10, _incomingInput, chat, corner, stop));
             col.Children.Add(Ui.Panel(Ui.Col(6,
                 Ui.H2(Platform.IsMobile ? L.T("IL NUMERO DI QUESTO DISPOSITIVO") : L.T("IL NUMERO DI QUESTO PC")),
                 numRow,
@@ -467,7 +472,7 @@ namespace IpDeskCtrl.UI
             });
             _svc.DrawReceived += e => Dispatcher.UIThread.Post(() => DrawOverlay.Show(e));
             _svc.ChatReceived += (n, text) => Dispatcher.UIThread.Post(() => OpenChat(n, text));
-            _svc.HostEnded += (n, why) => Dispatcher.UIThread.Post(() => { DrawOverlay.EndedFor(n); _svcHosts = Math.Max(0, _svcHosts - 1); _incomingBanner.IsVisible = false; RebuildHistory(); });
+            _svc.HostEnded += (n, why) => Dispatcher.UIThread.Post(() => { DrawOverlay.EndedFor(n); _svcHosts = Math.Max(0, _svcHosts - 1); _incomingBanner.IsVisible = false; _controlled?.Close(); _controlled = null; RebuildHistory(); });
             _svc.UpdateRequested += n => Dispatcher.UIThread.Post(() =>
             {
                 // il messaggio lungo va nella riga di stato sotto il numero, in alto solo «Aggiornamento in corso…»
@@ -517,6 +522,11 @@ namespace IpDeskCtrl.UI
             _incomingText.Text = L.F("{0} è collegato a questo PC e lo vede", who) + (input ? L.T(" e lo comanda.") : ".");
             _incomingInput.IsChecked = input;
             _incomingBanner.IsVisible = true;
+            // (miglioria di Claude) anche con il servizio di Windows compare il riquadro «Questo PC è comandato da…»
+            _controlledHost = null;
+            _controlledWho = who;
+            _svcHostStart = DateTime.UtcNow;
+            ShowControlledCorner(false);
             RebuildHistory();
         }
 
@@ -1212,9 +1222,30 @@ namespace IpDeskCtrl.UI
             _incomingText.Text = L.F("{0} è collegato a questo PC e lo vede", who) + (hs.InputAllowed ? L.T(" e lo comanda.") : ".");
             _incomingInput.IsChecked = hs.InputAllowed;
             _incomingBanner.IsVisible = true;
-            _controlled?.Close();
-            _controlled = Shell.Current.ShowCorner(Dialogs.Controlled(hs, who));
+            _controlledHost = hs;
+            _controlledWho = who;
+            ShowControlledCorner(false);
             RebuildHistory();
+        }
+
+        // (miglioria di Claude) chi sta comandando questo PC, per riaprire il riquadro dal pulsante «Mostra il riquadro»
+        private HostSession? _controlledHost;
+        private string _controlledWho = "";
+        private DateTime _svcHostStart;
+
+        private void ShowControlledCorner(bool full)
+        {
+            if (Platform.IsMobile || !_incomingBanner.IsVisible) return;
+            _controlled?.Close();
+            var hs = _controlledHost;
+            if (hs != null && !hs.IsClosed)
+                _controlled = Shell.Current.ShowCorner(Dialogs.Controlled(hs, _controlledWho, full));
+            else if (_svc != null)
+                _controlled = Shell.Current.ShowCorner(Dialogs.Controlled(_controlledWho, _incomingInput.IsChecked == true,
+                    on => { _incomingInput.IsChecked = on; },
+                    () => _svc?.Kick(),
+                    () => _incomingBanner.IsVisible ? L.T("da ") + HostSession.Duration(DateTime.UtcNow - _svcHostStart) : null,
+                    full));
         }
 
         /// <summary>Avviso di privacy: chi comanda questo PC sta registrando la sessione.</summary>

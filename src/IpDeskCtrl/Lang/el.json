@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "Το ffmpeg απεγκαταστάθηκε: η οθόνη ταξιδεύει σε πλακίδια JPEG. Μπορείς να το ξανακατεβάσεις όποτε θέλεις.",
  "Ne resta uno installato nel sistema: ": "Μένει ένα εγκατεστημένο στο σύστημα: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Για αφαίρεση: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Για αφαίρεση: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Για αφαίρεση: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Εμφάνιση πλαισίου",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Φέρνει ξανά μπροστά το πλαίσιο «Αυτός ο υπολογιστής ελέγχεται από…» σε πλήρες μέγεθος"
 }

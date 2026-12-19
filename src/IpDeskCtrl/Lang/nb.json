@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg avinstallert: skjermen sendes som JPEG-ruter. Du kan laste det ned igjen når du vil.",
  "Ne resta uno installato nel sistema: ": "Ett er fortsatt installert i systemet: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Fjern det: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Fjern det: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Fjern det: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Vis ruten",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Legger ruten «Denne PC-en styres av…» øverst igjen, i full størrelse"
 }

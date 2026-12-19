@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg ان انسٹال ہو گیا: اسکرین JPEG ٹائلز میں جاتی ہے۔ جب چاہیں دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔",
  "Ne resta uno installato nel sistema: ": "سسٹم میں ایک انسٹال باقی ہے: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "ہٹانے کے لیے: «brew uninstall ffmpeg»۔",
- "Per toglierlo: «sudo apt remove ffmpeg».": "ہٹانے کے لیے: «sudo apt remove ffmpeg»۔"
+ "Per toglierlo: «sudo apt remove ffmpeg».": "ہٹانے کے لیے: «sudo apt remove ffmpeg»۔",
+ "Mostra il riquadro": "خانہ دکھائیں",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«اس پی سی کو کنٹرول کر رہا ہے…» والا خانہ دوبارہ پورے سائز میں سامنے لاتا ہے"
 }

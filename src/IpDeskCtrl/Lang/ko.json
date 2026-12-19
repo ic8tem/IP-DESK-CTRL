@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg를 제거했습니다: 화면은 JPEG 타일로 전송됩니다. 언제든 다시 내려받을 수 있습니다.",
  "Ne resta uno installato nel sistema: ": "시스템에 설치된 것이 하나 남아 있습니다: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "제거하려면: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "제거하려면: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "제거하려면: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "알림 상자 보이기",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«이 PC를 제어 중…» 상자를 원래 크기로 다시 맨 앞에 띄웁니다"
 }

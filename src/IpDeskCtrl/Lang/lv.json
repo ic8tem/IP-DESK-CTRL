@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg atinstalēts: ekrāns tiek sūtīts JPEG flīzēs. To var lejupielādēt atkal jebkurā laikā.",
  "Ne resta uno installato nel sistema: ": "Sistēmā paliek viens instalēts: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Lai noņemtu: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Lai noņemtu: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Lai noņemtu: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Rādīt lodziņu",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Atkal izvirza priekšplānā lodziņu «Šo datoru vada…» pilnā izmērā"
 }

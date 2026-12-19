@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "Na-uninstall ang ffmpeg: ang screen ay ipinapadala bilang mga JPEG tile. Maaari mo itong i-download ulit kahit kailan.",
  "Ne resta uno installato nel sistema: ": "May natitirang isang naka-install sa system: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Para alisin: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Para alisin: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Para alisin: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Ipakita ang kahon",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Ibinabalik sa harap ang kahong «Kinokontrol ang PC na ito ni…», buong laki"
 }

@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg удалён: экран передаётся JPEG-плитками. Его можно скачать снова в любое время.",
  "Ne resta uno installato nel sistema: ": "В системе остаётся установленный: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Чтобы удалить: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Чтобы удалить: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Чтобы удалить: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Показать окошко",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Снова выводит на передний план окошко «Этим ПК управляет…» в полный размер"
 }

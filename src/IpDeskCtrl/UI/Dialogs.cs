@@ -66,19 +66,33 @@ namespace IpDeskCtrl.UI
         }
 
         /// <summary>Riquadro mentre questo PC è comandato da un altro.</summary>
-        public static Control Controlled(HostSession hs, string who)
+        public static Control Controlled(HostSession hs, string who, bool forceFull = false) =>
+            Controlled(who, hs.InputAllowed, on => hs.Node.SetIncomingInput(on),
+                () => { foreach (var o in hs.Node.Observers) o.Close(L.T("chiuso dall'utente dell'altro PC")); hs.Close(L.T("chiuso dall'utente dell'altro PC")); },
+                () =>
+                {
+                    if (hs.IsClosed) return null;
+                    int obs = hs.Node.Observers.Count;
+                    return L.T("da ") + HostSession.Duration(DateTime.UtcNow - hs.Started) + " · " + hs.Route + (obs > 0 ? L.F(" · altri {0} collegati", obs) : "");
+                }, forceFull);
+
+        /// <summary>
+        /// (miglioria di Claude) Il riquadro «Questo PC è comandato da…» per qualsiasi sessione: anche quelle del servizio
+        /// di Windows, che prima non lo mostravano. <paramref name="status"/> = riga sotto il titolo (null = sessione finita).
+        /// </summary>
+        public static Control Controlled(string who, bool inputAllowed, Action<bool> setInput, Action disconnect, Func<string?> status, bool forceFull = false)
         {
-            var input = new CheckBox { Content = L.T("Mouse e tastiera"), IsChecked = hs.InputAllowed };
-            input.IsCheckedChanged += (_, _) => hs.Node.SetIncomingInput(input.IsChecked == true);
+            var input = new CheckBox { Content = L.T("Mouse e tastiera"), IsChecked = inputAllowed };
+            input.IsCheckedChanged += (_, _) => setInput(input.IsChecked == true);
             var stop = Ui.Btn(L.T("Disconnetti"), true);
-            stop.Click += (_, _) => { foreach (var o in hs.Node.Observers) o.Close(L.T("chiuso dall'utente dell'altro PC")); hs.Close(L.T("chiuso dall'utente dell'altro PC")); };
+            stop.Click += (_, _) => disconnect();
             var time = Ui.Sub("", 12);
             var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
             timer.Tick += (_, _) =>
             {
-                if (hs.IsClosed) { timer.Stop(); return; }
-                int obs = hs.Node.Observers.Count;
-                time.Text = L.T("da ") + HostSession.Duration(DateTime.UtcNow - hs.Started) + " · " + hs.Route + (obs > 0 ? L.F(" · altri {0} collegati", obs) : "");
+                string? st = status();
+                if (st == null) { timer.Stop(); return; }
+                time.Text = st;
             };
             timer.Start();
             // (miglioria di Claude) «–» riduce il riquadro a una riga sola; un clic sulla riga lo riapre.
@@ -109,6 +123,7 @@ namespace IpDeskCtrl.UI
             }
             shrink.Click += (_, _) => { Shell.CornerSmall = true; Shell.CornerSmallChanged?.Invoke(true); Show(true); };
             grow.Click += (_, _) => { Shell.CornerSmall = false; Shell.CornerSmallChanged?.Invoke(false); Show(false); };
+            if (forceFull) { Shell.CornerSmall = false; Shell.CornerSmallChanged?.Invoke(false); }
             Show(Shell.CornerSmall);
             return border;
         }

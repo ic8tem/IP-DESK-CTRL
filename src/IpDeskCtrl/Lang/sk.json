@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg odinštalovaný: obrazovka ide ako dlaždice JPEG. Kedykoľvek ho môžeš stiahnuť znova.",
  "Ne resta uno installato nel sistema: ": "V systéme zostáva jeden nainštalovaný: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Odstránenie: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Odstránenie: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Odstránenie: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Zobraziť rámček",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Vráti do popredia rámček «Tento počítač ovláda…» v plnej veľkosti"
 }

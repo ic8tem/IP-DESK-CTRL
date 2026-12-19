@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg dicopot: layar dikirim sebagai ubin JPEG. Anda bisa mengunduhnya lagi kapan saja.",
  "Ne resta uno installato nel sistema: ": "Masih ada satu terpasang di sistem: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Untuk menghapus: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Untuk menghapus: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Untuk menghapus: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Tampilkan kotak",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Menampilkan lagi kotak «PC ini dikendalikan oleh…» di depan, ukuran penuh"
 }

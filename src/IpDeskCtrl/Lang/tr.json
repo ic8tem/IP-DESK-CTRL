@@ -816,5 +816,7 @@
  "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg kaldırıldı: ekran JPEG karolarıyla gider. İstediğiniz zaman yeniden indirebilirsiniz.",
  "Ne resta uno installato nel sistema: ": "Sistemde kurulu biri kalıyor: ",
  "Per toglierlo: «brew uninstall ffmpeg».": "Kaldırmak için: «brew uninstall ffmpeg».",
- "Per toglierlo: «sudo apt remove ffmpeg».": "Kaldırmak için: «sudo apt remove ffmpeg»."
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Kaldırmak için: «sudo apt remove ffmpeg».",
+ "Mostra il riquadro": "Kutuyu göster",
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«Bu bilgisayarı yöneten…» kutusunu tam boyutta yeniden öne getirir"
 }
