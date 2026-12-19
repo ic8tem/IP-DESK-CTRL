@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "เพิ่มจอเสมือนแล้วแต่หน้าต่างไม่ได้ย้าย: ลากไปยังจอใหม่เอง",
  "Sposta un programma su un nuovo monitor virtuale…": "ย้ายโปรแกรมไปยังจอเสมือนใหม่…",
  "Nessun programma aperto sul PC remoto": "ไม่มีโปรแกรมเปิดอยู่บนพีซีระยะไกล",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "กำลังสร้างจอเสมือนและย้ายโปรแกรมไปที่นั่น: หน้าจอของพีซีระยะไกลจะจัดเรียงใหม่สักครู่…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "กำลังสร้างจอเสมือนและย้ายโปรแกรมไปที่นั่น: หน้าจอของพีซีระยะไกลจะจัดเรียงใหม่สักครู่…",
+ "Disinstalla ffmpeg": "ถอนการติดตั้ง ffmpeg",
+ "serve il permesso di amministratore": "ต้องได้รับสิทธิ์ผู้ดูแลระบบ",
+ "è in uso: chiudi i collegamenti aperti e riprova": "กำลังใช้งานอยู่: ปิดการเชื่อมต่อที่เปิดอยู่แล้วลองอีกครั้ง",
+ "ffmpeg non disinstallato: ": "ถอนการติดตั้ง ffmpeg ไม่สำเร็จ: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ถอนการติดตั้ง ffmpeg แล้ว: หน้าจอส่งเป็นภาพ JPEG ทีละส่วน ดาวน์โหลดใหม่ได้ทุกเมื่อ",
+ "Ne resta uno installato nel sistema: ": "ยังมีตัวที่ติดตั้งในระบบอยู่: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "หากต้องการลบ: «brew uninstall ffmpeg»",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "หากต้องการลบ: «sudo apt remove ffmpeg»"
 }

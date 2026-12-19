@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Naidagdag ang virtual monitor pero hindi lumipat ang window: ikaw na ang mag-drag nito sa bagong monitor.",
  "Sposta un programma su un nuovo monitor virtuale…": "Ilipat ang isang programa sa bagong virtual monitor…",
  "Nessun programma aperto sul PC remoto": "Walang bukas na programa sa remote PC",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Gumagawa ng virtual monitor at inililipat doon ang programa: aayusin muli ang screen ng remote PC nang ilang segundo…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Gumagawa ng virtual monitor at inililipat doon ang programa: aayusin muli ang screen ng remote PC nang ilang segundo…",
+ "Disinstalla ffmpeg": "I-uninstall ang ffmpeg",
+ "serve il permesso di amministratore": "kailangan ng pahintulot ng administrator",
+ "è in uso: chiudi i collegamenti aperti e riprova": "ginagamit pa: isara ang mga bukas na koneksyon at subukan ulit",
+ "ffmpeg non disinstallato: ": "Hindi na-uninstall ang ffmpeg: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "Na-uninstall ang ffmpeg: ang screen ay ipinapadala bilang mga JPEG tile. Maaari mo itong i-download ulit kahit kailan.",
+ "Ne resta uno installato nel sistema: ": "May natitirang isang naka-install sa system: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Para alisin: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Para alisin: «sudo apt remove ffmpeg»."
 }

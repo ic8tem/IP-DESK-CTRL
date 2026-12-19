@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "已添加虚拟显示器，但窗口没有移动：请自己把它拖到新显示器上。",
  "Sposta un programma su un nuovo monitor virtuale…": "把一个程序移到新的虚拟显示器…",
  "Nessun programma aperto sul PC remoto": "远程电脑上没有打开的程序",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "正在创建虚拟显示器并把程序移过去：远程电脑的屏幕会重新排列几秒钟…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "正在创建虚拟显示器并把程序移过去：远程电脑的屏幕会重新排列几秒钟…",
+ "Disinstalla ffmpeg": "卸载 ffmpeg",
+ "serve il permesso di amministratore": "需要管理员权限",
+ "è in uso: chiudi i collegamenti aperti e riprova": "正在使用：请关闭打开的连接后重试",
+ "ffmpeg non disinstallato: ": "ffmpeg 未卸载：",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg 已卸载：屏幕以 JPEG 图块传输。随时可以重新下载。",
+ "Ne resta uno installato nel sistema: ": "系统中仍装有一个：",
+ "Per toglierlo: «brew uninstall ffmpeg».": "卸载方法：«brew uninstall ffmpeg»。",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "卸载方法：«sudo apt remove ffmpeg»。"
 }

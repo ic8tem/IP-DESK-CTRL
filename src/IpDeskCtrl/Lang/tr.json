@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Sanal monitör eklendi ama pencere taşınmadı: yeni monitöre kendiniz sürükleyin.",
  "Sposta un programma su un nuovo monitor virtuale…": "Bir programı yeni bir sanal monitöre taşı…",
  "Nessun programma aperto sul PC remoto": "Uzak bilgisayarda açık program yok",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Bir sanal monitör oluşturup programı oraya taşıyorum: uzak bilgisayarın ekranı birkaç saniye yeniden düzenlenir…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Bir sanal monitör oluşturup programı oraya taşıyorum: uzak bilgisayarın ekranı birkaç saniye yeniden düzenlenir…",
+ "Disinstalla ffmpeg": "ffmpeg'i kaldır",
+ "serve il permesso di amministratore": "yönetici izni gerekiyor",
+ "è in uso: chiudi i collegamenti aperti e riprova": "kullanımda: açık bağlantıları kapatıp yeniden deneyin",
+ "ffmpeg non disinstallato: ": "ffmpeg kaldırılamadı: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg kaldırıldı: ekran JPEG karolarıyla gider. İstediğiniz zaman yeniden indirebilirsiniz.",
+ "Ne resta uno installato nel sistema: ": "Sistemde kurulu biri kalıyor: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Kaldırmak için: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Kaldırmak için: «sudo apt remove ffmpeg»."
 }

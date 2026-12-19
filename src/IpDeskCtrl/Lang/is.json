@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Sýndarskjá bætt við en glugginn færðist ekki: dragðu hann sjálf(ur) á nýja skjáinn.",
  "Sposta un programma su un nuovo monitor virtuale…": "Færa forrit á nýjan sýndarskjá…",
  "Nessun programma aperto sul PC remoto": "Ekkert forrit opið á fjartölvunni",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Bý til sýndarskjá og færi forritið þangað: skjár fjartölvunnar endurraðast í nokkrar sekúndur…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Bý til sýndarskjá og færi forritið þangað: skjár fjartölvunnar endurraðast í nokkrar sekúndur…",
+ "Disinstalla ffmpeg": "Fjarlægja ffmpeg",
+ "serve il permesso di amministratore": "stjórnandaheimild þarf",
+ "è in uso: chiudi i collegamenti aperti e riprova": "er í notkun: lokaðu opnum tengingum og reyndu aftur",
+ "ffmpeg non disinstallato: ": "ffmpeg ekki fjarlægt: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg fjarlægt: skjárinn fer sem JPEG-reitir. Þú getur sótt það aftur hvenær sem er.",
+ "Ne resta uno installato nel sistema: ": "Eitt er enn uppsett í kerfinu: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Til að fjarlægja: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Til að fjarlægja: «sudo apt remove ffmpeg»."
 }

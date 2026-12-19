@@ -105,6 +105,7 @@ Filename: "{sys}\sc.exe"; Parameters: "delete IPDeskCtrl"; Flags: runhidden; Run
 
 [UninstallDelete]
 Type: files; Name: "{app}\ffmpeg.exe"
+Type: files; Name: "{app}\ffmpeg-tolto"
 
 [Code]
 #if Arch == "x64"
@@ -132,7 +133,8 @@ end;
 
 function NoFfmpeg(): Boolean;
 begin
-  Result := not FileExists(ExpandConstant('{app}\ffmpeg.exe'));
+  // ffmpeg tolto apposta dal programma («Disinstalla ffmpeg»): l'aggiornamento non lo riscarica
+  Result := not FileExists(ExpandConstant('{app}\ffmpeg.exe')) and not FileExists(ExpandConstant('{app}\ffmpeg-tolto'));
 end;
 
 function IsAutoUpdate: Boolean;

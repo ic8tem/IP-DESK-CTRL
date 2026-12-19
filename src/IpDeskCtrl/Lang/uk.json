@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Віртуальний монітор додано, але вікно не перемістилося: перетягніть його самі на новий монітор.",
  "Sposta un programma su un nuovo monitor virtuale…": "Перенести програму на новий віртуальний монітор…",
  "Nessun programma aperto sul PC remoto": "На віддаленому ПК немає відкритих програм",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Створюю віртуальний монітор і переношу туди програму: екран віддаленого ПК кілька секунд перебудовується…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Створюю віртуальний монітор і переношу туди програму: екран віддаленого ПК кілька секунд перебудовується…",
+ "Disinstalla ffmpeg": "Видалити ffmpeg",
+ "serve il permesso di amministratore": "потрібні права адміністратора",
+ "è in uso: chiudi i collegamenti aperti e riprova": "використовується: закрийте відкриті підключення і спробуйте ще раз",
+ "ffmpeg non disinstallato: ": "ffmpeg не видалено: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg видалено: екран передається JPEG-плитками. Його можна завантажити знову будь-коли.",
+ "Ne resta uno installato nel sistema: ": "У системі залишається встановлений: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Щоб видалити: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Щоб видалити: «sudo apt remove ffmpeg»."
 }

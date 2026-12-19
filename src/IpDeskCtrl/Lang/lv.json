@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtuālais monitors pievienots, bet logs netika pārvietots: pārvelc to pats uz jauno monitoru.",
  "Sposta un programma su un nuovo monitor virtuale…": "Pārvietot programmu uz jaunu virtuālo monitoru…",
  "Nessun programma aperto sul PC remoto": "Attālajā datorā nav atvērtu programmu",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Izveidoju virtuālo monitoru un pārvietoju tur programmu: attālā datora ekrāns dažas sekundes pārkārtojas…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Izveidoju virtuālo monitoru un pārvietoju tur programmu: attālā datora ekrāns dažas sekundes pārkārtojas…",
+ "Disinstalla ffmpeg": "Atinstalēt ffmpeg",
+ "serve il permesso di amministratore": "vajag administratora atļauju",
+ "è in uso: chiudi i collegamenti aperti e riprova": "tiek lietots: aizver atvērtos savienojumus un mēģini vēlreiz",
+ "ffmpeg non disinstallato: ": "ffmpeg nav atinstalēts: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg atinstalēts: ekrāns tiek sūtīts JPEG flīzēs. To var lejupielādēt atkal jebkurā laikā.",
+ "Ne resta uno installato nel sistema: ": "Sistēmā paliek viens instalēts: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Lai noņemtu: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Lai noņemtu: «sudo apt remove ffmpeg»."
 }

@@ -340,10 +340,13 @@ namespace IpDeskCtrl.UI
             if (Platform.IsMobile) return new Panel();
             var text = Ui.Sub("", 12);
             var get = Ui.Btn(L.T("Scarica ffmpeg (circa 150 MB)"));
+            // (miglioria di Claude) ffmpeg si può anche togliere da qui
+            var remove = Ui.Btn(L.T("Disinstalla ffmpeg"));
             void Show()
             {
                 string? p = Screen.Ffmpeg.Path;
                 get.IsVisible = p == null && Screen.Ffmpeg.CanDownload;
+                remove.IsVisible = p != null && Screen.Ffmpeg.Removable;
                 text.Text = p != null
                     ? L.T("Video compresso H.264 / H.265 / AV1 attivo (ffmpeg: ") + p + L.T("). Si usa quando anche l'altro PC ha ffmpeg; i codificatori della scheda video si provano da soli.")
                     : OperatingSystem.IsWindows() ? L.T("Video compresso (H.264, H.265, AV1): serve ffmpeg, che si scarica qui sotto una volta sola. Senza, lo schermo viaggia a riquadri JPEG come prima.")
@@ -359,8 +362,20 @@ namespace IpDeskCtrl.UI
                 if (err.Length > 0) text.Text = err;
                 else _ = Screen.Ffmpeg.EncodersAsync();
             };
+            remove.Click += async (_, _) =>
+            {
+                remove.IsEnabled = false;
+                string err = await Task.Run(Screen.Ffmpeg.Remove);
+                remove.IsEnabled = true;
+                Show();
+                text.Text = err.Length > 0 ? L.T("ffmpeg non disinstallato: ") + err
+                    : L.T("ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.") +
+                      (Screen.Ffmpeg.Path != null ? " " + L.T("Ne resta uno installato nel sistema: ") + Screen.Ffmpeg.Path : "");
+            };
             Show();
-            return Ui.Col(4, text, get);
+            if (Screen.Ffmpeg.Path != null && !Screen.Ffmpeg.Removable && !OperatingSystem.IsWindows())
+                text.Text += " " + (OperatingSystem.IsMacOS() ? L.T("Per toglierlo: «brew uninstall ffmpeg».") : L.T("Per toglierlo: «sudo apt remove ffmpeg»."));
+            return Ui.Col(4, text, Ui.Row(8, get, remove));
         }
 
         /// <summary>Uscita dove suonare il microfono di chi si collega (Windows: elenco delle uscite; altrove automatica).</summary>

@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "ভার্চুয়াল মনিটর যোগ হয়েছে, কিন্তু উইন্ডো সরেনি: নিজে টেনে নতুন মনিটরে নিন।",
  "Sposta un programma su un nuovo monitor virtuale…": "একটি প্রোগ্রাম নতুন ভার্চুয়াল মনিটরে সরান…",
  "Nessun programma aperto sul PC remoto": "দূরবর্তী পিসিতে কোনো প্রোগ্রাম খোলা নেই",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "ভার্চুয়াল মনিটর তৈরি করে প্রোগ্রাম সেখানে সরাচ্ছি: দূরবর্তী পিসির স্ক্রিন কয়েক সেকেন্ড নতুন করে সাজবে…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "ভার্চুয়াল মনিটর তৈরি করে প্রোগ্রাম সেখানে সরাচ্ছি: দূরবর্তী পিসির স্ক্রিন কয়েক সেকেন্ড নতুন করে সাজবে…",
+ "Disinstalla ffmpeg": "ffmpeg আনইনস্টল করুন",
+ "serve il permesso di amministratore": "অ্যাডমিনিস্ট্রেটরের অনুমতি লাগবে",
+ "è in uso: chiudi i collegamenti aperti e riprova": "ব্যবহৃত হচ্ছে: খোলা সংযোগ বন্ধ করে আবার চেষ্টা করুন",
+ "ffmpeg non disinstallato: ": "ffmpeg আনইনস্টল হয়নি: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg আনইনস্টল হয়েছে: স্ক্রিন JPEG টাইলে যায়। যখন খুশি আবার ডাউনলোড করতে পারেন।",
+ "Ne resta uno installato nel sistema: ": "সিস্টেমে একটি ইনস্টল থেকে যাচ্ছে: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "সরাতে: «brew uninstall ffmpeg»।",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "সরাতে: «sudo apt remove ffmpeg»।"
 }

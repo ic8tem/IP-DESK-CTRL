@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtuális monitor hozzáadva, de az ablak nem mozdult: húzd át te az új monitorra.",
  "Sposta un programma su un nuovo monitor virtuale…": "Program áthelyezése új virtuális monitorra…",
  "Nessun programma aperto sul PC remoto": "Nincs nyitott program a távoli gépen",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Létrehozok egy virtuális monitort és áthelyezem rá a programot: a távoli gép képernyője néhány másodpercig átrendeződik…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Létrehozok egy virtuális monitort és áthelyezem rá a programot: a távoli gép képernyője néhány másodpercig átrendeződik…",
+ "Disinstalla ffmpeg": "ffmpeg eltávolítása",
+ "serve il permesso di amministratore": "rendszergazdai engedély kell",
+ "è in uso: chiudi i collegamenti aperti e riprova": "használatban van: zárd be a nyitott kapcsolatokat, és próbáld újra",
+ "ffmpeg non disinstallato: ": "Az ffmpeg nincs eltávolítva: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg eltávolítva: a képernyő JPEG-csempékben megy. Bármikor újra letöltheted.",
+ "Ne resta uno installato nel sistema: ": "Egy a rendszerben telepítve marad: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Eltávolítás: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Eltávolítás: «sudo apt remove ffmpeg»."
 }

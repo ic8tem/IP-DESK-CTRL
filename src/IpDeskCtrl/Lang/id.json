@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Monitor virtual ditambahkan, tetapi jendela tidak berpindah: seret sendiri ke monitor baru.",
  "Sposta un programma su un nuovo monitor virtuale…": "Pindahkan program ke monitor virtual baru…",
  "Nessun programma aperto sul PC remoto": "Tidak ada program terbuka di PC jarak jauh",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Membuat monitor virtual dan memindahkan program ke sana: layar PC jarak jauh menata ulang selama beberapa detik…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Membuat monitor virtual dan memindahkan program ke sana: layar PC jarak jauh menata ulang selama beberapa detik…",
+ "Disinstalla ffmpeg": "Copot ffmpeg",
+ "serve il permesso di amministratore": "perlu izin administrator",
+ "è in uso: chiudi i collegamenti aperti e riprova": "sedang dipakai: tutup koneksi yang terbuka lalu coba lagi",
+ "ffmpeg non disinstallato: ": "ffmpeg tidak dicopot: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg dicopot: layar dikirim sebagai ubin JPEG. Anda bisa mengunduhnya lagi kapan saja.",
+ "Ne resta uno installato nel sistema: ": "Masih ada satu terpasang di sistem: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Untuk menghapus: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Untuk menghapus: «sudo apt remove ffmpeg»."
 }

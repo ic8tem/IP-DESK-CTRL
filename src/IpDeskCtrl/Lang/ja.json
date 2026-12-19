@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "仮想モニターを追加しましたが、ウィンドウは移動しませんでした：新しいモニターへご自分でドラッグしてください。",
  "Sposta un programma su un nuovo monitor virtuale…": "プログラムを新しい仮想モニターに移す…",
  "Nessun programma aperto sul PC remoto": "リモートPCで開いているプログラムはありません",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "仮想モニターを作成してプログラムを移しています：リモートPCの画面が数秒間並べ替わります…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "仮想モニターを作成してプログラムを移しています：リモートPCの画面が数秒間並べ替わります…",
+ "Disinstalla ffmpeg": "ffmpeg をアンインストール",
+ "serve il permesso di amministratore": "管理者の許可が必要です",
+ "è in uso: chiudi i collegamenti aperti e riprova": "使用中です：開いている接続を閉じてからやり直してください",
+ "ffmpeg non disinstallato: ": "ffmpeg をアンインストールできませんでした：",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg をアンインストールしました：画面は JPEG タイルで送られます。いつでも再ダウンロードできます。",
+ "Ne resta uno installato nel sistema: ": "システムにインストールされたものが残っています：",
+ "Per toglierlo: «brew uninstall ffmpeg».": "削除するには：«brew uninstall ffmpeg»。",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "削除するには：«sudo apt remove ffmpeg»。"
 }

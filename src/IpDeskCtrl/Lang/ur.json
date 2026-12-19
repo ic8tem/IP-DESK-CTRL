@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "ورچوئل مانیٹر شامل ہو گیا مگر ونڈو منتقل نہیں ہوئی: اسے خود نئے مانیٹر پر گھسیٹیں۔",
  "Sposta un programma su un nuovo monitor virtuale…": "کسی پروگرام کو نئے ورچوئل مانیٹر پر منتقل کریں…",
  "Nessun programma aperto sul PC remoto": "ریموٹ پی سی پر کوئی پروگرام کھلا نہیں",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "ورچوئل مانیٹر بنا کر پروگرام وہاں منتقل کر رہا ہوں: ریموٹ پی سی کی اسکرین چند سیکنڈ کے لیے ترتیب بدلے گی…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "ورچوئل مانیٹر بنا کر پروگرام وہاں منتقل کر رہا ہوں: ریموٹ پی سی کی اسکرین چند سیکنڈ کے لیے ترتیب بدلے گی…",
+ "Disinstalla ffmpeg": "ffmpeg ان انسٹال کریں",
+ "serve il permesso di amministratore": "ایڈمنسٹریٹر کی اجازت درکار ہے",
+ "è in uso: chiudi i collegamenti aperti e riprova": "استعمال میں ہے: کھلے کنکشن بند کر کے دوبارہ کوشش کریں",
+ "ffmpeg non disinstallato: ": "ffmpeg ان انسٹال نہیں ہوا: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg ان انسٹال ہو گیا: اسکرین JPEG ٹائلز میں جاتی ہے۔ جب چاہیں دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔",
+ "Ne resta uno installato nel sistema: ": "سسٹم میں ایک انسٹال باقی ہے: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "ہٹانے کے لیے: «brew uninstall ffmpeg»۔",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "ہٹانے کے لیے: «sudo apt remove ffmpeg»۔"
 }

@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Monitor virtual adicionado, mas a janela não se moveu: arraste-a para o novo monitor.",
  "Sposta un programma su un nuovo monitor virtuale…": "Mover um programa para um novo monitor virtual…",
  "Nessun programma aperto sul PC remoto": "Nenhum programa aberto no PC remoto",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "A criar um monitor virtual e a mover o programa para lá: o ecrã do PC remoto reorganiza-se durante alguns segundos…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "A criar um monitor virtual e a mover o programa para lá: o ecrã do PC remoto reorganiza-se durante alguns segundos…",
+ "Disinstalla ffmpeg": "Desinstalar o ffmpeg",
+ "serve il permesso di amministratore": "é preciso permissão de administrador",
+ "è in uso: chiudi i collegamenti aperti e riprova": "está em uso: feche as ligações abertas e tente de novo",
+ "ffmpeg non disinstallato: ": "ffmpeg não desinstalado: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg desinstalado: o ecrã viaja em mosaicos JPEG. Pode voltar a descarregá-lo quando quiser.",
+ "Ne resta uno installato nel sistema: ": "Continua um instalado no sistema: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Para o remover: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Para o remover: «sudo apt remove ffmpeg»."
 }

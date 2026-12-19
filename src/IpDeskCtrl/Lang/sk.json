@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtuálny monitor pridaný, ale okno sa nepresunulo: potiahni ho sám na nový monitor.",
  "Sposta un programma su un nuovo monitor virtuale…": "Presunúť program na nový virtuálny monitor…",
  "Nessun programma aperto sul PC remoto": "Na vzdialenom počítači nie je otvorený žiadny program",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Vytváram virtuálny monitor a presúvam naň program: obrazovka vzdialeného počítača sa na pár sekúnd preusporiada…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Vytváram virtuálny monitor a presúvam naň program: obrazovka vzdialeného počítača sa na pár sekúnd preusporiada…",
+ "Disinstalla ffmpeg": "Odinštalovať ffmpeg",
+ "serve il permesso di amministratore": "je potrebné oprávnenie správcu",
+ "è in uso: chiudi i collegamenti aperti e riprova": "používa sa: zavri otvorené spojenia a skús znova",
+ "ffmpeg non disinstallato: ": "ffmpeg nebol odinštalovaný: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg odinštalovaný: obrazovka ide ako dlaždice JPEG. Kedykoľvek ho môžeš stiahnuť znova.",
+ "Ne resta uno installato nel sistema: ": "V systéme zostáva jeden nainštalovaný: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Odstránenie: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Odstránenie: «sudo apt remove ffmpeg»."
 }

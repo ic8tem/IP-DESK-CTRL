@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Virtuaalne monitor lisati, kuid aken ei liikunud: lohista see ise uuele monitorile.",
  "Sposta un programma su un nuovo monitor virtuale…": "Vii programm uuele virtuaalsele monitorile…",
  "Nessun programma aperto sul PC remoto": "Kaugarvutis pole ühtki programmi avatud",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Loon virtuaalse monitori ja viin programmi sinna: kaugarvuti ekraan korraldub mõne sekundi ümber…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Loon virtuaalse monitori ja viin programmi sinna: kaugarvuti ekraan korraldub mõne sekundi ümber…",
+ "Disinstalla ffmpeg": "Eemalda ffmpeg",
+ "serve il permesso di amministratore": "vaja on administraatori luba",
+ "è in uso: chiudi i collegamenti aperti e riprova": "on kasutusel: sulge avatud ühendused ja proovi uuesti",
+ "ffmpeg non disinstallato: ": "ffmpeg jäi eemaldamata: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg eemaldatud: ekraan liigub JPEG-ruutudena. Saad selle millal tahes uuesti alla laadida.",
+ "Ne resta uno installato nel sistema: ": "Süsteemi jääb üks paigaldatuna: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Eemaldamiseks: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Eemaldamiseks: «sudo apt remove ffmpeg»."
 }

@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Monitor virtual adăugat, dar fereastra nu s-a mutat: trage-o tu pe noul monitor.",
  "Sposta un programma su un nuovo monitor virtuale…": "Mută un program pe un monitor virtual nou…",
  "Nessun programma aperto sul PC remoto": "Niciun program deschis pe PC-ul la distanță",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Creez un monitor virtual și mut programul acolo: ecranul PC-ului la distanță se rearanjează câteva secunde…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Creez un monitor virtual și mut programul acolo: ecranul PC-ului la distanță se rearanjează câteva secunde…",
+ "Disinstalla ffmpeg": "Dezinstalează ffmpeg",
+ "serve il permesso di amministratore": "e nevoie de permisiune de administrator",
+ "è in uso: chiudi i collegamenti aperti e riprova": "este în uz: închide conexiunile deschise și încearcă din nou",
+ "ffmpeg non disinstallato: ": "ffmpeg nu a fost dezinstalat: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg dezinstalat: ecranul circulă în plăci JPEG. Îl poți descărca din nou oricând.",
+ "Ne resta uno installato nel sistema: ": "Rămâne unul instalat în sistem: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Pentru eliminare: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Pentru eliminare: «sudo apt remove ffmpeg»."
 }

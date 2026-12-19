@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "가상 모니터는 추가했지만 창이 옮겨지지 않았습니다: 새 모니터로 직접 끌어 옮기세요.",
  "Sposta un programma su un nuovo monitor virtuale…": "프로그램을 새 가상 모니터로 옮기기…",
  "Nessun programma aperto sul PC remoto": "원격 PC에 열린 프로그램이 없습니다",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "가상 모니터를 만들고 프로그램을 옮기는 중: 원격 PC 화면이 몇 초 동안 다시 배열됩니다…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "가상 모니터를 만들고 프로그램을 옮기는 중: 원격 PC 화면이 몇 초 동안 다시 배열됩니다…",
+ "Disinstalla ffmpeg": "ffmpeg 제거",
+ "serve il permesso di amministratore": "관리자 권한이 필요합니다",
+ "è in uso: chiudi i collegamenti aperti e riprova": "사용 중입니다: 열린 연결을 닫고 다시 시도하세요",
+ "ffmpeg non disinstallato: ": "ffmpeg를 제거하지 못했습니다: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "ffmpeg를 제거했습니다: 화면은 JPEG 타일로 전송됩니다. 언제든 다시 내려받을 수 있습니다.",
+ "Ne resta uno installato nel sistema: ": "시스템에 설치된 것이 하나 남아 있습니다: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "제거하려면: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "제거하려면: «sudo apt remove ffmpeg»."
 }

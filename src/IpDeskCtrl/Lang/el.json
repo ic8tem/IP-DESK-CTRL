@@ -808,5 +808,13 @@
  "Monitor virtuale aggiunto, ma la finestra non si è spostata: trascinala tu sul nuovo monitor.": "Προστέθηκε εικονική οθόνη, αλλά το παράθυρο δεν μετακινήθηκε: σύρε το εσύ στη νέα οθόνη.",
  "Sposta un programma su un nuovo monitor virtuale…": "Μετακίνηση προγράμματος σε νέα εικονική οθόνη…",
  "Nessun programma aperto sul PC remoto": "Κανένα ανοιχτό πρόγραμμα στον απομακρυσμένο υπολογιστή",
- "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Δημιουργώ εικονική οθόνη και μετακινώ εκεί το πρόγραμμα: η οθόνη του απομακρυσμένου υπολογιστή αναδιατάσσεται για λίγα δευτερόλεπτα…"
+ "Creo un monitor virtuale e ci sposto il programma: lo schermo del PC remoto si riorganizza per qualche secondo…": "Δημιουργώ εικονική οθόνη και μετακινώ εκεί το πρόγραμμα: η οθόνη του απομακρυσμένου υπολογιστή αναδιατάσσεται για λίγα δευτερόλεπτα…",
+ "Disinstalla ffmpeg": "Απεγκατάσταση ffmpeg",
+ "serve il permesso di amministratore": "χρειάζεται άδεια διαχειριστή",
+ "è in uso: chiudi i collegamenti aperti e riprova": "χρησιμοποιείται: κλείσε τις ανοιχτές συνδέσεις και ξαναδοκίμασε",
+ "ffmpeg non disinstallato: ": "Το ffmpeg δεν απεγκαταστάθηκε: ",
+ "ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.": "Το ffmpeg απεγκαταστάθηκε: η οθόνη ταξιδεύει σε πλακίδια JPEG. Μπορείς να το ξανακατεβάσεις όποτε θέλεις.",
+ "Ne resta uno installato nel sistema: ": "Μένει ένα εγκατεστημένο στο σύστημα: ",
+ "Per toglierlo: «brew uninstall ffmpeg».": "Για αφαίρεση: «brew uninstall ffmpeg».",
+ "Per toglierlo: «sudo apt remove ffmpeg».": "Για αφαίρεση: «sudo apt remove ffmpeg»."
 }
