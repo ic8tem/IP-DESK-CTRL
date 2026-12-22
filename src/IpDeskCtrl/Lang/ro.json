@@ -829,5 +829,8 @@
  "Come vederlo…": "Cum să-l vezi…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Mai clar: mărime reală (100 %), derulând imaginea",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Text mai mare: PC-ul la distanță trece la o rezoluție potrivită acestei ferestre (revine la final)",
- "Va bene così: adattato alla finestra": "E bine așa: adaptat la fereastră"
+ "Va bene così: adattato alla finestra": "E bine așa: adaptat la fereastră",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Conectat prin serverele MQTT (ultima soluție): imaginea vine lent. Pentru o conexiune rapidă activează UPnP pe routerul a cel puțin unuia dintre cele două PC-uri sau conectează telefonul la Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Niciun drum între cele două PC-uri: nici conexiunea directă, nici cea inversă, nici cea doar UDP, nici releul prin serverele MQTT nu au reușit. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " De pe telefon cu date mobile: încearcă conectându-l la Wi-Fi."
 }

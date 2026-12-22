@@ -829,5 +829,8 @@
  "Come vederlo…": "ดูอย่างไร…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "คมชัดกว่า: ขนาดจริง (100 %) เลื่อนดูภาพ",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "ตัวอักษรใหญ่ขึ้น: พีซีระยะไกลเปลี่ยนความละเอียดให้พอดีกับหน้าต่างนี้ (กลับคืนเมื่อเลิกเชื่อมต่อ)",
- "Va bene così: adattato alla finestra": "แบบนี้ดีแล้ว: พอดีกับหน้าต่าง"
+ "Va bene così: adattato alla finestra": "แบบนี้ดีแล้ว: พอดีกับหน้าต่าง",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "เชื่อมต่อผ่านเซิร์ฟเวอร์ MQTT (ทางสุดท้าย): ภาพมาช้า หากต้องการการเชื่อมต่อที่เร็ว ให้เปิด UPnP บนเราเตอร์ของพีซีอย่างน้อยหนึ่งเครื่อง หรือเชื่อมต่อโทรศัพท์กับ Wi-Fi",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "ไม่มีเส้นทางระหว่างพีซีทั้งสอง: ทั้งการเชื่อมต่อโดยตรง แบบย้อนกลับ แบบ UDP อย่างเดียว และการส่งต่อผ่านเซิร์ฟเวอร์ MQTT ไม่สำเร็จ ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " จากโทรศัพท์ที่ใช้เน็ตมือถือ: ลองเชื่อมต่อกับ Wi-Fi"
 }

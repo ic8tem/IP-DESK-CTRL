@@ -829,5 +829,8 @@
  "Come vederlo…": "表示方法…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "よりくっきり：実寸（100 %）でスクロールして表示",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "文字を大きく：リモートPCをこのウィンドウに合う解像度に切り替え（接続終了で元に戻ります）",
- "Va bene così: adattato alla finestra": "このままでよい：ウィンドウに合わせる"
+ "Va bene così: adattato alla finestra": "このままでよい：ウィンドウに合わせる",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "MQTT サーバー経由で接続しました(最後の手段):画像の届きが遅くなります。高速に接続するには、2 台の PC の少なくとも一方のルーターで UPnP を有効にするか、電話を Wi-Fi に接続してください。",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "2 台の PC の間に経路がありません:直接接続、逆接続、UDP のみの接続、MQTT サーバー経由の中継のいずれも成功しませんでした。",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " モバイルデータ通信の電話からは:Wi-Fi に接続して試してください。"
 }

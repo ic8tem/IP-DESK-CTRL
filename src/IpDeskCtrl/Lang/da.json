@@ -829,5 +829,8 @@
  "Come vederlo…": "Hvordan vise…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Skarpere: faktisk størrelse (100 %), med rulning",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Større tekst: fjern-pc'en skifter til en opløsning, der passer til vinduet (tilbage når forbindelsen slutter)",
- "Va bene così: adattato alla finestra": "Det er fint sådan: tilpasset vinduet"
+ "Va bene così: adattato alla finestra": "Det er fint sådan: tilpasset vinduet",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Forbundet via MQTT-serverne (sidste udvej): billedet kommer langsomt. For en hurtig forbindelse skal du slå UPnP til på routeren hos mindst én af de to pc'er eller forbinde telefonen til Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Ingen vej mellem de to pc'er: hverken den direkte, den omvendte, den rene UDP-forbindelse eller relæet via MQTT-serverne lykkedes. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Fra en telefon på mobildata: prøv at forbinde den til Wi-Fi."
 }

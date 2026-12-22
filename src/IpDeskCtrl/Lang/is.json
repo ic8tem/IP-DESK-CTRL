@@ -829,5 +829,8 @@
  "Come vederlo…": "Hvernig á að sjá…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Skarpara: raunstærð (100 %), með skruni",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Stærri texti: fjartölvan skiptir í upplausn sem passar glugganum (fer til baka í lok tengingar)",
- "Va bene così: adattato alla finestra": "Þetta er fínt: aðlagað glugganum"
+ "Va bene così: adattato alla finestra": "Þetta er fínt: aðlagað glugganum",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Tengt í gegnum MQTT-þjónana (síðasta úrræði): myndin berst hægt. Fyrir hraða tengingu kveiktu á UPnP í beini að minnsta kosti annarrar tölvunnar, eða tengdu símann við Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Engin leið milli tölvanna tveggja: hvorki bein tenging, öfug, eingöngu UDP né endurvarp um MQTT-þjóna tókst. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Úr síma á farsímaneti: prófaðu að tengja hann við Wi-Fi."
 }

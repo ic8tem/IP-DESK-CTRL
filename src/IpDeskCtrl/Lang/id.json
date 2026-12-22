@@ -829,5 +829,8 @@
  "Come vederlo…": "Cara melihat…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Lebih tajam: ukuran sebenarnya (100 %), dengan menggulir",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Teks lebih besar: PC jarak jauh beralih ke resolusi yang pas untuk jendela ini (kembali di akhir koneksi)",
- "Va bene così: adattato alla finestra": "Begini sudah baik: disesuaikan ke jendela"
+ "Va bene così: adattato alla finestra": "Begini sudah baik: disesuaikan ke jendela",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Terhubung melalui server MQTT (jalan terakhir): gambar datang lambat. Untuk koneksi cepat, aktifkan UPnP di router setidaknya salah satu dari dua PC, atau sambungkan ponsel ke Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Tidak ada jalur antara kedua PC: koneksi langsung, terbalik, hanya UDP, maupun relai lewat server MQTT tidak berhasil. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Dari ponsel dengan data seluler: coba sambungkan ke Wi-Fi."
 }

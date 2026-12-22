@@ -829,5 +829,8 @@
  "Come vederlo…": "Como ver…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Mais nítido: tamanho real (100 %), rolando a imagem",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Textos maiores: o PC remoto passa a uma resolução adequada a esta janela (volta ao fim da conexão)",
- "Va bene così: adattato alla finestra": "Assim está bom: ajustado à janela"
+ "Va bene così: adattato alla finestra": "Assim está bom: ajustado à janela",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Conectado pelos servidores MQTT (último recurso): a imagem chega lenta. Para uma conexão rápida ative o UPnP no roteador de pelo menos um dos dois PCs, ou conecte o celular ao Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Nenhum caminho entre os dois PCs: nem a conexão direta, nem a reversa, nem a só UDP, nem o relé pelos servidores MQTT funcionaram. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Do celular nos dados móveis: tente conectá-lo ao Wi-Fi."
 }

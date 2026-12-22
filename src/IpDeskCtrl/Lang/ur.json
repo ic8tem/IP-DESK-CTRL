@@ -829,5 +829,8 @@
  "Come vederlo…": "کیسے دیکھیں…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "زیادہ واضح: اصل سائز (100 %)، اسکرول کے ساتھ",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "بڑا متن: ریموٹ پی سی اس کھڑکی کے مطابق ریزولوشن پر آ جاتا ہے (آخر میں واپس)",
- "Va bene così: adattato alla finestra": "ایسے ٹھیک ہے: کھڑکی کے مطابق"
+ "Va bene così: adattato alla finestra": "ایسے ٹھیک ہے: کھڑکی کے مطابق",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "MQTT سرورز کے ذریعے منسلک (آخری راستہ): تصویر آہستہ آتی ہے۔ تیز کنکشن کے لیے دونوں میں سے کم از کم ایک PC کے راؤٹر پر UPnP آن کریں، یا فون کو Wi-Fi سے جوڑیں۔",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "دونوں PC کے درمیان کوئی راستہ نہیں: نہ براہِ راست، نہ الٹا، نہ صرف UDP کنکشن، نہ MQTT سرورز کے ذریعے ریلے کامیاب ہوا۔ ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " موبائل ڈیٹا والے فون سے: اسے Wi-Fi سے جوڑ کر آزمائیں۔"
 }

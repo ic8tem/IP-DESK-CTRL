@@ -829,5 +829,8 @@
  "Come vederlo…": "Hogyan nézzem…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Élesebb: valódi méret (100 %), görgetéssel",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Nagyobb szöveg: a távoli gép az ablakhoz illő felbontásra vált (a kapcsolat végén visszaáll)",
- "Va bene così: adattato alla finestra": "Így jó: az ablakhoz igazítva"
+ "Va bene così: adattato alla finestra": "Így jó: az ablakhoz igazítva",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Az MQTT-szervereken keresztül csatlakozva (végső megoldás): a kép lassan érkezik. Gyors kapcsolathoz kapcsold be az UPnP-t legalább az egyik gép routerén, vagy csatlakoztasd a telefont Wi-Fi-hez.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Nincs út a két gép között: sem a közvetlen, sem a fordított, sem a csak UDP kapcsolat, sem az MQTT-szervereken át vezető relé nem sikerült. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Mobilneten lévő telefonról: próbáld Wi-Fi-re csatlakoztatva."
 }

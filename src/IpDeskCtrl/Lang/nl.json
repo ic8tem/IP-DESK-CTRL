@@ -829,5 +829,8 @@
  "Come vederlo…": "Hoe bekijken…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Scherper: ware grootte (100 %), met scrollen",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Grotere tekst: de externe pc schakelt naar een resolutie die bij dit venster past (na de verbinding terug)",
- "Va bene così: adattato alla finestra": "Zo is het goed: passend in het venster"
+ "Va bene così: adattato alla finestra": "Zo is het goed: passend in het venster",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Verbonden via de MQTT-servers (laatste redmiddel): het beeld komt traag. Zet voor een snelle verbinding UPnP aan op de router van minstens één van de twee pc's, of verbind de telefoon met wifi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Geen route tussen de twee pc's: noch de directe, noch de omgekeerde, noch de alleen-UDP-verbinding, noch het relais via de MQTT-servers is gelukt. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Vanaf een telefoon op mobiele data: probeer het via wifi."
 }

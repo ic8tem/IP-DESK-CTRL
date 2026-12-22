@@ -829,5 +829,8 @@
  "Come vederlo…": "보는 방법…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "더 선명하게: 실제 크기(100 %)로, 스크롤하며 보기",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "글자 크게: 원격 PC가 이 창에 맞는 해상도로 바뀝니다(연결이 끝나면 원래대로)",
- "Va bene così: adattato alla finestra": "이대로 좋음: 창에 맞춤"
+ "Va bene così: adattato alla finestra": "이대로 좋음: 창에 맞춤",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "MQTT 서버를 거쳐 연결됨(최후의 수단): 화면이 느리게 옵니다. 빠른 연결을 위해 두 PC 중 적어도 한 대의 라우터에서 UPnP를 켜거나 휴대폰을 Wi-Fi에 연결하세요.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "두 PC 사이에 경로가 없습니다: 직접, 역방향, UDP 전용 연결, MQTT 서버 중계 모두 실패했습니다. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " 모바일 데이터 사용 중인 휴대폰에서는: Wi-Fi에 연결해 보세요."
 }

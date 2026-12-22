@@ -829,5 +829,8 @@
  "Come vederlo…": "Ako zobraziť…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Ostrejšie: skutočná veľkosť (100 %), s posúvaním",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Väčší text: vzdialený počítač prejde na rozlíšenie vhodné pre toto okno (na konci spojenia sa vráti)",
- "Va bene così: adattato alla finestra": "Takto je to dobré: prispôsobené oknu"
+ "Va bene così: adattato alla finestra": "Takto je to dobré: prispôsobené oknu",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Pripojené cez servery MQTT (posledná možnosť): obraz prichádza pomaly. Pre rýchle spojenie zapnite UPnP na routeri aspoň jedného z dvoch PC, alebo pripojte telefón k Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Medzi dvoma PC nie je cesta: nepodarilo sa priame, obrátené, iba UDP spojenie ani prenos cez servery MQTT. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Z telefónu na mobilných dátach: skúste ho pripojiť k Wi-Fi."
 }

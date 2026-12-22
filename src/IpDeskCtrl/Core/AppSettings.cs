@@ -296,6 +296,38 @@ namespace IpDeskCtrl.Core
         /// <summary>Ogni riga scritta (testo senza data), per il registro in diretta della finestra di collegamento.</summary>
         public static event Action<string>? Written;
 
+        // (miglioria di Claude) il registro tiene solo gli ultimi 30 giorni: le righe più vecchie si tolgono da sole
+        private static DateTime _lastTrim = DateTime.MinValue;
+        private const int KeepDays = 30;
+
+        private static void TrimOld()
+        {
+            try
+            {
+                string cut = DateTime.UtcNow.AddDays(-KeepDays).ToString("yyyy-MM-dd");
+                string first;
+                using (var fs = new FileStream(FilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var r = new StreamReader(fs)) first = r.ReadLine() ?? "";
+                if (first.Length < 10 || string.CompareOrdinal(first.Substring(0, 10), cut) >= 0) return;
+                string[] lines;
+                using (var fs = new FileStream(FilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var r = new StreamReader(fs)) lines = r.ReadToEnd().Split('\n');
+                int start = lines.Length;
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    var l = lines[i];
+                    // le righe di seguito (errori su più righe, rientrate) restano con la loro riga di data
+                    if (l.Length >= 10 && char.IsDigit(l[0]) && l[4] == '-' && string.CompareOrdinal(l.Substring(0, 10), cut) >= 0) { start = i; break; }
+                }
+                var keep = string.Join("\n", lines, start, lines.Length - start);
+                string tmp = FilePath + ".tmp";
+                File.WriteAllText(tmp, keep);
+                File.Move(tmp, FilePath, true);
+                if (!OperatingSystem.IsWindows()) try { Compat.SetUnixMode(FilePath, 0b110_110_110); } catch { }
+            }
+            catch { }
+        }
+
         public static void Write(string line)
         {
             try { line = L.ToItalian(line); } catch { }
@@ -306,6 +338,7 @@ namespace IpDeskCtrl.Core
                 {
                     var fi = new FileInfo(FilePath);
                     if (fi.Exists && fi.Length > 5_000_000) File.Move(FilePath, FilePath + ".1", true);
+                    else if (fi.Exists && DateTime.UtcNow - _lastTrim > TimeSpan.FromHours(12)) { _lastTrim = DateTime.UtcNow; TrimOld(); }
                     bool fresh = !File.Exists(FilePath);
                     // il servizio e il processo di supporto scrivono nello stesso file: se è occupato si riprova
                     byte[] data = System.Text.Encoding.UTF8.GetBytes($"{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}Z | {line}{Environment.NewLine}");

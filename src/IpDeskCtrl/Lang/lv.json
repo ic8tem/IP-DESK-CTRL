@@ -829,5 +829,8 @@
  "Come vederlo…": "Kā skatīt…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Asāk: īstajā izmērā (100 %), ritinot attēlu",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Lielāks teksts: attālais dators pāriet uz šim logam atbilstošu izšķirtspēju (savienojuma beigās atgriežas)",
- "Va bene così: adattato alla finestra": "Tā ir labi: pielāgots logam"
+ "Va bene così: adattato alla finestra": "Tā ir labi: pielāgots logam",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Savienots caur MQTT serveriem (pēdējā iespēja): attēls pienāk lēni. Ātram savienojumam ieslēdziet UPnP vismaz viena no diviem datoriem maršrutētājā vai pievienojiet tālruni Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Starp abiem datoriem nav ceļa: neizdevās ne tiešais, ne apgrieztais, ne tikai UDP savienojums, ne retranslācija caur MQTT serveriem. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " No tālruņa mobilajā tīklā: mēģiniet to pievienot Wi-Fi."
 }

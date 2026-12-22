@@ -1180,9 +1180,11 @@ namespace IpDeskCtrl.Core
                 if (tcs.Task.IsCompletedSuccessfully && (ct.IsCancellationRequested || udpWon)) tcs.Task.Result.Dispose();
             }
             if (ct.IsCancellationRequested) throw new OperationCanceledException();
-            throw new PeerException(L.T("Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP sono riusciti. ") +
+            throw new PeerException(L.T("Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ") +
                                     L.T("Attiva UPnP sul router di almeno uno dei due PC (meglio su entrambi), oppure inoltra a mano la porta sul router. ") +
-                                    L.T("Con IP condiviso dell'operatore (CGNAT) su entrambi i lati il collegamento diretto non è possibile."));
+                                    L.T("Con IP condiviso dell'operatore (CGNAT) su entrambi i lati il collegamento diretto non è possibile.") +
+                                    // (miglioria di Claude) consiglio pratico per il telefono in rete mobile
+                                    L.T(" Dal telefono in rete mobile: prova collegandolo al Wi-Fi."));
         }
 
         private static async Task<SecureLink?> SafeUdp(Task<SecureLink?> t)

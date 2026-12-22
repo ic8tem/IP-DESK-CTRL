@@ -829,5 +829,8 @@
  "Come vederlo…": "كيف أراها…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "أوضح: بالحجم الحقيقي (100 %) مع التمرير",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "نصوص أكبر: يتحول الحاسوب البعيد إلى دقة تناسب هذه النافذة (تعود في نهاية الاتصال)",
- "Va bene così: adattato alla finestra": "هكذا جيد: مناسبة للنافذة"
+ "Va bene così: adattato alla finestra": "هكذا جيد: مناسبة للنافذة",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "متصل عبر خوادم MQTT (الحل الأخير): الصورة تصل ببطء. لاتصال سريع فعّل UPnP في موجّه أحد الحاسوبين على الأقل، أو صِل الهاتف بشبكة Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "لا يوجد طريق بين الحاسوبين: لم ينجح لا الاتصال المباشر ولا العكسي ولا اتصال UDP فقط ولا الترحيل عبر خوادم MQTT. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " من هاتف على بيانات الجوال: جرّب توصيله بشبكة Wi-Fi."
 }

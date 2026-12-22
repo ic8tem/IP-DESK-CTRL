@@ -1006,6 +1006,14 @@ namespace IpDeskCtrl.UI
             int mi = Math.Clamp(s.SelectedMonitor, 0, s.Monitors.Count - 1);
             var m = s.Monitors[mi];
             _resNoticeShown = true;
+            // (miglioria di Claude) collegati solo tramite il relè sui server MQTT (ultima strada): funziona ma è lento,
+            // si spiega come avere un collegamento più veloce
+            if (s.Link.IsRelay)
+            {
+                SessionLog.Write("SESSIONE passa dal relè MQTT: immagine lenta, consigliati UPnP sul router o la rete Wi-Fi");
+                ShowNote(L.T("Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi."));
+                return;
+            }
             if (m.W < 2560 || iw >= m.W * 0.7) return;
             SessionLog.Write($"SCHERMO il PC remoto è {m.W}×{m.H}: qui arriva rimpicciolito a {iw} punti di larghezza, propongo come vederlo");
             ShowNote(L.F("Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.", m.W, m.H), true);

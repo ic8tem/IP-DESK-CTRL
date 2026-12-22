@@ -829,5 +829,8 @@
  "Come vederlo…": "如何檢視…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "更清晰：實際大小（100 %），捲動檢視",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "文字更大：遠端電腦切換到適合此視窗的解析度（連線結束後恢復）",
- "Va bene così: adattato alla finestra": "這樣就好：符合視窗"
+ "Va bene così: adattato alla finestra": "這樣就好：符合視窗",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "已透過 MQTT 伺服器連線(最後手段):畫面傳輸較慢。若要快速連線,請在兩台電腦中至少一台的路由器上啟用 UPnP,或將手機連上 Wi-Fi。",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "兩台電腦之間沒有通路:直接連線、反向連線、僅 UDP 連線以及經 MQTT 伺服器中繼均未成功。",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " 手機使用行動數據時:請嘗試連上 Wi-Fi。"
 }

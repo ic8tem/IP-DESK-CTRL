@@ -829,5 +829,8 @@
  "Come vederlo…": "Kaip žiūrėti…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Ryškiau: tikras dydis (100 %), slenkant vaizdą",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Didesnis tekstas: nuotolinis kompiuteris pereina prie šiam langui tinkamos skyros (ryšio pabaigoje grįžta)",
- "Va bene così: adattato alla finestra": "Taip gerai: pritaikyta langui"
+ "Va bene così: adattato alla finestra": "Taip gerai: pritaikyta langui",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Prisijungta per MQTT serverius (paskutinė išeitis): vaizdas ateina lėtai. Greitam ryšiui įjunkite UPnP bent vieno iš dviejų kompiuterių maršrutizatoriuje arba prijunkite telefoną prie Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Tarp dviejų kompiuterių nėra kelio: nepavyko nei tiesioginis, nei atvirkštinis, nei tik UDP ryšys, nei perdavimas per MQTT serverius. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Iš telefono mobiliajame tinkle: pabandykite prijungti jį prie Wi-Fi."
 }

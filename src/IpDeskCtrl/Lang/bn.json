@@ -829,5 +829,8 @@
  "Come vederlo…": "কীভাবে দেখবেন…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "আরও স্পষ্ট: আসল আকার (100 %), স্ক্রোল করে",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "বড় লেখা: দূরবর্তী পিসি এই জানালার উপযোগী রেজোলিউশনে যায় (শেষে ফিরে আসে)",
- "Va bene così: adattato alla finestra": "এভাবেই ঠিক: জানালার মাপে"
+ "Va bene così: adattato alla finestra": "এভাবেই ঠিক: জানালার মাপে",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "MQTT সার্ভারের মাধ্যমে সংযুক্ত (শেষ উপায়): ছবি ধীরে আসছে। দ্রুত সংযোগের জন্য দুটি PC-র অন্তত একটির রাউটারে UPnP চালু করুন, অথবা ফোনটি Wi-Fi-তে যুক্ত করুন।",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "দুটি PC-র মধ্যে কোনো পথ নেই: সরাসরি, উল্টো, শুধু UDP সংযোগ বা MQTT সার্ভারের মাধ্যমে রিলে — কোনোটিই সফল হয়নি। ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " মোবাইল ডেটায় থাকা ফোন থেকে: এটি Wi-Fi-তে যুক্ত করে চেষ্টা করুন।"
 }

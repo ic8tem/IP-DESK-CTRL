@@ -829,5 +829,8 @@
  "Come vederlo…": "Kuidas vaadata…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Teravam: tegelik suurus (100 %), kerides",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Suurem tekst: kaugarvuti lülitub sellele aknale sobivale eraldusvõimele (ühenduse lõpus taastub)",
- "Va bene così: adattato alla finestra": "Nii on hästi: aknale sobitatud"
+ "Va bene così: adattato alla finestra": "Nii on hästi: aknale sobitatud",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Ühendatud MQTT-serverite kaudu (viimane võimalus): pilt saabub aeglaselt. Kiire ühenduse jaoks lülita UPnP sisse vähemalt ühe arvuti ruuteris või ühenda telefon Wi-Fi-ga.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Kahe arvuti vahel pole teed: ei õnnestunud ei otse-, vastupidine, ainult UDP-ühendus ega edastus MQTT-serverite kaudu. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Mobiilse andmesidega telefonist: proovi see Wi-Fi-ga ühendada."
 }

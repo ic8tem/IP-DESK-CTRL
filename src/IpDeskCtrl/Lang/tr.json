@@ -829,5 +829,8 @@
  "Come vederlo…": "Nasıl görüntülensin…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Daha net: gerçek boyut (100 %), kaydırarak",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Daha büyük yazı: uzak bilgisayar bu pencereye uygun bir çözünürlüğe geçer (bağlantı sonunda geri döner)",
- "Va bene così: adattato alla finestra": "Böyle iyi: pencereye sığdırılmış"
+ "Va bene così: adattato alla finestra": "Böyle iyi: pencereye sığdırılmış",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "MQTT sunucuları üzerinden bağlandı (son çare): görüntü yavaş geliyor. Hızlı bağlantı için iki bilgisayardan en az birinin yönlendiricisinde UPnP'yi açın veya telefonu Wi-Fi'ye bağlayın.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "İki bilgisayar arasında yol yok: ne doğrudan, ne ters, ne yalnız UDP bağlantısı, ne de MQTT sunucuları üzerinden aktarma başarılı oldu. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Mobil verideki telefondan: Wi-Fi'ye bağlayarak deneyin."
 }

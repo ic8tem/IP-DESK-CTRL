@@ -829,5 +829,8 @@
  "Come vederlo…": "Πώς να τη βλέπω…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Πιο καθαρά: πραγματικό μέγεθος (100 %), με κύλιση",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Μεγαλύτερα κείμενα: ο απομακρυσμένος υπολογιστής περνά σε ανάλυση που ταιριάζει σε αυτό το παράθυρο (επανέρχεται στο τέλος)",
- "Va bene così: adattato alla finestra": "Καλά είναι έτσι: προσαρμοσμένο στο παράθυρο"
+ "Va bene così: adattato alla finestra": "Καλά είναι έτσι: προσαρμοσμένο στο παράθυρο",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Συνδέθηκε μέσω των διακομιστών MQTT (τελευταία λύση): η εικόνα έρχεται αργά. Για γρήγορη σύνδεση ενεργοποίησε το UPnP στον δρομολογητή τουλάχιστον ενός από τους δύο υπολογιστές ή σύνδεσε το τηλέφωνο στο Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Καμία διαδρομή μεταξύ των δύο υπολογιστών: ούτε η άμεση, ούτε η αντίστροφη, ούτε η μόνο UDP σύνδεση, ούτε η αναμετάδοση μέσω διακομιστών MQTT πέτυχαν. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Από τηλέφωνο με δεδομένα κινητής: δοκίμασε να το συνδέσεις στο Wi-Fi."
 }

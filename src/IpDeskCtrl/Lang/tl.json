@@ -829,5 +829,8 @@
  "Come vederlo…": "Paano tingnan…",
  "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Mas malinaw: tunay na laki (100 %), habang nag-i-scroll",
  "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Mas malaking teksto: lilipat ang remote PC sa resolusyong akma sa window na ito (babalik sa dulo ng koneksyon)",
- "Va bene così: adattato alla finestra": "Ayos na ito: akma sa window"
+ "Va bene così: adattato alla finestra": "Ayos na ito: akma sa window",
+ "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Nakakonekta sa pamamagitan ng mga MQTT server (huling paraan): mabagal dumating ang larawan. Para sa mabilis na koneksyon, i-on ang UPnP sa router ng kahit isa sa dalawang PC, o ikonekta ang telepono sa Wi-Fi.",
+ "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Walang daan sa pagitan ng dalawang PC: hindi gumana ang direkta, pabaligtad, UDP lang, o ang relay sa mga MQTT server. ",
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Mula sa teleponong nasa mobile data: subukang ikonekta ito sa Wi-Fi."
 }
