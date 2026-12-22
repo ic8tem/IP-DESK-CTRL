@@ -24,9 +24,10 @@ Autore: Costantino Cerrotta IC8TEM. Rispondere sempre in **italiano**.
 ## Procedura di pubblicazione (solo dopo il sì dell'autore)
 1. Aumentare `VERSION` (es. 0.6.0 → 0.6.1).
 2. Voce in `README.md` (`### x.y.z — giorno mese anno`) e in `docs/wiki/Storia-delle-versioni.md` (`## x.y.z — giorno mese anno`), sopra la precedente.
-3. Unire `lavoro` in `main`; `git push origin main` e `git push -f origin main:refs/heads/v0.6.x` (dalla 0.6.0; prima `v0.5.x`); riallineare `lavoro` a `main`.
+3. Unire `lavoro` in `main`; `git push origin main` e `git push -f origin main:refs/heads/v0.7.x` (dalla 0.7.0; prima `v0.6.x` e `v0.5.x`); riallineare `lavoro` a `main`.
 4. Seguire il run 413958495 su `main` (controllare `headSha`).
 5. Verificare la release: `gh api repos/ic8tem/IP-DESK-CTRL/releases/tags/vX.Y.Z -q '.assets|length'` → **35** file.
+6. Archivio APT (dalla 0.7.0): il job `apt` riscrive il ramo `apt` (solo l'ultima versione) con i .deb della release, firmato con il segreto `APT_GPG_KEY` (chiave pubblica in `packaging/linux/ip-desk-ctrl-archive-keyring.gpg/.asc`). Controllo: `gh api repos/ic8tem/IP-DESK-CTRL/branches/apt -q .commit.commit.message`. Senza il segreto il .deb non aggiunge la sorgente APT. La chiave privata non va mai nel repository.
 
 ## Traduzioni
 - 37 lingue: italiano nel codice (`L.T("…")`, `L.F("…", …)`), le altre in `src/IpDeskCtrl/Lang/*.json` (36 file, chiave = testo italiano).
@@ -39,6 +40,7 @@ Autore: Costantino Cerrotta IC8TEM. Rispondere sempre in **italiano**.
 - «Schermo nero» dopo il collegamento dal telefono in rete mobile verso 727 747 6528: serve il registro completo da «SESSIONE» in poi. Router di casa (192.168.68.x, TP-Link Deco?) senza UPnP: consigliato attivarlo.
 - Pulsante Start sui monitor virtuali (0.6.4: puntatore corretto con SetCursorPos): da confermare con una prova reale.
 - Drag & drop verso il proprio PC (0.5.41): da confermare con una prova reale; nel registro le righe «TRASCINAMENTO lasciato…».
+- **0.7.0 da confermare**: mouse che non comanda di IK7IMK (comandato 816 979 7208, visore 007 654 8381): nel registro «INGRESSO…», «comandi N» nella riga dei minuti, ripresa automatica (InputReset 0xA8/InputStatus 0xA9). Ctrl+C sul PC remoto → Ctrl+V qui per i file. Trascinamento sulla Scrivania da Mac/Linux.
 
 ## Già presenti (non rifarli)
-Lavagna sullo schermo (`DrawOverlay.cs`), registrazione MP4, chat, barra dei tasti speciali su Android, comando del telefono Android (Accessibilità), ricollegamento automatico, registro «Accessi a questo PC» (`AccessLog.cs`, 0.5.43); nella 0.6.0: monitor virtuali + finestre ⧉, stampa remota (`Printing.cs`), avvisi sul telefono (`WatchCheck.cs`, `WatchJob.cs`), ripresa dei file, immagini negli appunti; nella 0.6.4: «Sposta un programma su un nuovo monitor virtuale» (`WinWindows.cs`, messaggi 0xA5–0xA7, cap `vddmove`).
+Lavagna sullo schermo (`DrawOverlay.cs`), registrazione MP4, chat, barra dei tasti speciali su Android, comando del telefono Android (Accessibilità), ricollegamento automatico, registro «Accessi a questo PC» (`AccessLog.cs`, 0.5.43); nella 0.6.0: monitor virtuali + finestre ⧉, stampa remota (`Printing.cs`), avvisi sul telefono (`WatchCheck.cs`, `WatchJob.cs`), ripresa dei file, immagini negli appunti; nella 0.6.4: «Sposta un programma su un nuovo monitor virtuale» (`WinWindows.cs`, messaggi 0xA5–0xA7, cap `vddmove`); nella 0.7.0: «Disinstalla ffmpeg» (`--togli-ffmpeg`), riquadro «comandato da» anche col servizio, controllo del mouse con ripresa e motivo (0xA8/0xA9, cap `inputcheck`), avviso degli altri collegati (0xAA, cap `others`), chiusura dei collegamenti inattivi (`IdleLimitMin`/`IdleNoLimit`, domanda all'avvio), avviso risoluzione 4K, avviso relè MQTT, registro di 30 giorni, archivio APT.

@@ -25,6 +25,8 @@ namespace IpDeskCtrl.UI
         private ViewerSession? _session;
         private int _zoom;
         private bool _pointerInside;
+        /// <summary>(miglioria di Claude) Larghezza dell'immagine che arriva dal PC remoto (0 = nessuna).</summary>
+        public int ImageWidth => _w;
         private Point _lastLocal;
 
         public RemoteView()
@@ -177,7 +179,7 @@ namespace IpDeskCtrl.UI
 
         public (int x, int y)? ImagePoint(Point local) => ToImage(local);
 
-        private bool _leftDown, _dragOut, _dragOutLogged;
+        private bool _leftDown, _dragOut, _dragOutLogged, _noInputLogged;
         private DispatcherTimer? _dragPoll;
 
         [StructLayout(LayoutKind.Sequential)] private struct CursorPoint { public int X, Y; }
@@ -322,7 +324,25 @@ namespace IpDeskCtrl.UI
             if (_drawMode) { if (_drawing != null) DrawPoint(e.GetPosition(this), false); e.Handled = true; return; }
             if (e.Pointer.Type == PointerType.Touch) { if (CanInput) TouchMoved(e.Pointer.Id, e.GetPosition(this)); e.Handled = true; return; }
             _lastLocal = e.GetPosition(this);
-            if (!CanInput) return;
+            if (!CanInput)
+            {
+                // (miglioria di Claude) registro: perché il mouse non comanda (una volta per sessione)
+                if (!_noInputLogged && _session != null && _pointerInside)
+                {
+                    _noInputLogged = true;
+                    SessionLog.Write("INGRESSO il mouse non comanda il PC remoto: " + (_session.State != Net.AcceptState.Accepted ? "sessione non ancora accettata"
+                        : !_session.InputAllowed ? "solo visione" : "sessione chiusa"));
+                }
+                return;
+            }
+            // (miglioria di Claude) trascinamento portato fuori ma tasto già rilasciato senza che la finestra lo sapesse:
+            // prima il mouse restava muto fino al clic successivo
+            if (_dragOut && !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+            {
+                _dragOut = false;
+                _leftDown = false;
+                SessionLog.Write("TRASCINAMENTO concluso fuori dalla finestra: il mouse torna a comandare il PC remoto");
+            }
             if (_dragOut) { e.Handled = true; return; }
             if (_leftDown && DragOutEnabled?.Invoke() == true && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
             {

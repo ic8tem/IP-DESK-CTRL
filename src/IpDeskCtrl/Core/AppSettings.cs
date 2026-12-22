@@ -55,7 +55,11 @@ namespace IpDeskCtrl.Core
         public string ToolbarDock { get; set; } = "sopra";  // plancia del collegamento: sopra, sinistra, destra (sempre a scomparsa)
         public int ManualPort1 { get; set; }                // porte aperte a mano sul router (inoltro): provate per prime; 0 = nessuna
         public int ManualPort2 { get; set; }
-        public bool AutoUpdate { get; set; } = true;       // le nuove versioni si scaricano e si installano da sole
+        public bool AutoUpdate { get; set; } = true;
+        // (miglioria di Claude) collegamenti verso altri PC senza mouse né tastiera: si chiudono dopo questi minuti
+        // (chiesto all'avvio finché non si sceglie «Nessun limite»)
+        public int IdleLimitMin { get; set; } = 60;
+        public bool IdleNoLimit { get; set; }       // le nuove versioni si scaricano e si installano da sole
         public string SkipAutoVersion { get; set; } = "";  // versione per cui si è scelto «Più tardi»: niente installazione da sola
         public bool AllowObservers { get; set; } = true;   // mentre uno comanda, altri possono chiedere di guardare (solo visione)
         public List<string> ResumeGrants { get; set; } = new();   // numero|input|scadenza: rientrano senza conferma dopo un aggiornamento
@@ -86,7 +90,10 @@ namespace IpDeskCtrl.Core
         // ---------------- rete (gestita in automatico)
         // broker pubblici, cifrati con TLS (dalla 0.5.37; test.mosquitto.org usa la 8886, perché la sua 8883 ha un
         // certificato fatto in casa). Se la porta cifrata non passa si ripiega sulla 1883 (vedi Mqtt.ConnectAsync).
-        public static readonly string[] DefaultBrokers = { "mqtts://broker.hivemq.com:8883", "mqtts://test.mosquitto.org:8886", "mqtts://broker.emqx.io:8883" };
+        // (miglioria di Claude) 0.7.0: due broker pubblici in più, anche loro cifrati (Eclipse IoT e Fluux, senza registrazione)
+        public static readonly string[] DefaultBrokers = { "mqtts://broker.hivemq.com:8883", "mqtts://test.mosquitto.org:8886", "mqtts://broker.emqx.io:8883",
+                                                           "mqtts://mqtt.eclipseprojects.io:8883", "mqtts://mqtt.fluux.io:8883" };
+        private static readonly string[] Defaults037 = { "mqtts://broker.hivemq.com:8883", "mqtts://test.mosquitto.org:8886", "mqtts://broker.emqx.io:8883" };
         private static readonly string[] OldDefaultBrokers = { "broker.hivemq.com:1883", "test.mosquitto.org:1883", "broker.emqx.io:1883" };
         public List<string> MqttBrokers { get; set; } = new(DefaultBrokers);
 
@@ -130,6 +137,12 @@ namespace IpDeskCtrl.Core
             s.MigrateTrusted();
             // elenco dei broker mai cambiato a mano: passa a quello cifrato
             if (s.MqttBrokers.Count == OldDefaultBrokers.Length && !s.MqttBrokers.Except(OldDefaultBrokers, StringComparer.OrdinalIgnoreCase).Any())
+            {
+                s.MqttBrokers = DefaultBrokers.ToList();
+                s.Save();
+            }
+            // elenco cifrato della 0.5.37 mai cambiato a mano: si aggiungono i broker nuovi in fondo
+            else if (s.MqttBrokers.Count == Defaults037.Length && !s.MqttBrokers.Except(Defaults037, StringComparer.OrdinalIgnoreCase).Any())
             {
                 s.MqttBrokers = DefaultBrokers.ToList();
                 s.Save();
@@ -287,6 +300,38 @@ namespace IpDeskCtrl.Core
         /// <summary>Ogni riga scritta (testo senza data), per il registro in diretta della finestra di collegamento.</summary>
         public static event Action<string>? Written;
 
+        // (miglioria di Claude) il registro tiene solo gli ultimi 30 giorni: le righe più vecchie si tolgono da sole
+        private static DateTime _lastTrim = DateTime.MinValue;
+        private const int KeepDays = 30;
+
+        private static void TrimOld()
+        {
+            try
+            {
+                string cut = DateTime.UtcNow.AddDays(-KeepDays).ToString("yyyy-MM-dd");
+                string first;
+                using (var fs = new FileStream(FilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var r = new StreamReader(fs)) first = r.ReadLine() ?? "";
+                if (first.Length < 10 || string.CompareOrdinal(first.Substring(0, 10), cut) >= 0) return;
+                string[] lines;
+                using (var fs = new FileStream(FilePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                using (var r = new StreamReader(fs)) lines = r.ReadToEnd().Split('\n');
+                int start = lines.Length;
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    var l = lines[i];
+                    // le righe di seguito (errori su più righe, rientrate) restano con la loro riga di data
+                    if (l.Length >= 10 && char.IsDigit(l[0]) && l[4] == '-' && string.CompareOrdinal(l.Substring(0, 10), cut) >= 0) { start = i; break; }
+                }
+                var keep = string.Join("\n", lines, start, lines.Length - start);
+                string tmp = FilePath + ".tmp";
+                File.WriteAllText(tmp, keep);
+                File.Move(tmp, FilePath, true);
+                if (!OperatingSystem.IsWindows()) try { Compat.SetUnixMode(FilePath, 0b110_110_110); } catch { }
+            }
+            catch { }
+        }
+
         public static void Write(string line)
         {
             try { line = L.ToItalian(line); } catch { }
@@ -297,6 +342,7 @@ namespace IpDeskCtrl.Core
                 {
                     var fi = new FileInfo(FilePath);
                     if (fi.Exists && fi.Length > 5_000_000) File.Move(FilePath, FilePath + ".1", true);
+                    else if (fi.Exists && DateTime.UtcNow - _lastTrim > TimeSpan.FromHours(12)) { _lastTrim = DateTime.UtcNow; TrimOld(); }
                     bool fresh = !File.Exists(FilePath);
                     // il servizio e il processo di supporto scrivono nello stesso file: se è occupato si riprova
                     byte[] data = System.Text.Encoding.UTF8.GetBytes($"{DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}Z | {line}{Environment.NewLine}");

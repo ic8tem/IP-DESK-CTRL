@@ -58,6 +58,7 @@ namespace IpDeskCtrl.UI
         private int _svcHosts;                  // collegamenti in arrivo tenuti dal servizio di Windows
 
         /// <summary>Collegamenti aperti adesso, nei due versi.</summary>
+        private bool _idleAsked;
         private int OpenSessions => _viewers.Count + (_peer?.CurrentHost?.IsActive == true ? 1 : 0) + _svcHosts;
         private readonly Border _update = new() { IsVisible = false, CornerRadius = new CornerRadius(10), Padding = new Thickness(14) };
         private bool _closingForReal;
@@ -84,6 +85,14 @@ namespace IpDeskCtrl.UI
             AttachedToVisualTree += (_, _) => EnsureStarted();
             // (miglioria di Claude) l'app si è chiusa per un errore la volta prima: si propone di mandare il dettaglio
             AttachedToVisualTree += (_, _) => Dispatcher.UIThread.Post(Dialogs.LastCrash, DispatcherPriority.Background);
+            // (miglioria di Claude) all'avvio si chiede dopo quanto chiudere i collegamenti inattivi (finché non si sceglie «Nessun limite»)
+            AttachedToVisualTree += (_, _) =>
+            {
+                // dopo un aggiornamento automatico il programma si riapre da solo: lì non si chiede (nessuno l'ha avviato)
+                if (_idleAsked || _s.IdleNoLimit || Environment.GetCommandLineArgs().Contains(Updater.AfterUpdateArg)) return;
+                _idleAsked = true;
+                DispatcherTimer.RunOnce(() => Dialogs.IdleLimit(_s), TimeSpan.FromSeconds(1.5));
+            };
         }
 
         /// <summary>Avvio della rete (una volta sola), anche con la finestra nascosta.</summary>
@@ -178,7 +187,12 @@ namespace IpDeskCtrl.UI
             var chat = Ui.Btn(L.T("Chat"));
             chat.IsVisible = !Platform.IsMobile;
             chat.Click += (_, _) => { if (_incomingNumber.Length > 0) OpenChat(_incomingNumber, null); };
-            _incomingBanner.Child = Ui.Col(8, _incomingText, _incomingRec, Ui.Row(10, _incomingInput, chat, stop));
+            // (miglioria di Claude) il riquadro «Questo PC è comandato da…» si riapre da qui (anche se chiuso o ridotto)
+            var corner = Ui.Btn(L.T("Mostra il riquadro"));
+            corner.IsVisible = !Platform.IsMobile;
+            ToolTip.SetTip(corner, L.T("Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera"));
+            corner.Click += (_, _) => ShowControlledCorner(true);
+            _incomingBanner.Child = Ui.Col(8, _incomingText, _incomingRec, Ui.Row(10, _incomingInput, chat, corner, stop));
             col.Children.Add(Ui.Panel(Ui.Col(6,
                 Ui.H2(Platform.IsMobile ? L.T("IL NUMERO DI QUESTO DISPOSITIVO") : L.T("IL NUMERO DI QUESTO PC")),
                 numRow,
@@ -328,10 +342,22 @@ namespace IpDeskCtrl.UI
                 BrokersRow(),
                 Chk(L.F("Aggiornamenti automatici: ogni {0} minuti cerca una nuova versione e la installa da sola (i collegamenti riprendono)", UpdateCheck.EveryMinutes), _s.AutoUpdate, v => _s.AutoUpdate = v),
                 Chk(L.T("Mentre uno comanda, altri possono collegarsi e comandare insieme (al massimo 4 in più)"), _s.AllowObservers, v => _s.AllowObservers = v),
+                IdleRow(),
                 VideoRow(),
                 Ui.Row(10, new TextBlock { Text = L.T("Tema"), VerticalAlignment = VerticalAlignment.Center }, theme),
                 Ui.Sub(L.T("File ricevuti dagli altri PC: ") + Platform.Received, 12),
                 Wrap(password, touch, folder, received, about, quit));
+        }
+
+        // (miglioria di Claude) chiusura dei collegamenti inattivi
+        private Control IdleRow()
+        {
+            var b = Ui.Btn("");
+            void Txt() => b.Content = L.T("Collegamenti inattivi: ") + (_s.IdleNoLimit ? L.T("nessun limite") : L.F("si chiudono dopo {0}", ViewerView.IdleText(_s.IdleLimitMin))) + "…";
+            Txt();
+            b.HorizontalAlignment = HorizontalAlignment.Left;
+            b.Click += (_, _) => Dialogs.IdleLimit(_s, Txt);
+            return b;
         }
 
         /// <summary>Video compresso: stato di ffmpeg e, su Windows 64 bit, scaricamento con un clic.</summary>
@@ -340,10 +366,13 @@ namespace IpDeskCtrl.UI
             if (Platform.IsMobile) return new Panel();
             var text = Ui.Sub("", 12);
             var get = Ui.Btn(L.T("Scarica ffmpeg (circa 150 MB)"));
+            // (miglioria di Claude) ffmpeg si può anche togliere da qui
+            var remove = Ui.Btn(L.T("Disinstalla ffmpeg"));
             void Show()
             {
                 string? p = Screen.Ffmpeg.Path;
                 get.IsVisible = p == null && Screen.Ffmpeg.CanDownload;
+                remove.IsVisible = p != null && Screen.Ffmpeg.Removable;
                 text.Text = p != null
                     ? L.T("Video compresso H.264 / H.265 / AV1 attivo (ffmpeg: ") + p + L.T("). Si usa quando anche l'altro PC ha ffmpeg; i codificatori della scheda video si provano da soli.")
                     : OperatingSystem.IsWindows() ? L.T("Video compresso (H.264, H.265, AV1): serve ffmpeg, che si scarica qui sotto una volta sola. Senza, lo schermo viaggia a riquadri JPEG come prima.")
@@ -359,8 +388,20 @@ namespace IpDeskCtrl.UI
                 if (err.Length > 0) text.Text = err;
                 else _ = Screen.Ffmpeg.EncodersAsync();
             };
+            remove.Click += async (_, _) =>
+            {
+                remove.IsEnabled = false;
+                string err = await Task.Run(Screen.Ffmpeg.Remove);
+                remove.IsEnabled = true;
+                Show();
+                text.Text = err.Length > 0 ? L.T("ffmpeg non disinstallato: ") + err
+                    : L.T("ffmpeg disinstallato: lo schermo viaggia a riquadri JPEG. Si può riscaricare quando vuoi.") +
+                      (Screen.Ffmpeg.Path != null ? " " + L.T("Ne resta uno installato nel sistema: ") + Screen.Ffmpeg.Path : "");
+            };
             Show();
-            return Ui.Col(4, text, get);
+            if (Screen.Ffmpeg.Path != null && !Screen.Ffmpeg.Removable && !OperatingSystem.IsWindows())
+                text.Text += " " + (OperatingSystem.IsMacOS() ? L.T("Per toglierlo: «brew uninstall ffmpeg».") : L.T("Per toglierlo: «sudo apt remove ffmpeg»."));
+            return Ui.Col(4, text, Ui.Row(8, get, remove));
         }
 
         /// <summary>Uscita dove suonare il microfono di chi si collega (Windows: elenco delle uscite; altrove automatica).</summary>
@@ -452,7 +493,7 @@ namespace IpDeskCtrl.UI
             });
             _svc.DrawReceived += e => Dispatcher.UIThread.Post(() => DrawOverlay.Show(e));
             _svc.ChatReceived += (n, text) => Dispatcher.UIThread.Post(() => OpenChat(n, text));
-            _svc.HostEnded += (n, why) => Dispatcher.UIThread.Post(() => { DrawOverlay.EndedFor(n); _svcHosts = Math.Max(0, _svcHosts - 1); _incomingBanner.IsVisible = false; RebuildHistory(); });
+            _svc.HostEnded += (n, why) => Dispatcher.UIThread.Post(() => { DrawOverlay.EndedFor(n); _svcHosts = Math.Max(0, _svcHosts - 1); _incomingBanner.IsVisible = false; _controlled?.Close(); _controlled = null; RebuildHistory(); });
             _svc.UpdateRequested += n => Dispatcher.UIThread.Post(() =>
             {
                 // il messaggio lungo va nella riga di stato sotto il numero, in alto solo «Aggiornamento in corso…»
@@ -502,6 +543,11 @@ namespace IpDeskCtrl.UI
             _incomingText.Text = L.F("{0} è collegato a questo PC e lo vede", who) + (input ? L.T(" e lo comanda.") : ".");
             _incomingInput.IsChecked = input;
             _incomingBanner.IsVisible = true;
+            // (miglioria di Claude) anche con il servizio di Windows compare il riquadro «Questo PC è comandato da…»
+            _controlledHost = null;
+            _controlledWho = who;
+            _svcHostStart = DateTime.UtcNow;
+            ShowControlledCorner(false);
             RebuildHistory();
         }
 
@@ -1197,9 +1243,30 @@ namespace IpDeskCtrl.UI
             _incomingText.Text = L.F("{0} è collegato a questo PC e lo vede", who) + (hs.InputAllowed ? L.T(" e lo comanda.") : ".");
             _incomingInput.IsChecked = hs.InputAllowed;
             _incomingBanner.IsVisible = true;
-            _controlled?.Close();
-            _controlled = Shell.Current.ShowCorner(Dialogs.Controlled(hs, who));
+            _controlledHost = hs;
+            _controlledWho = who;
+            ShowControlledCorner(false);
             RebuildHistory();
+        }
+
+        // (miglioria di Claude) chi sta comandando questo PC, per riaprire il riquadro dal pulsante «Mostra il riquadro»
+        private HostSession? _controlledHost;
+        private string _controlledWho = "";
+        private DateTime _svcHostStart;
+
+        private void ShowControlledCorner(bool full)
+        {
+            if (Platform.IsMobile || !_incomingBanner.IsVisible) return;
+            _controlled?.Close();
+            var hs = _controlledHost;
+            if (hs != null && !hs.IsClosed)
+                _controlled = Shell.Current.ShowCorner(Dialogs.Controlled(hs, _controlledWho, full));
+            else if (_svc != null)
+                _controlled = Shell.Current.ShowCorner(Dialogs.Controlled(_controlledWho, _incomingInput.IsChecked == true,
+                    on => { _incomingInput.IsChecked = on; },
+                    () => _svc?.Kick(),
+                    () => _incomingBanner.IsVisible ? L.T("da ") + HostSession.Duration(DateTime.UtcNow - _svcHostStart) : null,
+                    full));
         }
 
         /// <summary>Avviso di privacy: chi comanda questo PC sta registrando la sessione.</summary>

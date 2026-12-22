@@ -20,6 +20,21 @@ namespace IpDeskCtrl.Desktop
                 if (args[0] == ServiceSetup.Arg) { Environment.Exit(ServiceSetup.InstallHere()); return; }
                 if (args[0] == "--helper" && args.Length >= 3) { Environment.Exit(Screen.WinHelper.RunHelper(args[1], args[2])); return; }
                 // dall'installatore: scarica ffmpeg nella cartella del programma (lo trovano sia l'utente sia il servizio)
+                // (miglioria di Claude) «Disinstalla ffmpeg» dal programma: con i diritti di amministratore, nella cartella
+                // del programma; il segno «ffmpeg-tolto» fa sì che l'aggiornamento non lo riscarichi
+                if (args[0] == "--togli-ffmpeg" && args.Length > 1)
+                {
+                    int rc = 0;
+                    try
+                    {
+                        string f = System.IO.Path.Combine(args[1], "ffmpeg.exe");
+                        if (System.IO.File.Exists(f)) System.IO.File.Delete(f);
+                        System.IO.File.WriteAllText(System.IO.Path.Combine(args[1], "ffmpeg-tolto"), "ffmpeg disinstallato dal programma\n");
+                    }
+                    catch (Exception ex) { ErrorLog.Write("ffmpeg non tolto: " + ex.Message); rc = 1; }
+                    Environment.Exit(rc);
+                    return;
+                }
                 if (args[0] == "--scarica-ffmpeg")
                 {
                     string dir = args.Length > 1 ? args[1] : AppContext.BaseDirectory;

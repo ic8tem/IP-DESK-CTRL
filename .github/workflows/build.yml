@@ -96,6 +96,9 @@ jobs:
       - name: Pacchetti Linux
         if: startsWith(matrix.rid, 'linux')
         shell: bash
+        env:
+          # (miglioria di Claude) il .deb aggiunge l'archivio APT solo se c'è la chiave per firmarlo
+          APT_REPO: ${{ secrets.APT_GPG_KEY != '' && '1' || '' }}
         run: |
           chmod +x packaging/linux/*.sh
           packaging/linux/make-deb.sh ${{ matrix.rid }} "$VERSION" dist/${{ env.NAME }} out
@@ -365,12 +368,12 @@ jobs:
 
             macOS: al primo avvio clic destro › Apri. Android: consenti l'installazione da origini sconosciute; per farti comandare dal PC attiva il servizio in Impostazioni › Accessibilità › IP-DESK-CTRL.
 
-            Linux e Raspberry: `sudo apt install ./ip-desk-ctrl_…deb` · Fedora `sudo dnf install ./ip-desk-ctrl-…rpm` · openSUSE `sudo zypper install --allow-unsigned-rpm ./ip-desk-ctrl-…rpm` · Slackware `installpkg ip-desk-ctrl-…txz` · Arch `sudo pacman -U ./ip-desk-ctrl-…pkg.tar.zst` · AppImage: rendilo eseguibile e avvialo · Snap `sudo snap install --dangerous --classic ./ip-desk-ctrl_…snap` · Alpine: `apk add libstdc++ fontconfig libx11`, poi scompatta e avvia (con la sessione Wayland riavvia dopo l'installazione: serve la regola per mouse e tastiera).
+            Linux e Raspberry: `sudo apt install ./ip-desk-ctrl_…deb` (aggiunge anche l'archivio APT: le versioni nuove arrivano pure con `sudo apt upgrade`) · Fedora `sudo dnf install ./ip-desk-ctrl-…rpm` · openSUSE `sudo zypper install --allow-unsigned-rpm ./ip-desk-ctrl-…rpm` · Slackware `installpkg ip-desk-ctrl-…txz` · Arch `sudo pacman -U ./ip-desk-ctrl-…pkg.tar.zst` · AppImage: rendilo eseguibile e avvialo · Snap `sudo snap install --dangerous --classic ./ip-desk-ctrl_…snap` · Alpine: `apk add libstdc++ fontconfig libx11`, poi scompatta e avvia (con la sessione Wayland riavvia dopo l'installazione: serve la regola per mouse e tastiera).
             macOS con Homebrew: `brew tap ic8tem/ip-desk-ctrl https://github.com/ic8tem/IP-DESK-CTRL` e poi `brew install --cask ip-desk-ctrl`.
             macOS: concedi «Registrazione schermo» e «Accessibilità» in Impostazioni di Sistema › Privacy e sicurezza; per l'audio installa BlackHole 2ch.
             Le versioni *portatile* non richiedono installazione.
 
-            **Aggiornamenti automatici** per tutte le distribuzioni (controllo ogni 30 minuti, installazione quando nessuno è collegato), tranne Android e Chromebook (solo avviso, l'APK si installa a mano). I pacchetti .deb, .rpm, Arch e Slackware si aggiornano senza password; lo Snap chiede la password di amministratore.
+            **Aggiornamenti automatici** per tutte le distribuzioni (controllo ogni 5 minuti, installazione quando nessuno è collegato), tranne Android e Chromebook (solo avviso, l'APK si installa a mano). I pacchetti .deb, .rpm, Arch e Slackware si aggiornano senza password; lo Snap chiede la password di amministratore.
             Windows con Scoop: `scoop bucket add ip-desk-ctrl https://github.com/ic8tem/IP-DESK-CTRL` e poi `scoop install ip-desk-ctrl`. Chocolatey: il pacchetto `ip-desk-ctrl.…nupkg` è allegato qui (`choco install ip-desk-ctrl -s .`). Flatpak: `flatpak install --user ./IP-DESK-CTRL-…flatpak`.
             Lingue: 36, in Impostazioni › «Lingua».
             Video compresso H.264/H.265/AV1: serve ffmpeg su tutti e due i PC (Windows: Impostazioni › Scarica ffmpeg; Linux: sudo apt install ffmpeg o sudo dnf install ffmpeg-free; Mac: brew install ffmpeg).
@@ -408,6 +411,55 @@ jobs:
             git commit -m "Homebrew, Scoop, winget: IP-DESK-CTRL $VERSION [skip ci]"
             git fetch -q origin main && git rebase -q origin/main && git push -q origin HEAD:main || echo "::warning::manifesti non aggiornati"
           fi
+
+  # (miglioria di Claude) Archivio APT firmato sul ramo «apt» (solo l'ultima versione, ramo riscritto a ogni release):
+  # https://raw.githubusercontent.com/ic8tem/IP-DESK-CTRL/apt stable main. Serve il segreto APT_GPG_KEY.
+  apt:
+    needs: release
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archivio APT
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APT_KEY: ${{ secrets.APT_GPG_KEY }}
+        run: |
+          if [ -z "$APT_KEY" ]; then echo "::warning::APT_GPG_KEY non impostato: archivio APT non aggiornato"; exit 0; fi
+          v=$(tr -d '[:space:]' < VERSION)
+          command -v apt-ftparchive >/dev/null && command -v dpkg-scanpackages >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq apt-utils dpkg-dev; }
+          export GNUPGHOME=$(mktemp -d); chmod 700 "$GNUPGHOME"
+          echo "$APT_KEY" | gpg -q --batch --import
+          FPR=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/{print $10; exit}')
+          R=$(mktemp -d); mkdir -p "$R/pool/main"
+          gh release download "v$v" -p "*.deb" -D "$R/pool/main"
+          cp packaging/linux/ip-desk-ctrl-archive-keyring.gpg packaging/linux/ip-desk-ctrl-archive-keyring.asc "$R/"
+          cd "$R"
+          for a in amd64 arm64 armhf; do
+            d=dists/stable/main/binary-$a; mkdir -p $d
+            dpkg-scanpackages --arch $a pool/ > $d/Packages
+            gzip -9kf $d/Packages
+          done
+          apt-ftparchive -o APT::FTPArchive::Release::Origin=IC8TEM -o APT::FTPArchive::Release::Label=IP-DESK-CTRL \
+            -o APT::FTPArchive::Release::Suite=stable -o APT::FTPArchive::Release::Codename=stable \
+            -o APT::FTPArchive::Release::Architectures="amd64 arm64 armhf" -o APT::FTPArchive::Release::Components=main \
+            release dists/stable > dists/stable/Release
+          gpg --batch --yes -u "$FPR" --clearsign -o dists/stable/InRelease dists/stable/Release
+          gpg --batch --yes -u "$FPR" -abs -o dists/stable/Release.gpg dists/stable/Release
+          cat > README.md <<TXT
+          Archivio APT di IP-DESK-CTRL $v (Debian, Ubuntu, Mint, Raspberry Pi OS).
+          Il pacchetto .deb lo aggiunge da solo; a mano:
+              sudo curl -fsSLo /usr/share/keyrings/ip-desk-ctrl-archive-keyring.gpg https://raw.githubusercontent.com/ic8tem/IP-DESK-CTRL/apt/ip-desk-ctrl-archive-keyring.gpg
+              echo "deb [signed-by=/usr/share/keyrings/ip-desk-ctrl-archive-keyring.gpg] https://raw.githubusercontent.com/ic8tem/IP-DESK-CTRL/apt stable main" | sudo tee /etc/apt/sources.list.d/ip-desk-ctrl.list
+              sudo apt update && sudo apt install ip-desk-ctrl
+          TXT
+          git init -q -b apt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Archivio APT: IP-DESK-CTRL $v [skip ci]"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apt:apt
+          rm -rf "$GNUPGHOME"
 
   # Chocolatey: pacchetto .nupkg allegato alla release; si pubblica su chocolatey.org solo se c'è il segreto CHOCOLATEY_API_KEY
   chocolatey:

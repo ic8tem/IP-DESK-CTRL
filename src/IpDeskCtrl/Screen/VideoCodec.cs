@@ -61,6 +61,56 @@ namespace IpDeskCtrl.Screen
             }
         }
 
+        // ------------------------------------------------------------------ (miglioria di Claude) disinstallazione
+        /// <summary>ffmpeg messo da IP-DESK-CTRL (cartella dati o del programma): si può togliere da qui.</summary>
+        public static bool Removable
+        {
+            get
+            {
+                string? p = Path;
+                if (p == null) return false;
+                string dir = System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(p)) ?? "";
+                static string N(string d) => System.IO.Path.GetFullPath(d).TrimEnd('\\', '/');
+                return string.Equals(N(dir), N(LocalFolder), StringComparison.OrdinalIgnoreCase)
+                    || string.Equals(N(dir), N(AppContext.BaseDirectory), StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
+        /// <summary>
+        /// Toglie ffmpeg messo da IP-DESK-CTRL. Quello nella cartella del programma (installatore) si toglie con i diritti
+        /// di amministratore (Windows chiede il permesso) e lascia il segno «ffmpeg-tolto», così l'aggiornamento non lo
+        /// riscarica. "" = tolto.
+        /// </summary>
+        public static string Remove()
+        {
+            var errs = new List<string>();
+            foreach (string dir in new[] { LocalFolder, AppContext.BaseDirectory })
+            {
+                string f = System.IO.Path.Combine(dir, ExeName);
+                if (!File.Exists(f)) continue;
+                try { File.Delete(f); }
+                catch (UnauthorizedAccessException) when (OperatingSystem.IsWindows())
+                {
+                    try
+                    {
+                        string exe = Environment.ProcessPath ?? "";
+                        var psi = new ProcessStartInfo(exe) { UseShellExecute = true, Verb = "runas" };
+                        psi.ArgumentList.Add("--togli-ffmpeg");
+                        psi.ArgumentList.Add(dir.TrimEnd('\\'));
+                        using var pr = Process.Start(psi);
+                        pr?.WaitForExit(30_000);
+                        if (File.Exists(f)) errs.Add(L.T("serve il permesso di amministratore"));
+                    }
+                    catch (Exception ex) { errs.Add(ex.Message); }
+                }
+                catch (IOException) { errs.Add(L.T("è in uso: chiudi i collegamenti aperti e riprova")); }
+                catch (Exception ex) { errs.Add(ex.Message); }
+            }
+            Rescan();
+            SessionLog.Write("VIDEO ffmpeg " + (errs.Count == 0 ? "disinstallato" : "non disinstallato: " + string.Join("; ", errs)));
+            return string.Join("; ", errs);
+        }
+
         public static void Rescan() { lock (_lock) { _searched = false; _decoders = null; } _encoders = null; }
 
         // ------------------------------------------------------------------ decodificatori (visore)

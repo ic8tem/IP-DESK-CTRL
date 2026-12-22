@@ -66,19 +66,33 @@ namespace IpDeskCtrl.UI
         }
 
         /// <summary>Riquadro mentre questo PC è comandato da un altro.</summary>
-        public static Control Controlled(HostSession hs, string who)
+        public static Control Controlled(HostSession hs, string who, bool forceFull = false) =>
+            Controlled(who, hs.InputAllowed, on => hs.Node.SetIncomingInput(on),
+                () => { foreach (var o in hs.Node.Observers) o.Close(L.T("chiuso dall'utente dell'altro PC")); hs.Close(L.T("chiuso dall'utente dell'altro PC")); },
+                () =>
+                {
+                    if (hs.IsClosed) return null;
+                    int obs = hs.Node.Observers.Count;
+                    return L.T("da ") + HostSession.Duration(DateTime.UtcNow - hs.Started) + " · " + hs.Route + (obs > 0 ? L.F(" · altri {0} collegati", obs) : "");
+                }, forceFull);
+
+        /// <summary>
+        /// (miglioria di Claude) Il riquadro «Questo PC è comandato da…» per qualsiasi sessione: anche quelle del servizio
+        /// di Windows, che prima non lo mostravano. <paramref name="status"/> = riga sotto il titolo (null = sessione finita).
+        /// </summary>
+        public static Control Controlled(string who, bool inputAllowed, Action<bool> setInput, Action disconnect, Func<string?> status, bool forceFull = false)
         {
-            var input = new CheckBox { Content = L.T("Mouse e tastiera"), IsChecked = hs.InputAllowed };
-            input.IsCheckedChanged += (_, _) => hs.Node.SetIncomingInput(input.IsChecked == true);
+            var input = new CheckBox { Content = L.T("Mouse e tastiera"), IsChecked = inputAllowed };
+            input.IsCheckedChanged += (_, _) => setInput(input.IsChecked == true);
             var stop = Ui.Btn(L.T("Disconnetti"), true);
-            stop.Click += (_, _) => { foreach (var o in hs.Node.Observers) o.Close(L.T("chiuso dall'utente dell'altro PC")); hs.Close(L.T("chiuso dall'utente dell'altro PC")); };
+            stop.Click += (_, _) => disconnect();
             var time = Ui.Sub("", 12);
             var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
             timer.Tick += (_, _) =>
             {
-                if (hs.IsClosed) { timer.Stop(); return; }
-                int obs = hs.Node.Observers.Count;
-                time.Text = L.T("da ") + HostSession.Duration(DateTime.UtcNow - hs.Started) + " · " + hs.Route + (obs > 0 ? L.F(" · altri {0} collegati", obs) : "");
+                string? st = status();
+                if (st == null) { timer.Stop(); return; }
+                time.Text = st;
             };
             timer.Start();
             // (miglioria di Claude) «–» riduce il riquadro a una riga sola; un clic sulla riga lo riapre.
@@ -109,6 +123,7 @@ namespace IpDeskCtrl.UI
             }
             shrink.Click += (_, _) => { Shell.CornerSmall = true; Shell.CornerSmallChanged?.Invoke(true); Show(true); };
             grow.Click += (_, _) => { Shell.CornerSmall = false; Shell.CornerSmallChanged?.Invoke(false); Show(false); };
+            if (forceFull) { Shell.CornerSmall = false; Shell.CornerSmallChanged?.Invoke(false); }
             Show(Shell.CornerSmall);
             return border;
         }
@@ -149,6 +164,39 @@ namespace IpDeskCtrl.UI
                 Ui.Row(10, log, share, support, close));
             var h = Shell.Current.ShowDialog(L.T("Informazioni e licenze"), content, 640, false);
             close.Click += (_, _) => h.Close();
+        }
+
+        /// <summary>
+        /// (miglioria di Claude) Dopo quanto si chiudono da soli i collegamenti verso altri PC senza mouse né tastiera.
+        /// Chiesto a ogni avvio finché non si sceglie «Nessun limite»; poi resta nelle impostazioni.
+        /// </summary>
+        public static void IdleLimit(AppSettings s, Action? saved = null)
+        {
+            int cur = Math.Max(1, s.IdleLimitMin);
+            var hours = new NumericUpDown { Minimum = 0, Maximum = 72, Increment = 1, Value = cur / 60, FormatString = "0", Width = 130 };
+            var mins = new NumericUpDown { Minimum = 0, Maximum = 59, Increment = 5, Value = cur % 60, FormatString = "0", Width = 130 };
+            var none = new CheckBox { Content = L.T("Nessun limite (non chiederlo più all'avvio)"), IsChecked = s.IdleNoLimit };
+            void Sync() { hours.IsEnabled = mins.IsEnabled = none.IsChecked != true; }
+            none.IsCheckedChanged += (_, _) => Sync();
+            Sync();
+            var ok = Ui.Btn(L.T("OK"), true);
+            static TextBlock Lbl(string t) => new() { Text = t, VerticalAlignment = VerticalAlignment.Center };
+            var content = Ui.Col(10, Ui.H1(L.T("Collegamenti inattivi")),
+                Ui.Sub(L.T("Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).")),
+                Ui.Row(10, hours, Lbl(L.T("ore")), mins, Lbl(L.T("minuti"))),
+                none,
+                Ui.Sub(L.T("Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».")),
+                Ui.Row(10, ok));
+            var h = Shell.Current.ShowDialog(L.T("Collegamenti inattivi"), content, 520, false);
+            ok.Click += (_, _) =>
+            {
+                s.IdleNoLimit = none.IsChecked == true;
+                if (!s.IdleNoLimit) s.IdleLimitMin = Math.Max(1, (int)(hours.Value ?? 0) * 60 + (int)(mins.Value ?? 0));
+                s.Save();
+                SessionLog.Write(s.IdleNoLimit ? "IMPOSTAZIONI collegamenti inattivi: nessun limite" : $"IMPOSTAZIONI collegamenti inattivi: si chiudono dopo {s.IdleLimitMin} min senza comandi");
+                saved?.Invoke();
+                h.Close();
+            };
         }
 
         private static bool _crashShown;

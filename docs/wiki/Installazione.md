@@ -94,6 +94,8 @@ Il programma controlla all'avvio e poi **ogni 5 minuti** se c'è una versione nu
 
 Con **Aggiornamenti automatici** (Impostazioni, attivo di serie) il riquadro si apre da solo e l'aggiornamento parte dopo 60 secondi; se ci sono collegamenti aperti aspetta che si chiudano, così non interrompe nessuno; **Più tardi** lo ferma per quella versione, e resta il pulsante in alto a destra. Su Android si apre solo l'avviso: l'APK va installato a mano.
 
+**Debian, Ubuntu, Mint e Raspberry Pi OS** (dalla 0.7.0): il `.deb` aggiunge anche l'archivio APT firmato di IP-DESK-CTRL, quindi le versioni nuove arrivano pure con `sudo apt update && sudo apt upgrade` e con gli aggiornamenti software della distribuzione. Togliendo il pacchetto se ne va anche l'archivio.
+
 L'aggiornamento:
 
 1. scarica il file giusto per il tuo sistema e controlla che sia identico a quello pubblicato (impronta SHA-256 di GitHub);

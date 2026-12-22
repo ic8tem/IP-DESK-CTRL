@@ -101,6 +101,9 @@ namespace IpDeskCtrl.Net
         public const byte WindowList = 0xA5;       // visore -> host: (vuoto) chiede le finestre; host -> visore: i32 n | n × (i64 | str titolo | str programma) (miglioria di Claude)
         public const byte WindowToVirtual = 0xA6;  // visore -> host: i64 finestra da spostare su un nuovo monitor virtuale (miglioria di Claude)
         public const byte OpenMonitor = 0xA7;      // host -> visore: i32 monitor da aprire in una nuova finestra (miglioria di Claude)
+        public const byte InputReset = 0xA8;     // visore -> host: u8 passo (1 = il puntatore non si muove: ricrea mouse e tastiera; 2 = idem e spiega) (miglioria di Claude)
+        public const byte InputStatus = 0xA9;    // host -> visore: u8 passo | str motivo ("" = mouse e tastiera a posto) (miglioria di Claude)
+        public const byte OthersConnected = 0xAA; // host -> visore: i32 n | n × (str numero | str nome del PC): gli altri collegati insieme (miglioria di Claude)
         public const byte VirtualDisplays = 0xA1; // host -> visore: i32 monitor virtuali (-1 = driver assente); visore -> host: i32 quanti ne vuole (miglioria di Claude)
         public const byte ViewSize = 0x8F;       // visore -> host: i32 w, i32 h spazio della finestra in pixel veri (0 = immagine intera, zoom)
         public const byte Draw = 0x89;           // visore -> host: u8 op (0 continua, 1 nuovo tratto, 2 cancella), u16 n, n × (u16 x, u16 y) in 0..65535
