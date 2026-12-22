@@ -96,6 +96,9 @@ jobs:
       - name: Pacchetti Linux
         if: startsWith(matrix.rid, 'linux')
         shell: bash
+        env:
+          # (miglioria di Claude) il .deb aggiunge l'archivio APT solo se c'è la chiave per firmarlo
+          APT_REPO: ${{ secrets.APT_GPG_KEY != '' && '1' || '' }}
         run: |
           chmod +x packaging/linux/*.sh
           packaging/linux/make-deb.sh ${{ matrix.rid }} "$VERSION" dist/${{ env.NAME }} out
@@ -370,7 +373,7 @@ jobs:
             macOS: concedi «Registrazione schermo» e «Accessibilità» in Impostazioni di Sistema › Privacy e sicurezza; per l'audio installa BlackHole 2ch.
             Le versioni *portatile* non richiedono installazione.
 
-            **Aggiornamenti automatici** per tutte le distribuzioni (controllo ogni 30 minuti, installazione quando nessuno è collegato), tranne Android e Chromebook (solo avviso, l'APK si installa a mano). I pacchetti .deb, .rpm, Arch e Slackware si aggiornano senza password; lo Snap chiede la password di amministratore.
+            **Aggiornamenti automatici** per tutte le distribuzioni (controllo ogni 5 minuti, installazione quando nessuno è collegato), tranne Android e Chromebook (solo avviso, l'APK si installa a mano). I pacchetti .deb, .rpm, Arch e Slackware si aggiornano senza password; lo Snap chiede la password di amministratore.
             Windows con Scoop: `scoop bucket add ip-desk-ctrl https://github.com/ic8tem/IP-DESK-CTRL` e poi `scoop install ip-desk-ctrl`. Chocolatey: il pacchetto `ip-desk-ctrl.…nupkg` è allegato qui (`choco install ip-desk-ctrl -s .`). Flatpak: `flatpak install --user ./IP-DESK-CTRL-…flatpak`.
             Lingue: 36, in Impostazioni › «Lingua».
             Video compresso H.264/H.265/AV1: serve ffmpeg su tutti e due i PC (Windows: Impostazioni › Scarica ffmpeg; Linux: sudo apt install ffmpeg o sudo dnf install ffmpeg-free; Mac: brew install ffmpeg).

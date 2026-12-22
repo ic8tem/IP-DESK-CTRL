@@ -88,7 +88,8 @@ namespace IpDeskCtrl.UI
             // (miglioria di Claude) all'avvio si chiede dopo quanto chiudere i collegamenti inattivi (finché non si sceglie «Nessun limite»)
             AttachedToVisualTree += (_, _) =>
             {
-                if (_idleAsked || _s.IdleNoLimit) return;
+                // dopo un aggiornamento automatico il programma si riapre da solo: lì non si chiede (nessuno l'ha avviato)
+                if (_idleAsked || _s.IdleNoLimit || Environment.GetCommandLineArgs().Contains(Updater.AfterUpdateArg)) return;
                 _idleAsked = true;
                 DispatcherTimer.RunOnce(() => Dialogs.IdleLimit(_s), TimeSpan.FromSeconds(1.5));
             };
