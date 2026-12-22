@@ -847,5 +847,7 @@
  "Resta collegato": "เชื่อมต่อต่อไป",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} ก็เชื่อมต่อกับพีซีระยะไกลด้วย: พวกคุณควบคุมร่วมกัน",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "คนอื่นตัดการเชื่อมต่อแล้ว: ตอนนี้มีแค่คุณบนพีซีระยะไกล",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "หนึ่งในคนอื่นตัดการเชื่อมต่อ ยังเชื่อมต่ออยู่: {0}"
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "หนึ่งในคนอื่นตัดการเชื่อมต่อ ยังเชื่อมต่ออยู่: {0}",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "โปรเซสระบบของ IP-DESK-CTRL บนพีซีระยะไกลไม่ตอบสนอง: กำลังเริ่มใหม่ หน้าจอ เมาส์ และคีย์บอร์ดจะกลับมาในไม่ช้า",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "ตัวชี้ของพีซีระยะไกลไม่ขยับทั้งที่คำสั่งมาถึง: อาจมีโปรแกรมด้านหน้าตรึงไว้ (เกมหรือหน้าต่างเต็มจอ) ถ้ายังเป็นอยู่ ให้ตัดการเชื่อมต่อแล้วเชื่อมต่อใหม่"
 }

@@ -847,5 +847,7 @@
  "Resta collegato": "הישאר מחובר",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "גם {0} מחובר למחשב המרוחק: אתם שולטים בו יחד.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "האחרים התנתקו: עכשיו רק אתה במחשב המרוחק.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "אחד האחרים התנתק; עדיין מחוברים: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "אחד האחרים התנתק; עדיין מחוברים: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "תהליך המערכת של IP-DESK-CTRL במחשב המרוחק לא מגיב: אני מפעיל אותו מחדש, המסך, העכבר והמקלדת יחזרו בקרוב.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "הסמן של המחשב המרוחק לא זז אף שהפקודות מגיעות: אולי תוכנה בחזית מחזיקה אותו (משחק או חלון במסך מלא). אם זה לא עובר, התנתק והתחבר מחדש."
 }

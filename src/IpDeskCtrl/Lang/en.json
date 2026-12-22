@@ -847,5 +847,7 @@
  "Resta collegato": "Stay connected",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} is also connected to the remote PC: you control it together.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "The others disconnected: now you are the only one on the remote PC.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "One of the others disconnected; still connected: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "One of the others disconnected; still connected: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "The IP-DESK-CTRL system process on the remote PC is not responding: restarting it, screen, mouse and keyboard will be back shortly.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "The remote PC's pointer does not move even though the commands arrive: maybe a program in the foreground is holding it (a game or a full-screen window). If it persists, disconnect and reconnect."
 }

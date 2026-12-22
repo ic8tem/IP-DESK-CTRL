@@ -102,6 +102,12 @@ namespace IpDeskCtrl.Screen
         /// <summary>Desktop su cui si trova ora il thread chiamante ("" se non è mai stato spostato).</summary>
         public static string ThreadDesktopName => _threadDeskName ?? "";
 
+        // (miglioria di Claude) il servizio gira nella sessione 0, dove il desktop dell'utente non si vede mai: lì
+        // «nessun desktop» non vuol dire «PC bloccato» ma «processo di sistema non raggiungibile» (avvisi falsi della 0.7.0)
+        public static bool InSession0 { get; } = OperatingSystem.IsWindows() && CurrentSessionId() == 0;
+        private static int CurrentSessionId() { try { return System.Diagnostics.Process.GetCurrentProcess().SessionId; } catch { return -1; } }
+        public static string HelperDownNote => L.T("Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.");
+
         public static string LockedNote => L.T("Il PC remoto è bloccato (schermata di blocco o di accesso) oppure mostra una finestra di sicurezza (UAC, Ctrl+Alt+Canc): ") +
                                            L.T("Windows non la lascia vedere né comandare. Sbloccalo e l'immagine torna da sola.");
         [DllImport("gdi32.dll")] public static extern IntPtr CreateCompatibleDC(IntPtr hdc);
@@ -160,7 +166,7 @@ namespace IpDeskCtrl.Screen
             string desktop = FollowInputDesktop ? Win32.FollowInputDesktop() : Win32.InputDesktopName();
             if (!FollowInputDesktop && (desktop.Length == 0 || !desktop.Equals("Default", StringComparison.OrdinalIgnoreCase)))
             {
-                Note = Win32.LockedNote + (desktop.Length > 0 ? L.F(" (desktop attivo: {0})", desktop) : "");
+                Note = Win32.InSession0 ? Win32.HelperDownNote : Win32.LockedNote + (desktop.Length > 0 ? L.F(" (desktop attivo: {0})", desktop) : "");
                 return false;
             }
 

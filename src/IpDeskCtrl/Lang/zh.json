@@ -847,5 +847,7 @@
  "Resta collegato": "保持连接",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} 也连接到了远程电脑:你们一起控制它。",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "其他人已断开:现在远程电脑上只有你。",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "其他人中有一位已断开;仍在连接:{0}。"
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "其他人中有一位已断开;仍在连接:{0}。",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "远程电脑上的 IP-DESK-CTRL 系统进程没有响应:正在重启,屏幕、鼠标和键盘很快就会恢复。",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "命令已经到达,但远程电脑的指针不动:可能是前台的某个程序把它锁住了(游戏或全屏窗口)。如果一直这样,请断开后重新连接。"
 }

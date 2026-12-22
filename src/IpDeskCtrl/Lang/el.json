@@ -847,5 +847,7 @@
  "Resta collegato": "Μείνε συνδεδεμένος",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "Στον απομακρυσμένο υπολογιστή είναι συνδεδεμένος και ο {0}: τον χειρίζεστε μαζί.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Οι άλλοι αποσυνδέθηκαν: τώρα στον απομακρυσμένο υπολογιστή είσαι μόνο εσύ.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "Ένας από τους άλλους αποσυνδέθηκε· παραμένουν συνδεδεμένοι: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Ένας από τους άλλους αποσυνδέθηκε· παραμένουν συνδεδεμένοι: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "Η διεργασία συστήματος του IP-DESK-CTRL στον απομακρυσμένο υπολογιστή δεν αποκρίνεται: την επανεκκινώ, οθόνη, ποντίκι και πληκτρολόγιο επιστρέφουν σε λίγο.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "Ο δείκτης του απομακρυσμένου υπολογιστή δεν κινείται, αν και οι εντολές φτάνουν: ίσως τον κρατά ένα πρόγραμμα στο προσκήνιο (ένα παιχνίδι ή ένα παράθυρο πλήρους οθόνης). Αν συνεχιστεί, αποσυνδέσου και συνδέσου ξανά."
 }

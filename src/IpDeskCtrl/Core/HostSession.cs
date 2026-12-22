@@ -194,8 +194,9 @@ namespace IpDeskCtrl.Core
                 entry.Version = PeerVersion;
                 if (d.AlwaysAllow && !entry.AllowUnattended) { entry.AllowUnattended = true; P.S.Save(); }
                 if (d.AlwaysAllow) P.S.SetTrusted(PeerNumber, keyHex, true);
-                // (miglioria di Claude) mouse e tastiera pronti prima di dire «accettato»: i primi comandi non vanno persi
-                if (_allowInput) _input = InputSinks.Create();
+                // (miglioria di Claude) mouse e tastiera pronti prima di dire «accettato»: i primi comandi non vanno persi.
+                // Non nel servizio (sessione 0): lì valgono solo quelli del processo di sistema, che parte più sotto
+                if (_allowInput && !(OperatingSystem.IsWindows() && IpDeskCtrl.Screen.Win32.InSession0)) _input = InputSinks.Create();
                 _accepted = true;
                 _acceptedAt = DateTime.UtcNow;
                 await SendAsync(new MsgWriter(Msg.Accept).U8((byte)AcceptState.Accepted).Str(_allowInput ? "" : L.T("solo visione")).Build());
@@ -209,7 +210,14 @@ namespace IpDeskCtrl.Core
                     if (why.Length > 0) Note(why);
                 }
                 _screen = ScreenSources.Create();
-                if (_allowInput) _input ??= InputSinks.Create();
+                // (miglioria di Claude) dopo la preparazione mouse e tastiera si rifanno: nella 0.7.0 quelli creati prima
+                // restavano anche quando il processo di sistema era appena partito, e nel servizio non comandavano niente
+                if (_allowInput)
+                {
+                    var early = _input;
+                    _input = InputSinks.Create();
+                    if (early != null && !ReferenceEquals(early, _input)) { try { early.Dispose(); } catch { } }
+                }
                 SendMonitors();
                 var capture = new Thread(CaptureLoop) { IsBackground = true, Name = L.T("cattura schermo"), Priority = ThreadPriority.AboveNormal };
                 capture.Start();
@@ -304,22 +312,103 @@ namespace IpDeskCtrl.Core
             }
         }
 
-        // (miglioria di Claude) il puntatore non si muove: prima si ricreano mouse e tastiera, poi si spiega perché
-        private void ResetInput(int step)
+        // (miglioria di Claude) Controllo del mouse fatto qui, dove comandi e puntatore si vedono insieme e senza ritardi di
+        // rete (nella 0.7.0 lo faceva il visore, che scattava anche quando il puntatore arrivava solo in ritardo).
+        // Una «raffica» di comandi del mouse deve spostare il puntatore: se dopo 2 s e almeno 40 pixel di comandi è ancora
+        // fermo nello stesso punto, prima si rifanno mouse e tastiera, poi si dice a chi comanda il perché.
+        private readonly object _inLock = new();
+        private (int x, int y) _cursorNow = (int.MinValue, 0), _burstFrom, _lastTarget = (int.MinValue, 0);
+        private long _burstAt, _lastTargetAt, _inputOkAt, _resetIgnoredLogAt;
+        private int _burstDist, _selfStep;
+
+        private void NoteMove(int x, int y)
         {
-            if (_allowInput)
+            lock (_inLock)
             {
-                try
+                long now = Environment.TickCount64;
+                if (_burstAt == 0)
                 {
-                    var old = _input;
-                    if (old != null) { _pressed.ReleaseAll(old); old.Dispose(); }
-                    _input = InputSinks.Create();
+                    if (_cursorNow.x == int.MinValue) { _lastTarget = (x, y); return; }    // puntatore ancora mai letto
+                    _burstAt = now; _burstFrom = _cursorNow; _burstDist = 0;
+                    _lastTarget = _cursorNow;
                 }
-                catch (Exception ex) { SessionLog.Write("INGRESSO mouse e tastiera non ricreati: " + ex.Message); }
+                _burstDist += Math.Abs(x - _lastTarget.x) + Math.Abs(y - _lastTarget.y);
+                _lastTarget = (x, y); _lastTargetAt = now;
+            }
+        }
+
+        /// <summary>Dal giro di cattura: posizione vera del puntatore (coordinate dello schermo).</summary>
+        private void CheckInput(int cx, int cy)
+        {
+            int step;
+            lock (_inLock)
+            {
+                _cursorNow = (cx, cy);
+                if (_burstAt == 0) return;
+                long now = Environment.TickCount64;
+                bool moved = cx != _burstFrom.x || cy != _burstFrom.y;
+                bool atTarget = Math.Abs(cx - _lastTarget.x) <= 3 && Math.Abs(cy - _lastTarget.y) <= 3;
+                if (moved || atTarget)
+                {
+                    _inputOkAt = now; _burstAt = 0;
+                    if (_selfStep > 0) { _selfStep = 0; SessionLog.Write("INGRESSO il puntatore segue di nuovo i comandi"); }
+                    return;
+                }
+                if (now - _burstAt < 2000 || _burstDist < 40)
+                {
+                    if (now - _lastTargetAt > 3000) _burstAt = 0;      // comandi finiti senza conclusione: si ricomincia
+                    return;
+                }
+                _burstAt = 0;
+                if (_selfStep >= 2) return;                              // già spiegato a chi comanda
+                step = ++_selfStep;
+            }
+            if (step == 1)
+            {
+                RecreateInput();
+                SessionLog.Write($"INGRESSO arrivano i comandi del mouse da {Identity.Format(PeerNumber)} ma il puntatore resta fermo a {cx},{cy}: mouse e tastiera ricreati");
+                return;
             }
             string why = InputDiagnosis();
+            if (why.Length == 0)
+                why = L.T("Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.");
+            SessionLog.Write($"INGRESSO il puntatore resta fermo anche con mouse e tastiera nuovi: lo dico a {Identity.Format(PeerNumber)} · {why}");
+            if (AppVersion.Has(PeerCaps, "inputcheck")) Send(new MsgWriter(Msg.InputStatus).U8(2).Str(why).Build());
+        }
+
+        private void RecreateInput()
+        {
+            if (!_allowInput) return;
+            try
+            {
+                var old = _input;
+                _input = InputSinks.Create();
+                // i tasti premuti restano annotati: il loro rilascio arriva ai nuovi mouse e tastiera
+                if (old != null && !ReferenceEquals(old, _input)) old.Dispose();
+            }
+            catch (Exception ex) { SessionLog.Write("INGRESSO mouse e tastiera non ricreati: " + ex.Message); }
+        }
+
+        // Richiesta di un visore 0.7.0 (il suo controllo scattava anche con il puntatore solo in ritardo)
+        private void ResetInput(int step)
+        {
+            long now = Environment.TickCount64;
+            if (_inputOkAt > 0 && now - _inputOkAt < 8000)
+            {
+                // qui il puntatore segue i comandi: niente da rifare e nessun avviso (passo 0 = il visore non mostra niente)
+                if (now - _resetIgnoredLogAt > 60_000)
+                {
+                    _resetIgnoredLogAt = now;
+                    SessionLog.Write($"INGRESSO {Identity.Format(PeerNumber)} dice che il puntatore non segue, ma qui segue i comandi: nessun intervento (visore 0.7.0)");
+                }
+                Send(new MsgWriter(Msg.InputStatus).U8(0).Str("").Build());
+                return;
+            }
+            RecreateInput();
+            string why = InputDiagnosis();
             SessionLog.Write($"INGRESSO {Identity.Format(PeerNumber)} non vede muoversi il puntatore (passo {step}): mouse e tastiera ricreati" + (why.Length > 0 ? " · " + why : " · nessun problema trovato"));
-            Send(new MsgWriter(Msg.InputStatus).U8((byte)step).Str(why).Build());
+            // senza un motivo vero il visore non mostra niente (la 0.7.0 al passo 2 mostrava un avviso generico)
+            Send(new MsgWriter(Msg.InputStatus).U8((byte)(why.Length > 0 ? step : 0)).Str(why).Build());
         }
 
         private string InputDiagnosis()
@@ -329,9 +418,17 @@ namespace IpDeskCtrl.Core
             if (Environment.TickCount64 - _lastInputAt > 5000) return L.T("Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.");
             if (OperatingSystem.IsWindows())
             {
-                string desk = IpDeskCtrl.Screen.Win32.InputDesktopName();
-                if (desk.Length == 0 || !desk.Equals("Default", StringComparison.OrdinalIgnoreCase))
-                    return IpDeskCtrl.Screen.Win32.LockedNote + (_access.svc == 1 ? "" : " " + L.T("Con il servizio di Windows installato sul PC remoto si comanda anche lì."));
+                // (miglioria di Claude) con il processo di sistema mouse e tastiera arrivano anche sulla schermata di blocco
+                // e su UAC; nel servizio (sessione 0) il desktop dell'utente non si legge: «PC bloccato» era un avviso falso
+                var helper = IpDeskCtrl.Screen.WinHelper.Current;
+                bool viaHelper = _input is IpDeskCtrl.Screen.HelperInput && helper != null && helper.Alive;
+                if (!viaHelper)
+                {
+                    if (IpDeskCtrl.Screen.Win32.InSession0) return IpDeskCtrl.Screen.Win32.HelperDownNote;
+                    string desk = IpDeskCtrl.Screen.Win32.InputDesktopName();
+                    if (desk.Length == 0 || !desk.Equals("Default", StringComparison.OrdinalIgnoreCase))
+                        return IpDeskCtrl.Screen.Win32.LockedNote + (_access.svc == 1 ? "" : " " + L.T("Con il servizio di Windows installato sul PC remoto si comanda anche lì."));
+                }
             }
             if (_input.Note.Length > 0) return _input.Note;
             return "";
@@ -619,11 +716,12 @@ namespace IpDeskCtrl.Core
             {
                 switch (r.Type)
                 {
-                    case Msg.MouseMove: { var (x, y) = Map(r.I32(), r.I32()); sink.MoveTo(x, y); _mouseX = x; _mouseY = y; break; }
+                    case Msg.MouseMove: { var (x, y) = Map(r.I32(), r.I32()); NoteMove(x, y); sink.MoveTo(x, y); _mouseX = x; _mouseY = y; break; }
                     case Msg.MouseButton:
                     {
                         int b = r.U8(); bool down = r.Bool();
                         var (x, y) = Map(r.I32(), r.I32());
+                        NoteMove(x, y);      // (miglioria di Claude) anche un tocco o un clic sposta il puntatore
                         sink.MoveTo(x, y);
                         _mouseX = x; _mouseY = y;
                         sink.Button(b, down);
@@ -1265,6 +1363,7 @@ namespace IpDeskCtrl.Core
         {
             var c = _screen?.Cursor();
             if (c == null) return;
+            CheckInput(c.Value.x, c.Value.y);       // (miglioria di Claude) i comandi del mouse spostano davvero il puntatore?
             int cx = (int)Math.Round((c.Value.x - area.X) * (double)f.Width / Math.Max(1, area.W));
             int cy = (int)Math.Round((c.Value.y - area.Y) * (double)f.Height / Math.Max(1, area.H));
             if (cx == lastCx && cy == lastCy) return;

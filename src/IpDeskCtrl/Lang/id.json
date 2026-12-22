@@ -847,5 +847,7 @@
  "Resta collegato": "Tetap terhubung",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} juga terhubung ke PC jarak jauh: kalian mengendalikannya bersama.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Yang lain sudah terputus: sekarang hanya Anda di PC jarak jauh.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "Salah satu yang lain terputus; masih terhubung: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Salah satu yang lain terputus; masih terhubung: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "Proses sistem IP-DESK-CTRL di PC jarak jauh tidak merespons: sedang dimulai ulang, layar, mouse, dan keyboard akan segera kembali.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "Penunjuk PC jarak jauh tidak bergerak meski perintah sampai: mungkin program di latar depan menahannya (game atau jendela layar penuh). Jika terus begitu, putuskan lalu sambungkan lagi."
 }

@@ -847,5 +847,7 @@
  "Resta collegato": "Förbli ansluten",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "Även {0} är ansluten till fjärrdatorn: ni styr den tillsammans.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "De andra har kopplat från: nu är bara du på fjärrdatorn.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "En av de andra har kopplat från; fortfarande anslutna: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "En av de andra har kopplat från; fortfarande anslutna: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "IP-DESK-CTRL:s systemprocess på fjärrdatorn svarar inte: den startas om, skärm, mus och tangentbord är snart tillbaka.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "Fjärrdatorns pekare rör sig inte trots att kommandona kommer fram: kanske håller ett program i förgrunden fast den (ett spel eller ett fönster i helskärm). Om det fortsätter, koppla från och anslut igen."
 }
