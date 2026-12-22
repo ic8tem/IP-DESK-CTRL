@@ -3,6 +3,11 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.7.1 — 22 dicembre 2026
+- **Mouse e tastiera con il servizio di Windows**: nella 0.7.0, sui PC con il servizio, mouse e tastiera venivano preparati prima che si collegasse il processo di sistema e non comandavano finché non venivano rifatti (con un visore più vecchio, mai). Ora si preparano di nuovo appena il processo di sistema è collegato.
+- **Niente più «Il PC remoto è bloccato» falsi**: il servizio non vede il desktop dell'utente e lo scambiava per un PC bloccato. Ora, se serve, dice che il processo di sistema si sta riavviando.
+- **Controllo del mouse fatto dal PC comandato**: lì comandi e puntatore si vedono insieme, senza ritardi di rete (nella 0.7.0 lo faceva il visore e scattava anche quando il puntatore arrivava solo in ritardo). Interviene solo se il puntatore resta fermo mentre arrivano i comandi, e l'avviso compare solo con un motivo vero. Le richieste dei visori 0.7.0 vengono ignorate quando il puntatore segue: niente più trascinamenti interrotti.
+
 ## 0.7.0 — 22 dicembre 2026
 - **Mouse che non comanda il PC remoto**: mouse e tastiera del PC comandato sono pronti prima che il collegamento venga accettato (prima potevano arrivare dopo). Se il puntatore remoto non segue il mouse, il programma riprova da solo; se non basta, scrive il motivo: PC remoto bloccato, finestra UAC, solo visione o comandi che non arrivano. Con il PC remoto bloccato o sulla finestra UAC propone **Installa il servizio sul PC remoto…**. Un trascinamento rimasto «appeso» si sblocca da solo.
 - **Ctrl+C sul PC remoto → Ctrl+V qui** per i file: funziona anche la prima volta (prima il primo annuncio veniva preso per file copiati prima del collegamento).

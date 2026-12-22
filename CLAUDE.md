@@ -40,6 +40,7 @@ Autore: Costantino Cerrotta IC8TEM. Rispondere sempre in **italiano**.
 - «Schermo nero» dopo il collegamento dal telefono in rete mobile verso 727 747 6528: serve il registro completo da «SESSIONE» in poi. Router di casa (192.168.68.x, TP-Link Deco?) senza UPnP: consigliato attivarlo.
 - Pulsante Start sui monitor virtuali (0.6.4: puntatore corretto con SetCursorPos): da confermare con una prova reale.
 - Drag & drop verso il proprio PC (0.5.41): da confermare con una prova reale; nel registro le righe «TRASCINAMENTO lasciato…».
+- **0.7.1**: con il servizio di Windows la 0.7.0 creava mouse e tastiera prima del processo di sistema (sessione 0, non comandavano) e diceva «PC bloccato» per errore; il controllo del mouse ora è sul PC comandato (`NoteMove`/`CheckInput` in HostSession, registro «INGRESSO … puntatore resta fermo…»), il visore non manda più InputReset. Da confermare con una prova reale col servizio.
 - **0.7.0 da confermare**: mouse che non comanda di IK7IMK (comandato 816 979 7208, visore 007 654 8381): nel registro «INGRESSO…», «comandi N» nella riga dei minuti, ripresa automatica (InputReset 0xA8/InputStatus 0xA9). Ctrl+C sul PC remoto → Ctrl+V qui per i file. Trascinamento sulla Scrivania da Mac/Linux.
 
 ## Già presenti (non rifarli)
