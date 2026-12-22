@@ -444,7 +444,7 @@ jobs:
           apt-ftparchive -o APT::FTPArchive::Release::Origin=IC8TEM -o APT::FTPArchive::Release::Label=IP-DESK-CTRL \
             -o APT::FTPArchive::Release::Suite=stable -o APT::FTPArchive::Release::Codename=stable \
             -o APT::FTPArchive::Release::Architectures="amd64 arm64 armhf" -o APT::FTPArchive::Release::Components=main \
-            release dists/stable > dists/stable/Release
+            release dists/stable > "$RUNNER_TEMP/Release" && mv "$RUNNER_TEMP/Release" dists/stable/Release   # fuori dalla cartella: il file Release non deve elencare sé stesso
           gpg --batch --yes -u "$FPR" --clearsign -o dists/stable/InRelease dists/stable/Release
           gpg --batch --yes -u "$FPR" -abs -o dists/stable/Release.gpg dists/stable/Release
           cat > README.md <<TXT
