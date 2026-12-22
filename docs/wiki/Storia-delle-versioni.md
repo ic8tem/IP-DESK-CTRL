@@ -3,6 +3,19 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.7.0 — 22 dicembre 2026
+- **Mouse che non comanda il PC remoto**: mouse e tastiera del PC comandato sono pronti prima che il collegamento venga accettato (prima potevano arrivare dopo). Se il puntatore remoto non segue il mouse, il programma riprova da solo; se non basta, scrive il motivo: PC remoto bloccato, finestra UAC, solo visione o comandi che non arrivano. Con il PC remoto bloccato o sulla finestra UAC propone **Installa il servizio sul PC remoto…**. Un trascinamento rimasto «appeso» si sblocca da solo.
+- **Ctrl+C sul PC remoto → Ctrl+V qui** per i file: funziona anche la prima volta (prima il primo annuncio veniva preso per file copiati prima del collegamento).
+- **Trascinamento verso Mac e Linux**: i file portati fuori dalla finestra del visore arrivano sulla Scrivania (con il PC remoto Windows).
+- **Più persone sullo stesso PC**: chi comanda insieme ad altri vede «Al PC remoto è collegato anche…» e l'avviso quando qualcuno si scollega.
+- **Collegamenti inattivi**: all'avvio si sceglie dopo quante ore o minuti senza mouse, tastiera o tocco un collegamento si chiude da solo, oppure **Nessun limite** (e non lo chiede più). Un minuto prima compare l'avviso con **Resta collegato**. Si cambia in Impostazioni › *Collegamenti inattivi*.
+- **Archivio APT firmato**: il `.deb` aggiunge l'archivio di IP-DESK-CTRL, così le versioni nuove arrivano anche con `sudo apt upgrade` e con gli aggiornamenti software della distribuzione, oltre che con l'aggiornamento automatico del programma.
+- **Disinstalla ffmpeg** in Impostazioni (su Windows; su Mac e Linux indica il comando di brew o apt).
+- **«Questo PC è comandato da…»** compare anche quando il collegamento passa dal servizio di Windows; nel riquadro della richiesta c'è **Mostra il riquadro**.
+- **Schermi grandi (4K)**: un avviso propone come vederli: grandezza naturale (100 %), testi più grandi (risoluzione adatta alla finestra) o adattati alla finestra.
+- **Rete**: due server MQTT cifrati in più (Eclipse IoT e Fluux), sempre prima di quelli non cifrati. Quando il collegamento passa dai server MQTT (ultima strada) un avviso spiega che l'immagine è lenta e come avere un collegamento veloce (UPnP sul router, Wi-Fi sul telefono).
+- **Registro delle sessioni**: tiene gli ultimi 30 giorni e annota meglio i problemi di mouse, tastiera e appunti.
+
 ## 0.6.7 — 18 dicembre 2026
 - **Immagine nitida in qualità automatica**: con la 0.6.6 la banda del video poteva scendere fino a 300 kbit/s anche su linee buone e l'immagine diventava sfocata e piena di aloni. Ora non scende sotto una soglia legata alla risoluzione (circa 1,5 Mbit/s a 1920×1080), cala al più del 30 % per volta e risale dopo 6 s senza blocchi.
 
