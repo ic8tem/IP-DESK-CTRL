@@ -847,5 +847,7 @@
  "Resta collegato": "ابقَ متصلًا",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} متصل أيضًا بالحاسوب البعيد: تتحكمان فيه معًا.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "قطع الآخرون الاتصال: أنت الآن وحدك على الحاسوب البعيد.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "قطع أحد الآخرين الاتصال؛ ما زال متصلًا: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "قطع أحد الآخرين الاتصال؛ ما زال متصلًا: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "عملية النظام الخاصة بـ IP-DESK-CTRL على الحاسوب البعيد لا تستجيب: أعيد تشغيلها، وستعود الشاشة والفأرة ولوحة المفاتيح بعد قليل.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "مؤشر الحاسوب البعيد لا يتحرك رغم وصول الأوامر: ربما يحتجزه برنامج في المقدمة (لعبة أو نافذة بملء الشاشة). إن استمر ذلك، اقطع الاتصال ثم أعد الاتصال."
 }

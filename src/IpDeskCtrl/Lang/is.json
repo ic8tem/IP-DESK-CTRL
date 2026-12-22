@@ -847,5 +847,7 @@
  "Resta collegato": "Vera áfram tengdur",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} er líka tengdur fjartölvunni: þið stjórnið henni saman.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Hinir hafa aftengst: nú ert þú einn á fjartölvunni.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "Einn hinna hefur aftengst; enn tengdir: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Einn hinna hefur aftengst; enn tengdir: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "Kerfisferli IP-DESK-CTRL á fjartölvunni svarar ekki: það er endurræst, skjár, mús og lyklaborð koma aftur innan skamms.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "Bendill fjartölvunnar hreyfist ekki þótt skipanirnar berist: kannski heldur forrit í forgrunni honum (leikur eða gluggi á öllum skjánum). Ef þetta heldur áfram skaltu aftengjast og tengjast aftur."
 }

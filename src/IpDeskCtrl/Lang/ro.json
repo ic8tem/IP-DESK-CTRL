@@ -847,5 +847,7 @@
  "Resta collegato": "Rămâi conectat",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "La PC-ul la distanță este conectat și {0}: îl comandați împreună.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Ceilalți s-au deconectat: acum pe PC-ul la distanță ești doar tu.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "Unul dintre ceilalți s-a deconectat; rămân conectați: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Unul dintre ceilalți s-a deconectat; rămân conectați: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "Procesul de sistem IP-DESK-CTRL de pe PC-ul la distanță nu răspunde: îl repornesc, ecranul, mouse-ul și tastatura revin imediat.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "Indicatorul PC-ului la distanță nu se mișcă deși comenzile ajung: poate un program din prim-plan îl reține (un joc sau o fereastră pe tot ecranul). Dacă nu trece, deconectează-te și reconectează-te."
 }

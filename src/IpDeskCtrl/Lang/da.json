@@ -847,5 +847,7 @@
  "Resta collegato": "Forbliv forbundet",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} er også forbundet til fjern-pc'en: I styrer den sammen.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "De andre har afbrudt: nu er det kun dig på fjern-pc'en.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "En af de andre har afbrudt; stadig forbundet: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "En af de andre har afbrudt; stadig forbundet: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "IP-DESK-CTRL's systemproces på fjern-pc'en svarer ikke: det genstartes, skærm, mus og tastatur er snart tilbage.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "Fjern-pc'ens markør bevæger sig ikke, selv om kommandoerne kommer frem: måske holder et program i forgrunden den fast (et spil eller et vindue i fuld skærm). Hvis det fortsætter, så afbryd og forbind igen."
 }

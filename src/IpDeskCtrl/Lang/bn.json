@@ -847,5 +847,7 @@
  "Resta collegato": "সংযুক্ত থাকুন",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "দূরবর্তী PC-তে {0}-ও সংযুক্ত: আপনারা একসাথে নিয়ন্ত্রণ করছেন।",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "অন্যরা বিচ্ছিন্ন হয়েছেন: এখন দূরবর্তী PC-তে শুধু আপনি।",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "অন্যদের একজন বিচ্ছিন্ন হয়েছেন; এখনও সংযুক্ত: {0}।"
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "অন্যদের একজন বিচ্ছিন্ন হয়েছেন; এখনও সংযুক্ত: {0}।",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "দূরের PC-তে IP-DESK-CTRL-এর সিস্টেম প্রক্রিয়া সাড়া দিচ্ছে না: আবার চালু করছি, স্ক্রিন, মাউস ও কিবোর্ড শিগগিরই ফিরে আসবে।",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "কমান্ড পৌঁছালেও দূরের PC-র পয়েন্টার নড়ছে না: হয়তো সামনে থাকা কোনো প্রোগ্রাম সেটি আটকে রাখছে (কোনো গেম বা পূর্ণ পর্দার উইন্ডো)। এমন চলতে থাকলে সংযোগ বিচ্ছিন্ন করে আবার সংযুক্ত হন।"
 }

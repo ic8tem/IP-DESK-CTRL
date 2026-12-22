@@ -113,7 +113,7 @@ namespace IpDeskCtrl.Input
                 int err = Marshal.GetLastWin32Error();
                 string desktop = Win32.InputDesktopName();
                 Note = desktop.Length == 0 || !desktop.Equals("Default", StringComparison.OrdinalIgnoreCase)
-                    ? Win32.LockedNote
+                    ? (Win32.InSession0 ? Win32.HelperDownNote : Win32.LockedNote)   // (miglioria di Claude) sessione 0: non è un PC bloccato
                     : $"Windows ha rifiutato mouse e tastiera (errore {err}): in primo piano c'è un programma avviato come amministratore. " +
                       "Avvia anche IP-DESK-CTRL come amministratore, oppure chiudi quel programma.";
             }

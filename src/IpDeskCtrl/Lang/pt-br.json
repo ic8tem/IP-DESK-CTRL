@@ -847,5 +847,7 @@
  "Resta collegato": "Continuar conectado",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} também está conectado ao PC remoto: vocês o controlam juntos.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Os outros se desconectaram: agora no PC remoto só está você.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "Um dos outros se desconectou; continuam conectados: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Um dos outros se desconectou; continuam conectados: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "O processo de sistema do IP-DESK-CTRL no PC remoto não responde: estou reiniciando, a tela, o mouse e o teclado voltam em instantes.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "O ponteiro do PC remoto não se move mesmo com os comandos chegando: talvez um programa em primeiro plano o esteja prendendo (um jogo ou uma janela em tela cheia). Se continuar, desconecte e conecte de novo."
 }

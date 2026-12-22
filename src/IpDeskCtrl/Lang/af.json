@@ -847,5 +847,7 @@
  "Resta collegato": "Bly gekoppel",
  "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} is ook aan die afgeleë rekenaar gekoppel: julle beheer dit saam.",
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Die ander het ontkoppel: nou is net jy op die afgeleë rekenaar.",
- "Uno degli altri si è scollegato; restano collegati: {0}.": "Een van die ander het ontkoppel; steeds gekoppel: {0}."
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Een van die ander het ontkoppel; steeds gekoppel: {0}.",
+ "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "Die stelselproses van IP-DESK-CTRL op die afgeleë rekenaar reageer nie: ek herbegin dit, skerm, muis en sleutelbord is binnekort terug.",
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "Die afgeleë rekenaar se wyser beweeg nie al kom die opdragte aan nie: dalk hou 'n program op die voorgrond dit vas ('n speletjie of 'n volskermvenster). As dit aanhou, ontkoppel en koppel weer."
 }
