@@ -1,21 +1,21 @@
 {
-    "version": "0.7.0",
+    "version": "0.7.1",
     "description": "Desktop remoto cifrato con numero fisso di 10 cifre",
     "homepage": "https://github.com/ic8tem/IP-DESK-CTRL",
     "license": "GPL-3.0-or-later",
     "notes": "IP-DESK-CTRL si aggiorna da solo (usa scoop update). Le impostazioni stanno in %APPDATA%\\IP-DESK-CTRL.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.0/IP-DESK-CTRL-0.7.0-win-x64-portatile.zip",
-            "hash": "dec72fb14496d1efcb52828b73252f931d9230c646ba7bde00ebddd658c13794"
+            "url": "https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.1/IP-DESK-CTRL-0.7.1-win-x64-portatile.zip",
+            "hash": "451dc269ece5b158cd4df22f93033330ddb105af2b60ab4d66cb1905a43f1ec1"
         },
         "32bit": {
-            "url": "https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.0/IP-DESK-CTRL-0.7.0-win-x86-portatile.zip",
-            "hash": "aa5d9bd97007160969839c9c566449fa3c0833c316a02fff56a0b0ad9bde0cd8"
+            "url": "https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.1/IP-DESK-CTRL-0.7.1-win-x86-portatile.zip",
+            "hash": "3f7b8f3241f7c0d82dc6de955f38db7987a56fff02a07d28a88cb28f707fa95e"
         },
         "arm64": {
-            "url": "https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.0/IP-DESK-CTRL-0.7.0-win-arm64-portatile.zip",
-            "hash": "29afe42657d4eb56877a84f8ed41215893df94bed479768f8aa239c25b19c809"
+            "url": "https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.1/IP-DESK-CTRL-0.7.1-win-arm64-portatile.zip",
+            "hash": "ba97338d3d3bdba0da66d1fef42e297d004eee96b521fbb3de602b1b80fe34b6"
         }
     },
     "bin": "IP-DESK-CTRL.exe",
