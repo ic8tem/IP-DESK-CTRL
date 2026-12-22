@@ -869,7 +869,7 @@ namespace IpDeskCtrl.Core
         {
             var clip = Platform.Clipboard;
             if (clip == null) return;
-            bool first = true;
+            bool firstPass = true;
             string lastProblem = "";
             while (!Cts.IsCancellationRequested)
             {
@@ -887,8 +887,8 @@ namespace IpDeskCtrl.Core
                     // (miglioria di Claude) il primo giro si annuncia sempre, anche «nessun file»: così il visore sa che i
                     // file copiati dopo sono nuovi e li porta di qua da solo (prima il primo annuncio veniva preso per
                     // «file già copiati prima del collegamento» e Ctrl+C sul PC remoto → Ctrl+V qui non funzionava)
-                    if (!first && SamePaths(files, _clipFiles)) continue;
-                    first = false;
+                    if (!firstPass && SamePaths(files, _clipFiles)) continue;
+                    firstPass = false;
                     _clipFiles = files;
                     var items = files.Count > 0 ? FromPaths(files) : new List<TransferItem>();
                     string first = files.Count > 0 ? System.IO.Path.GetFileName(files[0].TrimEnd('/', '\\')) : "";
