@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "So ist es gut: an das Fenster angepasst",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Über die MQTT-Server verbunden (letzter Ausweg): das Bild kommt langsam. Für eine schnelle Verbindung UPnP am Router mindestens eines der beiden PCs aktivieren oder das Telefon mit dem WLAN verbinden.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Kein Weg zwischen den beiden PCs: weder die direkte noch die umgekehrte noch die reine UDP-Verbindung noch das Relais über die MQTT-Server hat geklappt. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Vom Telefon im Mobilfunknetz: versuche es mit WLAN."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Vom Telefon im Mobilfunknetz: versuche es mit WLAN.",
+ "Nessun limite (non chiederlo più all'avvio)": "Kein Limit (beim Start nicht mehr fragen)",
+ "Collegamenti inattivi": "Inaktive Verbindungen",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Eine Verbindung zu einem anderen PC, bei der du so lange weder Maus, Tastatur noch Touch benutzt, schließt sich von selbst (eine Minute vorher erscheint ein Hinweis mit «Verbunden bleiben»).",
+ "ore": "Stunden",
+ "minuti": "Minuten",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Jederzeit änderbar unter Einstellungen › «Inaktive Verbindungen».",
+ "Collegamenti inattivi: ": "Inaktive Verbindungen: ",
+ "nessun limite": "kein Limit",
+ "si chiudono dopo {0}": "schließen nach {0}",
+ "{0} h": "{0} Std.",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Seit {0} keine Befehle: die Verbindung schließt in {1} s.",
+ "Resta collegato": "Verbunden bleiben",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "Mit dem entfernten PC ist auch {0} verbunden: ihr steuert ihn gemeinsam.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Die anderen haben sich getrennt: jetzt bist nur du am entfernten PC.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Einer der anderen hat sich getrennt; weiterhin verbunden: {0}."
 }

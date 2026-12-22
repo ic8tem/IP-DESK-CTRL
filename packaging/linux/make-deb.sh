@@ -42,6 +42,15 @@ Terminal=false
 Categories=Network;RemoteAccess;
 DESK
 
+# (miglioria di Claude) archivio APT: con la chiave e la sorgente installate, anche «apt upgrade» e gli aggiornamenti
+# software della distribuzione portano le versioni nuove (oltre all'aggiornamento automatico del programma)
+install -D -m 644 "$ROOT/packaging/linux/ip-desk-ctrl-archive-keyring.gpg" "$PKG/usr/share/keyrings/ip-desk-ctrl-archive-keyring.gpg"
+install -d "$PKG/etc/apt/sources.list.d"
+echo "deb [signed-by=/usr/share/keyrings/ip-desk-ctrl-archive-keyring.gpg] https://raw.githubusercontent.com/ic8tem/IP-DESK-CTRL/apt stable main" \
+  > "$PKG/etc/apt/sources.list.d/ip-desk-ctrl.list"
+chmod 644 "$PKG/etc/apt/sources.list.d/ip-desk-ctrl.list"
+echo "/etc/apt/sources.list.d/ip-desk-ctrl.list" > "$PKG/DEBIAN/conffiles"
+
 SIZE=$(du -sk "$PKG" | cut -f1)
 cat > "$PKG/DEBIAN/control" <<CTRL
 Package: ip-desk-ctrl

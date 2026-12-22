@@ -166,6 +166,39 @@ namespace IpDeskCtrl.UI
             close.Click += (_, _) => h.Close();
         }
 
+        /// <summary>
+        /// (miglioria di Claude) Dopo quanto si chiudono da soli i collegamenti verso altri PC senza mouse né tastiera.
+        /// Chiesto a ogni avvio finché non si sceglie «Nessun limite»; poi resta nelle impostazioni.
+        /// </summary>
+        public static void IdleLimit(AppSettings s, Action? saved = null)
+        {
+            int cur = Math.Max(1, s.IdleLimitMin);
+            var hours = new NumericUpDown { Minimum = 0, Maximum = 72, Increment = 1, Value = cur / 60, FormatString = "0", Width = 130 };
+            var mins = new NumericUpDown { Minimum = 0, Maximum = 59, Increment = 5, Value = cur % 60, FormatString = "0", Width = 130 };
+            var none = new CheckBox { Content = L.T("Nessun limite (non chiederlo più all'avvio)"), IsChecked = s.IdleNoLimit };
+            void Sync() { hours.IsEnabled = mins.IsEnabled = none.IsChecked != true; }
+            none.IsCheckedChanged += (_, _) => Sync();
+            Sync();
+            var ok = Ui.Btn(L.T("OK"), true);
+            static TextBlock Lbl(string t) => new() { Text = t, VerticalAlignment = VerticalAlignment.Center };
+            var content = Ui.Col(10, Ui.H1(L.T("Collegamenti inattivi")),
+                Ui.Sub(L.T("Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).")),
+                Ui.Row(10, hours, Lbl(L.T("ore")), mins, Lbl(L.T("minuti"))),
+                none,
+                Ui.Sub(L.T("Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».")),
+                Ui.Row(10, ok));
+            var h = Shell.Current.ShowDialog(L.T("Collegamenti inattivi"), content, 520, false);
+            ok.Click += (_, _) =>
+            {
+                s.IdleNoLimit = none.IsChecked == true;
+                if (!s.IdleNoLimit) s.IdleLimitMin = Math.Max(1, (int)(hours.Value ?? 0) * 60 + (int)(mins.Value ?? 0));
+                s.Save();
+                SessionLog.Write(s.IdleNoLimit ? "IMPOSTAZIONI collegamenti inattivi: nessun limite" : $"IMPOSTAZIONI collegamenti inattivi: si chiudono dopo {s.IdleLimitMin} min senza comandi");
+                saved?.Invoke();
+                h.Close();
+            };
+        }
+
         private static bool _crashShown;
 
         /// <summary>Se l'app si è chiusa per un errore (arresto.txt), lo mostra una volta e permette di condividerlo.</summary>

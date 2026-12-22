@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Ayos na ito: akma sa window",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Nakakonekta sa pamamagitan ng mga MQTT server (huling paraan): mabagal dumating ang larawan. Para sa mabilis na koneksyon, i-on ang UPnP sa router ng kahit isa sa dalawang PC, o ikonekta ang telepono sa Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Walang daan sa pagitan ng dalawang PC: hindi gumana ang direkta, pabaligtad, UDP lang, o ang relay sa mga MQTT server. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Mula sa teleponong nasa mobile data: subukang ikonekta ito sa Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Mula sa teleponong nasa mobile data: subukang ikonekta ito sa Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Walang limitasyon (huwag nang itanong sa pagsisimula)",
+ "Collegamenti inattivi": "Mga hindi aktibong koneksyon",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Ang koneksyon sa ibang PC na hindi mo ginagamitan ng mouse, keyboard o touch nang ganito katagal ay kusang nagsasara (isang minuto bago, may abiso na may «Manatiling nakakonekta»).",
+ "ore": "oras",
+ "minuti": "minuto",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Mababago anumang oras sa Mga Setting › «Mga hindi aktibong koneksyon».",
+ "Collegamenti inattivi: ": "Mga hindi aktibong koneksyon: ",
+ "nessun limite": "walang limitasyon",
+ "si chiudono dopo {0}": "nagsasara pagkatapos ng {0}",
+ "{0} h": "{0} oras",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Walang utos sa loob ng {0}: magsasara ang koneksyon sa {1} s.",
+ "Resta collegato": "Manatiling nakakonekta",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "Nakakonekta rin si {0} sa remote PC: magkasama ninyong kinokontrol.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Nadiskonekta na ang iba: ikaw na lang ang nasa remote PC.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Nadiskonekta ang isa sa iba; nakakonekta pa rin: {0}."
 }

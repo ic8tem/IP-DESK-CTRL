@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "このままでよい：ウィンドウに合わせる",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "MQTT サーバー経由で接続しました(最後の手段):画像の届きが遅くなります。高速に接続するには、2 台の PC の少なくとも一方のルーターで UPnP を有効にするか、電話を Wi-Fi に接続してください。",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "2 台の PC の間に経路がありません:直接接続、逆接続、UDP のみの接続、MQTT サーバー経由の中継のいずれも成功しませんでした。",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " モバイルデータ通信の電話からは:Wi-Fi に接続して試してください。"
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " モバイルデータ通信の電話からは:Wi-Fi に接続して試してください。",
+ "Nessun limite (non chiederlo più all'avvio)": "制限なし(起動時に今後は確認しない)",
+ "Collegamenti inattivi": "操作のない接続",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "この時間マウス・キーボード・タッチを使わなかった他の PC への接続は自動的に閉じます(1 分前に「接続を続ける」付きの通知が出ます)。",
+ "ore": "時間",
+ "minuti": "分",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "設定 › 「操作のない接続」でいつでも変更できます。",
+ "Collegamenti inattivi: ": "操作のない接続: ",
+ "nessun limite": "制限なし",
+ "si chiudono dopo {0}": "{0} 後に閉じる",
+ "{0} h": "{0} 時間",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "{0} 操作がありません: {1} 秒後に接続を閉じます。",
+ "Resta collegato": "接続を続ける",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "リモート PC には {0} も接続しています: 一緒に操作しています。",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "ほかの人は切断しました: いまリモート PC にいるのはあなただけです。",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "ほかの 1 人が切断しました。接続中: {0}。"
 }

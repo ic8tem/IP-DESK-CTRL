@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Det är bra så: anpassat till fönstret",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Ansluten via MQTT-servrarna (sista utväg): bilden kommer långsamt. För en snabb anslutning, slå på UPnP i routern hos minst en av de två datorerna eller anslut telefonen till Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Ingen väg mellan de två datorerna: varken den direkta, den omvända, den rena UDP-anslutningen eller reläet via MQTT-servrarna lyckades. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Från en telefon på mobildata: prova att ansluta den till Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Från en telefon på mobildata: prova att ansluta den till Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Ingen gräns (fråga inte igen vid start)",
+ "Collegamenti inattivi": "Inaktiva anslutningar",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "En anslutning till en annan dator där du inte använder mus, tangentbord eller pekskärm så länge stängs av sig själv (en minut innan visas ett meddelande med «Förbli ansluten»).",
+ "ore": "timmar",
+ "minuti": "minuter",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Kan ändras när som helst under Inställningar › «Inaktiva anslutningar».",
+ "Collegamenti inattivi: ": "Inaktiva anslutningar: ",
+ "nessun limite": "ingen gräns",
+ "si chiudono dopo {0}": "stängs efter {0}",
+ "{0} h": "{0} h",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Inga kommandon på {0}: anslutningen stängs om {1} s.",
+ "Resta collegato": "Förbli ansluten",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "Även {0} är ansluten till fjärrdatorn: ni styr den tillsammans.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "De andra har kopplat från: nu är bara du på fjärrdatorn.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "En av de andra har kopplat från; fortfarande anslutna: {0}."
 }

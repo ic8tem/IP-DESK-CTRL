@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Takto je to dobré: prispôsobené oknu",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Pripojené cez servery MQTT (posledná možnosť): obraz prichádza pomaly. Pre rýchle spojenie zapnite UPnP na routeri aspoň jedného z dvoch PC, alebo pripojte telefón k Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Medzi dvoma PC nie je cesta: nepodarilo sa priame, obrátené, iba UDP spojenie ani prenos cez servery MQTT. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Z telefónu na mobilných dátach: skúste ho pripojiť k Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Z telefónu na mobilných dátach: skúste ho pripojiť k Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Bez limitu (pri spustení sa už nepýtať)",
+ "Collegamenti inattivi": "Nečinné spojenia",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Spojenie s iným PC, v ktorom tak dlho nepoužijete myš, klávesnicu ani dotyk, sa samo zatvorí (minútu vopred sa zobrazí upozornenie s «Zostať pripojený»).",
+ "ore": "hodiny",
+ "minuti": "minúty",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Kedykoľvek sa dá zmeniť v Nastavenia › «Nečinné spojenia».",
+ "Collegamenti inattivi: ": "Nečinné spojenia: ",
+ "nessun limite": "bez limitu",
+ "si chiudono dopo {0}": "zatvoria sa po {0}",
+ "{0} h": "{0} h",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Žiadne príkazy {0}: spojenie sa zatvorí o {1} s.",
+ "Resta collegato": "Zostať pripojený",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "K vzdialenému PC je pripojený aj {0}: ovládate ho spoločne.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Ostatní sa odpojili: na vzdialenom PC ste teraz iba vy.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Jeden z ostatných sa odpojil; stále pripojení: {0}."
 }

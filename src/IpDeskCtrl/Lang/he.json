@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "טוב כך: מותאם לחלון",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "מחובר דרך שרתי MQTT (מוצא אחרון): התמונה מגיעה לאט. לחיבור מהיר הפעל UPnP בנתב של לפחות אחד משני המחשבים, או חבר את הטלפון ל-Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "אין דרך בין שני המחשבים: לא החיבור הישיר, לא ההפוך, לא חיבור UDP בלבד ולא הממסר דרך שרתי MQTT הצליחו. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " מטלפון ברשת סלולרית: נסה לחבר אותו ל-Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " מטלפון ברשת סלולרית: נסה לחבר אותו ל-Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "ללא הגבלה (לא לשאול שוב בהפעלה)",
+ "Collegamenti inattivi": "חיבורים לא פעילים",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "חיבור למחשב אחר שבו לא השתמשת בעכבר, במקלדת או במגע במשך זמן זה נסגר מעצמו (דקה לפני מופיעה הודעה עם «הישאר מחובר»).",
+ "ore": "שעות",
+ "minuti": "דקות",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "אפשר לשנות בכל עת בהגדרות › «חיבורים לא פעילים».",
+ "Collegamenti inattivi: ": "חיבורים לא פעילים: ",
+ "nessun limite": "ללא הגבלה",
+ "si chiudono dopo {0}": "נסגרים אחרי {0}",
+ "{0} h": "{0} ש׳",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "אין פקודות כבר {0}: החיבור ייסגר בעוד {1} שנ׳.",
+ "Resta collegato": "הישאר מחובר",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "גם {0} מחובר למחשב המרוחק: אתם שולטים בו יחד.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "האחרים התנתקו: עכשיו רק אתה במחשב המרוחק.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "אחד האחרים התנתק; עדיין מחוברים: {0}."
 }

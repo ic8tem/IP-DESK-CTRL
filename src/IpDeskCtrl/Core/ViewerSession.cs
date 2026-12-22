@@ -181,6 +181,15 @@ namespace IpDeskCtrl.Core
                     WindowsListed?.Invoke(list);
                     break;
                 }
+                case Msg.OthersConnected:
+                {
+                    // (miglioria di Claude) altri collegati insieme allo stesso PC
+                    int n = r.I32();
+                    var list = new List<(string, string)>();
+                    for (int i = 0; i < n && i < 16; i++) list.Add((r.Str(), r.Str()));
+                    OthersChanged?.Invoke(list);
+                    break;
+                }
                 case Msg.InputStatus:
                 {
                     int step = r.U8();
@@ -549,6 +558,8 @@ namespace IpDeskCtrl.Core
         private (int x, int y) _sentMove = (-1, -1);
         private long _sentMoveAt;
         public event Action<string>? InputProblem;
+        /// <summary>(miglioria di Claude) Gli altri collegati insieme allo stesso PC remoto (numero, nome del PC).</summary>
+        public event Action<List<(string number, string name)>>? OthersChanged;
 
         private async Task InputWatchAsync()
         {

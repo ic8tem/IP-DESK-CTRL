@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Dis goed so: by die venster aangepas",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Gekoppel via die MQTT-bedieners (laaste uitweg): die beeld kom stadig. Vir 'n vinnige verbinding, skakel UPnP aan op die roeteerder van minstens een van die twee rekenaars, of koppel die foon aan Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Geen roete tussen die twee rekenaars nie: nie die direkte, die omgekeerde, die net-UDP-verbinding of die aflos via die MQTT-bedieners het gewerk nie. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Van 'n foon op mobiele data: probeer dit aan Wi-Fi koppel."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Van 'n foon op mobiele data: probeer dit aan Wi-Fi koppel.",
+ "Nessun limite (non chiederlo più all'avvio)": "Geen beperking (moenie weer vra by begin nie)",
+ "Collegamenti inattivi": "Onaktiewe verbindings",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "'n Verbinding met 'n ander rekenaar waar jy so lank nie die muis, sleutelbord of aanraking gebruik nie, sluit vanself ('n minuut tevore verskyn 'n kennisgewing met «Bly gekoppel»).",
+ "ore": "ure",
+ "minuti": "minute",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Enige tyd te verander in Instellings › «Onaktiewe verbindings».",
+ "Collegamenti inattivi: ": "Onaktiewe verbindings: ",
+ "nessun limite": "geen beperking",
+ "si chiudono dopo {0}": "sluit ná {0}",
+ "{0} h": "{0} h",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Al {0} geen opdragte nie: die verbinding sluit oor {1} s.",
+ "Resta collegato": "Bly gekoppel",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} is ook aan die afgeleë rekenaar gekoppel: julle beheer dit saam.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Die ander het ontkoppel: nou is net jy op die afgeleë rekenaar.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Een van die ander het ontkoppel; steeds gekoppel: {0}."
 }

@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "هكذا جيد: مناسبة للنافذة",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "متصل عبر خوادم MQTT (الحل الأخير): الصورة تصل ببطء. لاتصال سريع فعّل UPnP في موجّه أحد الحاسوبين على الأقل، أو صِل الهاتف بشبكة Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "لا يوجد طريق بين الحاسوبين: لم ينجح لا الاتصال المباشر ولا العكسي ولا اتصال UDP فقط ولا الترحيل عبر خوادم MQTT. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " من هاتف على بيانات الجوال: جرّب توصيله بشبكة Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " من هاتف على بيانات الجوال: جرّب توصيله بشبكة Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "بلا حد (لا تسأل مجددًا عند التشغيل)",
+ "Collegamenti inattivi": "الاتصالات الخاملة",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "يُغلق تلقائيًا الاتصال بحاسوب آخر لا تستخدم فيه الفأرة أو لوحة المفاتيح أو اللمس طوال هذه المدة (قبل دقيقة يظهر تنبيه مع «ابقَ متصلًا»).",
+ "ore": "ساعات",
+ "minuti": "دقائق",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "يمكن تغييره في أي وقت من الإعدادات › «الاتصالات الخاملة».",
+ "Collegamenti inattivi: ": "الاتصالات الخاملة: ",
+ "nessun limite": "بلا حد",
+ "si chiudono dopo {0}": "تُغلق بعد {0}",
+ "{0} h": "{0} س",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "لا أوامر منذ {0}: سيُغلق الاتصال خلال {1} ث.",
+ "Resta collegato": "ابقَ متصلًا",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} متصل أيضًا بالحاسوب البعيد: تتحكمان فيه معًا.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "قطع الآخرون الاتصال: أنت الآن وحدك على الحاسوب البعيد.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "قطع أحد الآخرين الاتصال؛ ما زال متصلًا: {0}."
 }

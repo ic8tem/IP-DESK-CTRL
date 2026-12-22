@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "แบบนี้ดีแล้ว: พอดีกับหน้าต่าง",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "เชื่อมต่อผ่านเซิร์ฟเวอร์ MQTT (ทางสุดท้าย): ภาพมาช้า หากต้องการการเชื่อมต่อที่เร็ว ให้เปิด UPnP บนเราเตอร์ของพีซีอย่างน้อยหนึ่งเครื่อง หรือเชื่อมต่อโทรศัพท์กับ Wi-Fi",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "ไม่มีเส้นทางระหว่างพีซีทั้งสอง: ทั้งการเชื่อมต่อโดยตรง แบบย้อนกลับ แบบ UDP อย่างเดียว และการส่งต่อผ่านเซิร์ฟเวอร์ MQTT ไม่สำเร็จ ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " จากโทรศัพท์ที่ใช้เน็ตมือถือ: ลองเชื่อมต่อกับ Wi-Fi"
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " จากโทรศัพท์ที่ใช้เน็ตมือถือ: ลองเชื่อมต่อกับ Wi-Fi",
+ "Nessun limite (non chiederlo più all'avvio)": "ไม่จำกัด (ไม่ต้องถามอีกเมื่อเริ่มโปรแกรม)",
+ "Collegamenti inattivi": "การเชื่อมต่อที่ไม่ได้ใช้งาน",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "การเชื่อมต่อไปยังพีซีอื่นที่คุณไม่ได้ใช้เมาส์ คีย์บอร์ด หรือการสัมผัสนานเท่านี้จะปิดเอง (ก่อนหนึ่งนาทีจะมีข้อความพร้อม «เชื่อมต่อต่อไป»)",
+ "ore": "ชั่วโมง",
+ "minuti": "นาที",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "เปลี่ยนได้ทุกเมื่อที่ การตั้งค่า › «การเชื่อมต่อที่ไม่ได้ใช้งาน»",
+ "Collegamenti inattivi: ": "การเชื่อมต่อที่ไม่ได้ใช้งาน: ",
+ "nessun limite": "ไม่จำกัด",
+ "si chiudono dopo {0}": "ปิดหลัง {0}",
+ "{0} h": "{0} ชม.",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "ไม่มีคำสั่งมา {0}: การเชื่อมต่อจะปิดใน {1} วินาที",
+ "Resta collegato": "เชื่อมต่อต่อไป",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} ก็เชื่อมต่อกับพีซีระยะไกลด้วย: พวกคุณควบคุมร่วมกัน",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "คนอื่นตัดการเชื่อมต่อแล้ว: ตอนนี้มีแค่คุณบนพีซีระยะไกล",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "หนึ่งในคนอื่นตัดการเชื่อมต่อ ยังเชื่อมต่ออยู่: {0}"
 }

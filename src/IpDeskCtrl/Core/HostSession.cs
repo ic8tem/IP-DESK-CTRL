@@ -938,6 +938,20 @@ namespace IpDeskCtrl.Core
             return (Math.Clamp(x, a.X, a.X + a.W - 1), Math.Clamp(y, a.Y, a.Y + a.H - 1));
         }
 
+        private string _othersSent = "";
+
+        /// <summary>(miglioria di Claude) Elenco degli altri collegati a questo PC insieme a chi comanda.</summary>
+        internal void SendOthers(List<(string number, string name)> others)
+        {
+            if (IsClosed || !_accepted || !AppVersion.Has(PeerCaps, "others")) return;
+            string key = string.Join(",", others.Select(o => o.number).OrderBy(x => x));
+            if (key == _othersSent) return;
+            _othersSent = key;
+            var w = new MsgWriter(Msg.OthersConnected).I32(others.Count);
+            foreach (var (n, nm) in others) w.Str(n).Str(nm);
+            Send(w.Build());
+        }
+
         /// <summary>Messaggio di chat a chi comanda questo PC.</summary>
         public void SendChat(string text)
         {

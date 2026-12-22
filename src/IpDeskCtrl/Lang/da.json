@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Det er fint sådan: tilpasset vinduet",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Forbundet via MQTT-serverne (sidste udvej): billedet kommer langsomt. For en hurtig forbindelse skal du slå UPnP til på routeren hos mindst én af de to pc'er eller forbinde telefonen til Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Ingen vej mellem de to pc'er: hverken den direkte, den omvendte, den rene UDP-forbindelse eller relæet via MQTT-serverne lykkedes. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Fra en telefon på mobildata: prøv at forbinde den til Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Fra en telefon på mobildata: prøv at forbinde den til Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Ingen grænse (spørg ikke igen ved start)",
+ "Collegamenti inattivi": "Inaktive forbindelser",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "En forbindelse til en anden pc, hvor du ikke bruger mus, tastatur eller berøring så længe, lukker af sig selv (et minut før vises en besked med «Forbliv forbundet»).",
+ "ore": "timer",
+ "minuti": "minutter",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Kan ændres når som helst under Indstillinger › «Inaktive forbindelser».",
+ "Collegamenti inattivi: ": "Inaktive forbindelser: ",
+ "nessun limite": "ingen grænse",
+ "si chiudono dopo {0}": "lukker efter {0}",
+ "{0} h": "{0} t",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Ingen kommandoer i {0}: forbindelsen lukker om {1} s.",
+ "Resta collegato": "Forbliv forbundet",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} er også forbundet til fjern-pc'en: I styrer den sammen.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "De andre har afbrudt: nu er det kun dig på fjern-pc'en.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "En af de andre har afbrudt; stadig forbundet: {0}."
 }

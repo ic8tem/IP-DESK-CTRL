@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Nii on hästi: aknale sobitatud",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Ühendatud MQTT-serverite kaudu (viimane võimalus): pilt saabub aeglaselt. Kiire ühenduse jaoks lülita UPnP sisse vähemalt ühe arvuti ruuteris või ühenda telefon Wi-Fi-ga.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Kahe arvuti vahel pole teed: ei õnnestunud ei otse-, vastupidine, ainult UDP-ühendus ega edastus MQTT-serverite kaudu. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Mobiilse andmesidega telefonist: proovi see Wi-Fi-ga ühendada."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Mobiilse andmesidega telefonist: proovi see Wi-Fi-ga ühendada.",
+ "Nessun limite (non chiederlo più all'avvio)": "Piiranguta (käivitamisel enam mitte küsida)",
+ "Collegamenti inattivi": "Passiivsed ühendused",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Ühendus teise arvutiga, kus sa nii kaua hiirt, klaviatuuri ega puudutust ei kasuta, suletakse iseenesest (minut enne ilmub teade nupuga «Jää ühendatuks»).",
+ "ore": "tundi",
+ "minuti": "minutit",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Saab igal ajal muuta: Seaded › «Passiivsed ühendused».",
+ "Collegamenti inattivi: ": "Passiivsed ühendused: ",
+ "nessun limite": "piiranguta",
+ "si chiudono dopo {0}": "suletakse {0} pärast",
+ "{0} h": "{0} h",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "{0} pole ühtegi käsku: ühendus suletakse {1} s pärast.",
+ "Resta collegato": "Jää ühendatuks",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "Kaugarvutiga on ühendatud ka {0}: juhite seda koos.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Teised katkestasid ühenduse: nüüd oled kaugarvutis ainult sina.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Üks teistest katkestas ühenduse; endiselt ühendatud: {0}."
 }

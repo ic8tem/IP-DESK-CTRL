@@ -58,6 +58,7 @@ namespace IpDeskCtrl.UI
         private int _svcHosts;                  // collegamenti in arrivo tenuti dal servizio di Windows
 
         /// <summary>Collegamenti aperti adesso, nei due versi.</summary>
+        private bool _idleAsked;
         private int OpenSessions => _viewers.Count + (_peer?.CurrentHost?.IsActive == true ? 1 : 0) + _svcHosts;
         private readonly Border _update = new() { IsVisible = false, CornerRadius = new CornerRadius(10), Padding = new Thickness(14) };
         private bool _closingForReal;
@@ -84,6 +85,13 @@ namespace IpDeskCtrl.UI
             AttachedToVisualTree += (_, _) => EnsureStarted();
             // (miglioria di Claude) l'app si è chiusa per un errore la volta prima: si propone di mandare il dettaglio
             AttachedToVisualTree += (_, _) => Dispatcher.UIThread.Post(Dialogs.LastCrash, DispatcherPriority.Background);
+            // (miglioria di Claude) all'avvio si chiede dopo quanto chiudere i collegamenti inattivi (finché non si sceglie «Nessun limite»)
+            AttachedToVisualTree += (_, _) =>
+            {
+                if (_idleAsked || _s.IdleNoLimit) return;
+                _idleAsked = true;
+                DispatcherTimer.RunOnce(() => Dialogs.IdleLimit(_s), TimeSpan.FromSeconds(1.5));
+            };
         }
 
         /// <summary>Avvio della rete (una volta sola), anche con la finestra nascosta.</summary>
@@ -333,10 +341,22 @@ namespace IpDeskCtrl.UI
                 BrokersRow(),
                 Chk(L.F("Aggiornamenti automatici: ogni {0} minuti cerca una nuova versione e la installa da sola (i collegamenti riprendono)", UpdateCheck.EveryMinutes), _s.AutoUpdate, v => _s.AutoUpdate = v),
                 Chk(L.T("Mentre uno comanda, altri possono collegarsi e comandare insieme (al massimo 4 in più)"), _s.AllowObservers, v => _s.AllowObservers = v),
+                IdleRow(),
                 VideoRow(),
                 Ui.Row(10, new TextBlock { Text = L.T("Tema"), VerticalAlignment = VerticalAlignment.Center }, theme),
                 Ui.Sub(L.T("File ricevuti dagli altri PC: ") + Platform.Received, 12),
                 Wrap(password, touch, folder, received, about, quit));
+        }
+
+        // (miglioria di Claude) chiusura dei collegamenti inattivi
+        private Control IdleRow()
+        {
+            var b = Ui.Btn("");
+            void Txt() => b.Content = L.T("Collegamenti inattivi: ") + (_s.IdleNoLimit ? L.T("nessun limite") : L.F("si chiudono dopo {0}", ViewerView.IdleText(_s.IdleLimitMin))) + "…";
+            Txt();
+            b.HorizontalAlignment = HorizontalAlignment.Left;
+            b.Click += (_, _) => Dialogs.IdleLimit(_s, Txt);
+            return b;
         }
 
         /// <summary>Video compresso: stato di ffmpeg e, su Windows 64 bit, scaricamento con un clic.</summary>

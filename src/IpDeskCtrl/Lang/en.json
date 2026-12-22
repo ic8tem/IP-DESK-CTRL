@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Fine as it is: fitted to the window",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Connected through the MQTT servers (last resort): the image arrives slowly. For a fast connection turn on UPnP on the router of at least one of the two PCs, or connect the phone to Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "No route between the two PCs: neither the direct, the reverse, the UDP-only connection nor the relay over the MQTT servers worked. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " From a phone on mobile data: try connecting it to Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " From a phone on mobile data: try connecting it to Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "No limit (don't ask again at startup)",
+ "Collegamenti inattivi": "Idle connections",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "A connection to another PC where you don't use mouse, keyboard or touch for this long closes by itself (a minute before, a notice with «Stay connected» appears).",
+ "ore": "hours",
+ "minuti": "minutes",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "You can change it any time in Settings › «Idle connections».",
+ "Collegamenti inattivi: ": "Idle connections: ",
+ "nessun limite": "no limit",
+ "si chiudono dopo {0}": "they close after {0}",
+ "{0} h": "{0} h",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "No commands for {0}: the connection closes in {1} s.",
+ "Resta collegato": "Stay connected",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} is also connected to the remote PC: you control it together.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "The others disconnected: now you are the only one on the remote PC.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "One of the others disconnected; still connected: {0}."
 }

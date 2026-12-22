@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Так хорошо: по размеру окна",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Подключено через серверы MQTT (последний вариант): изображение приходит медленно. Для быстрого соединения включите UPnP на роутере хотя бы одного из двух ПК или подключите телефон к Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Нет пути между двумя ПК: не удалось ни прямое, ни обратное, ни только UDP-соединение, ни ретранслятор через серверы MQTT. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " С телефона в мобильной сети: попробуйте подключить его к Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " С телефона в мобильной сети: попробуйте подключить его к Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Без ограничения (больше не спрашивать при запуске)",
+ "Collegamenti inattivi": "Неактивные подключения",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Подключение к другому ПК, в котором столько времени не используются мышь, клавиатура или касания, закрывается само (за минуту появляется предупреждение с кнопкой «Остаться на связи»).",
+ "ore": "часы",
+ "minuti": "минуты",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Можно изменить в любой момент: Настройки › «Неактивные подключения».",
+ "Collegamenti inattivi: ": "Неактивные подключения: ",
+ "nessun limite": "без ограничения",
+ "si chiudono dopo {0}": "закрываются через {0}",
+ "{0} h": "{0} ч",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Нет команд уже {0}: подключение закроется через {1} с.",
+ "Resta collegato": "Остаться на связи",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "К удалённому ПК также подключён {0}: вы управляете им вместе.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Остальные отключились: теперь на удалённом ПК только вы.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Один из остальных отключился; остаются подключены: {0}."
 }

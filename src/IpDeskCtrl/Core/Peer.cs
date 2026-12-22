@@ -515,6 +515,19 @@ namespace IpDeskCtrl.Core
         /// <summary>Qualcuno ha cominciato o smesso di guardare.</summary>
         public event Action? ObserversChanged;
 
+        // (miglioria di Claude) chi è collegato insieme ad altri lo sa: a ognuno si manda l'elenco degli altri
+        // (le finestre in più dello stesso visore non contano)
+        private void TellOthers()
+        {
+            List<HostSession> all;
+            lock (_hostLock) { all = _observers.Where(o => o.IsActive).ToList(); if (_host?.IsActive == true) all.Insert(0, _host); }
+            foreach (var h in all)
+            {
+                var others = all.Where(o => o.PeerNumber != h.PeerNumber).GroupBy(o => o.PeerNumber).Select(g => g.First()).ToList();
+                h.SendOthers(others.Select(o => (o.PeerNumber, o.PeerName)).ToList());
+            }
+        }
+
         /// <summary>Chiude tutti i collegamenti in arrivo (chi comanda e chi guarda).</summary>
         public void CloseIncoming(string why)
         {
@@ -538,8 +551,8 @@ namespace IpDeskCtrl.Core
             if (joining)
             {
                 lock (_hostLock) _observers.Add(hs);
-                hs.Activated += () => ObserversChanged?.Invoke();
-                hs.Closed += _ => { lock (_hostLock) _observers.Remove(hs); ObserversChanged?.Invoke(); };
+                hs.Activated += () => { ObserversChanged?.Invoke(); TellOthers(); };
+                hs.Closed += _ => { lock (_hostLock) _observers.Remove(hs); ObserversChanged?.Invoke(); TellOthers(); };
             }
             else if (!controlled) BecomeMain(hs, alreadyActive: false);
             hs.Run(_life.Token);
@@ -569,6 +582,7 @@ namespace IpDeskCtrl.Core
                     Log($"SESSIONE {Identity.Format(hs.PeerNumber)} è uscito: resta {Identity.Format(next.PeerNumber)}");
                     BecomeMain(next, alreadyActive: true);
                     ObserversChanged?.Invoke();
+                    TellOthers();
                 }
             };
         }

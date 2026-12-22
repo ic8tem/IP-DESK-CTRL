@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Zo is het goed: passend in het venster",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Verbonden via de MQTT-servers (laatste redmiddel): het beeld komt traag. Zet voor een snelle verbinding UPnP aan op de router van minstens één van de twee pc's, of verbind de telefoon met wifi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Geen route tussen de twee pc's: noch de directe, noch de omgekeerde, noch de alleen-UDP-verbinding, noch het relais via de MQTT-servers is gelukt. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Vanaf een telefoon op mobiele data: probeer het via wifi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Vanaf een telefoon op mobiele data: probeer het via wifi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Geen limiet (niet meer vragen bij het starten)",
+ "Collegamenti inattivi": "Inactieve verbindingen",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Een verbinding met een andere pc waarin je zo lang geen muis, toetsenbord of aanraking gebruikt, sluit vanzelf (een minuut vooraf verschijnt een melding met «Verbonden blijven»).",
+ "ore": "uur",
+ "minuti": "minuten",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Altijd te wijzigen in Instellingen › «Inactieve verbindingen».",
+ "Collegamenti inattivi: ": "Inactieve verbindingen: ",
+ "nessun limite": "geen limiet",
+ "si chiudono dopo {0}": "sluiten na {0}",
+ "{0} h": "{0} u",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Al {0} geen opdrachten: de verbinding sluit over {1} s.",
+ "Resta collegato": "Verbonden blijven",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "Ook {0} is met de externe pc verbonden: jullie bedienen hem samen.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "De anderen hebben de verbinding verbroken: nu ben jij de enige op de externe pc.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Een van de anderen heeft de verbinding verbroken; nog verbonden: {0}."
 }

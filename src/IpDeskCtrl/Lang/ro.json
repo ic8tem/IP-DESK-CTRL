@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "E bine așa: adaptat la fereastră",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Conectat prin serverele MQTT (ultima soluție): imaginea vine lent. Pentru o conexiune rapidă activează UPnP pe routerul a cel puțin unuia dintre cele două PC-uri sau conectează telefonul la Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Niciun drum între cele două PC-uri: nici conexiunea directă, nici cea inversă, nici cea doar UDP, nici releul prin serverele MQTT nu au reușit. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " De pe telefon cu date mobile: încearcă conectându-l la Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " De pe telefon cu date mobile: încearcă conectându-l la Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Fără limită (nu mai întreba la pornire)",
+ "Collegamenti inattivi": "Conexiuni inactive",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "O conexiune la alt PC în care nu folosești mouse, tastatură sau atingere atâta timp se închide singură (cu un minut înainte apare un aviz cu «Rămâi conectat»).",
+ "ore": "ore",
+ "minuti": "minute",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Se poate schimba oricând în Setări › «Conexiuni inactive».",
+ "Collegamenti inattivi: ": "Conexiuni inactive: ",
+ "nessun limite": "fără limită",
+ "si chiudono dopo {0}": "se închid după {0}",
+ "{0} h": "{0} h",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Nicio comandă de {0}: conexiunea se închide în {1} s.",
+ "Resta collegato": "Rămâi conectat",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "La PC-ul la distanță este conectat și {0}: îl comandați împreună.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Ceilalți s-au deconectat: acum pe PC-ul la distanță ești doar tu.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Unul dintre ceilalți s-a deconectat; rămân conectați: {0}."
 }

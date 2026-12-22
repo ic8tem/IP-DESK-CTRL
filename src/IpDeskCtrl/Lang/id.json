@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Begini sudah baik: disesuaikan ke jendela",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Terhubung melalui server MQTT (jalan terakhir): gambar datang lambat. Untuk koneksi cepat, aktifkan UPnP di router setidaknya salah satu dari dua PC, atau sambungkan ponsel ke Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Tidak ada jalur antara kedua PC: koneksi langsung, terbalik, hanya UDP, maupun relai lewat server MQTT tidak berhasil. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Dari ponsel dengan data seluler: coba sambungkan ke Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Dari ponsel dengan data seluler: coba sambungkan ke Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Tanpa batas (jangan tanya lagi saat mulai)",
+ "Collegamenti inattivi": "Koneksi tidak aktif",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Koneksi ke PC lain yang selama waktu ini tidak memakai mouse, keyboard, atau sentuhan akan tertutup sendiri (semenit sebelumnya muncul pemberitahuan dengan «Tetap terhubung»).",
+ "ore": "jam",
+ "minuti": "menit",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Bisa diubah kapan saja di Pengaturan › «Koneksi tidak aktif».",
+ "Collegamenti inattivi: ": "Koneksi tidak aktif: ",
+ "nessun limite": "tanpa batas",
+ "si chiudono dopo {0}": "tertutup setelah {0}",
+ "{0} h": "{0} j",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Tidak ada perintah selama {0}: koneksi tertutup dalam {1} dtk.",
+ "Resta collegato": "Tetap terhubung",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} juga terhubung ke PC jarak jauh: kalian mengendalikannya bersama.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Yang lain sudah terputus: sekarang hanya Anda di PC jarak jauh.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Salah satu yang lain terputus; masih terhubung: {0}."
 }

@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Así está bien: adaptado a la ventana",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Conectado a través de los servidores MQTT (último recurso): la imagen llega lenta. Para una conexión rápida activa UPnP en el router de al menos uno de los dos PC, o conecta el teléfono al Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "No hay camino entre los dos PC: ni la conexión directa, ni la inversa, ni la solo UDP, ni el relé por los servidores MQTT han funcionado. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Desde el teléfono con datos móviles: prueba conectándolo al Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Desde el teléfono con datos móviles: prueba conectándolo al Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Sin límite (no volver a preguntar al iniciar)",
+ "Collegamenti inattivi": "Conexiones inactivas",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Una conexión a otro PC en la que durante este tiempo no usas ratón, teclado ni toque se cierra sola (un minuto antes aparece un aviso con «Seguir conectado»).",
+ "ore": "horas",
+ "minuti": "minutos",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Se puede cambiar cuando quieras en Ajustes › «Conexiones inactivas».",
+ "Collegamenti inattivi: ": "Conexiones inactivas: ",
+ "nessun limite": "sin límite",
+ "si chiudono dopo {0}": "se cierran tras {0}",
+ "{0} h": "{0} h",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Ningún comando desde hace {0}: la conexión se cierra en {1} s.",
+ "Resta collegato": "Seguir conectado",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "También {0} está conectado al PC remoto: lo controláis juntos.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Los demás se han desconectado: ahora en el PC remoto estás solo tú.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Uno de los demás se ha desconectado; siguen conectados: {0}."
 }

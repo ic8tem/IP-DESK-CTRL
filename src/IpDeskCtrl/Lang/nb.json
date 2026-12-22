@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Det er greit sånn: tilpasset vinduet",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Tilkoblet via MQTT-serverne (siste utvei): bildet kommer sakte. For en rask tilkobling, slå på UPnP på ruteren til minst én av de to PC-ene, eller koble telefonen til Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Ingen vei mellom de to PC-ene: verken den direkte, den omvendte, den rene UDP-tilkoblingen eller reléet via MQTT-serverne lyktes. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Fra en telefon på mobildata: prøv å koble den til Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Fra en telefon på mobildata: prøv å koble den til Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Ingen grense (ikke spør igjen ved oppstart)",
+ "Collegamenti inattivi": "Inaktive tilkoblinger",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "En tilkobling til en annen PC der du ikke bruker mus, tastatur eller berøring så lenge, lukkes av seg selv (et minutt før vises et varsel med «Forbli tilkoblet»).",
+ "ore": "timer",
+ "minuti": "minutter",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Kan endres når som helst under Innstillinger › «Inaktive tilkoblinger».",
+ "Collegamenti inattivi: ": "Inaktive tilkoblinger: ",
+ "nessun limite": "ingen grense",
+ "si chiudono dopo {0}": "lukkes etter {0}",
+ "{0} h": "{0} t",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Ingen kommandoer på {0}: tilkoblingen lukkes om {1} s.",
+ "Resta collegato": "Forbli tilkoblet",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "Også {0} er koblet til den eksterne PC-en: dere styrer den sammen.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "De andre har koblet fra: nå er bare du på den eksterne PC-en.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "En av de andre har koblet fra; fortsatt tilkoblet: {0}."
 }

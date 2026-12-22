@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Taip gerai: pritaikyta langui",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Prisijungta per MQTT serverius (paskutinė išeitis): vaizdas ateina lėtai. Greitam ryšiui įjunkite UPnP bent vieno iš dviejų kompiuterių maršrutizatoriuje arba prijunkite telefoną prie Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Tarp dviejų kompiuterių nėra kelio: nepavyko nei tiesioginis, nei atvirkštinis, nei tik UDP ryšys, nei perdavimas per MQTT serverius. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Iš telefono mobiliajame tinkle: pabandykite prijungti jį prie Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Iš telefono mobiliajame tinkle: pabandykite prijungti jį prie Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Be ribos (paleidžiant daugiau neklausti)",
+ "Collegamenti inattivi": "Neaktyvūs ryšiai",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Ryšys su kitu kompiuteriu, kuriame tiek laiko nenaudojate pelės, klaviatūros ar lietimo, užsidaro savaime (prieš minutę pasirodo pranešimas su «Likti prisijungus»).",
+ "ore": "valandos",
+ "minuti": "minutės",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Bet kada galima pakeisti: Nustatymai › «Neaktyvūs ryšiai».",
+ "Collegamenti inattivi: ": "Neaktyvūs ryšiai: ",
+ "nessun limite": "be ribos",
+ "si chiudono dopo {0}": "užsidaro po {0}",
+ "{0} h": "{0} val.",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Jau {0} jokių komandų: ryšys užsidarys po {1} s.",
+ "Resta collegato": "Likti prisijungus",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "Prie nuotolinio kompiuterio prisijungęs ir {0}: valdote jį kartu.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Kiti atsijungė: dabar prie nuotolinio kompiuterio tik jūs.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Vienas iš kitų atsijungė; vis dar prisijungę: {0}."
 }

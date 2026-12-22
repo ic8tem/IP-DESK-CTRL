@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "Þetta er fínt: aðlagað glugganum",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Tengt í gegnum MQTT-þjónana (síðasta úrræði): myndin berst hægt. Fyrir hraða tengingu kveiktu á UPnP í beini að minnsta kosti annarrar tölvunnar, eða tengdu símann við Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Engin leið milli tölvanna tveggja: hvorki bein tenging, öfug, eingöngu UDP né endurvarp um MQTT-þjóna tókst. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Úr síma á farsímaneti: prófaðu að tengja hann við Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Úr síma á farsímaneti: prófaðu að tengja hann við Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Engin mörk (ekki spyrja aftur við ræsingu)",
+ "Collegamenti inattivi": "Óvirkar tengingar",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Tenging við aðra tölvu þar sem þú notar hvorki mús, lyklaborð né snertingu svona lengi lokast sjálfkrafa (mínútu áður birtist tilkynning með «Vera áfram tengdur»).",
+ "ore": "klst.",
+ "minuti": "mínútur",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Hægt að breyta hvenær sem er í Stillingar › «Óvirkar tengingar».",
+ "Collegamenti inattivi: ": "Óvirkar tengingar: ",
+ "nessun limite": "engin mörk",
+ "si chiudono dopo {0}": "lokast eftir {0}",
+ "{0} h": "{0} klst.",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Engar skipanir í {0}: tengingin lokast eftir {1} s.",
+ "Resta collegato": "Vera áfram tengdur",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} er líka tengdur fjartölvunni: þið stjórnið henni saman.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Hinir hafa aftengst: nú ert þú einn á fjartölvunni.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "Einn hinna hefur aftengst; enn tengdir: {0}."
 }

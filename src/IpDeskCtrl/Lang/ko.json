@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "이대로 좋음: 창에 맞춤",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "MQTT 서버를 거쳐 연결됨(최후의 수단): 화면이 느리게 옵니다. 빠른 연결을 위해 두 PC 중 적어도 한 대의 라우터에서 UPnP를 켜거나 휴대폰을 Wi-Fi에 연결하세요.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "두 PC 사이에 경로가 없습니다: 직접, 역방향, UDP 전용 연결, MQTT 서버 중계 모두 실패했습니다. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " 모바일 데이터 사용 중인 휴대폰에서는: Wi-Fi에 연결해 보세요."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " 모바일 데이터 사용 중인 휴대폰에서는: Wi-Fi에 연결해 보세요.",
+ "Nessun limite (non chiederlo più all'avvio)": "제한 없음(시작할 때 다시 묻지 않음)",
+ "Collegamenti inattivi": "비활성 연결",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "이 시간 동안 마우스, 키보드, 터치를 쓰지 않은 다른 PC와의 연결은 자동으로 닫힙니다(1분 전에 «연결 유지» 알림이 나타남).",
+ "ore": "시간",
+ "minuti": "분",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "설정 › «비활성 연결»에서 언제든 바꿀 수 있습니다.",
+ "Collegamenti inattivi: ": "비활성 연결: ",
+ "nessun limite": "제한 없음",
+ "si chiudono dopo {0}": "{0} 후 닫힘",
+ "{0} h": "{0}시간",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "{0} 동안 명령이 없습니다: {1}초 후 연결이 닫힙니다.",
+ "Resta collegato": "연결 유지",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "원격 PC에 {0}도 연결되어 있습니다: 함께 제어합니다.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "다른 사람들이 연결을 끊었습니다: 이제 원격 PC에는 당신뿐입니다.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "다른 사람 중 한 명이 연결을 끊었습니다. 아직 연결됨: {0}."
 }

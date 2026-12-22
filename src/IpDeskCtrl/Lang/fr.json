@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "C'est bien ainsi : adapté à la fenêtre",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "Connecté via les serveurs MQTT (dernier recours) : l'image arrive lentement. Pour une connexion rapide, activez l'UPnP sur le routeur d'au moins un des deux PC, ou connectez le téléphone au Wi-Fi.",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "Aucune route entre les deux PC : ni la connexion directe, ni l'inverse, ni celle en UDP seul, ni le relais par les serveurs MQTT n'ont réussi. ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Depuis un téléphone en données mobiles : essayez en le connectant au Wi-Fi."
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " Depuis un téléphone en données mobiles : essayez en le connectant au Wi-Fi.",
+ "Nessun limite (non chiederlo più all'avvio)": "Aucune limite (ne plus demander au démarrage)",
+ "Collegamenti inattivi": "Connexions inactives",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "Une connexion à un autre PC où vous n'utilisez ni souris, ni clavier, ni toucher pendant ce temps se ferme d'elle-même (une minute avant, un avis avec « Rester connecté » apparaît).",
+ "ore": "heures",
+ "minuti": "minutes",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "Modifiable à tout moment dans Paramètres › « Connexions inactives ».",
+ "Collegamenti inattivi: ": "Connexions inactives : ",
+ "nessun limite": "aucune limite",
+ "si chiudono dopo {0}": "elles se ferment après {0}",
+ "{0} h": "{0} h",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "Aucune commande depuis {0} : la connexion se ferme dans {1} s.",
+ "Resta collegato": "Rester connecté",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "{0} est aussi connecté au PC distant : vous le commandez ensemble.",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "Les autres se sont déconnectés : vous êtes maintenant seul sur le PC distant.",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "L'un des autres s'est déconnecté ; restent connectés : {0}."
 }

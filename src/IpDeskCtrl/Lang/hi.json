@@ -832,5 +832,20 @@
  "Va bene così: adattato alla finestra": "ऐसे ठीक है: विंडो के अनुसार",
  "Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta. Per un collegamento veloce attiva UPnP sul router di almeno uno dei due PC, oppure collega il telefono al Wi-Fi.": "MQTT सर्वरों के ज़रिए जुड़ा (अंतिम उपाय): छवि धीरे आती है। तेज़ कनेक्शन के लिए दोनों में से कम से कम एक PC के राउटर पर UPnP चालू करें, या फ़ोन को Wi-Fi से जोड़ें।",
  "Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ": "दोनों PC के बीच कोई रास्ता नहीं: न सीधा, न उल्टा, न केवल UDP कनेक्शन, न MQTT सर्वरों के ज़रिए रिले सफल हुआ। ",
- " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " मोबाइल डेटा वाले फ़ोन से: इसे Wi-Fi से जोड़कर देखें।"
+ " Dal telefono in rete mobile: prova collegandolo al Wi-Fi.": " मोबाइल डेटा वाले फ़ोन से: इसे Wi-Fi से जोड़कर देखें।",
+ "Nessun limite (non chiederlo più all'avvio)": "कोई सीमा नहीं (शुरू होने पर दोबारा न पूछें)",
+ "Collegamenti inattivi": "निष्क्रिय कनेक्शन",
+ "Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).": "किसी दूसरे PC से कनेक्शन, जिसमें इतनी देर तक माउस, कीबोर्ड या टच का उपयोग न हो, अपने आप बंद हो जाता है (एक मिनट पहले «जुड़े रहें» के साथ सूचना आती है)।",
+ "ore": "घंटे",
+ "minuti": "मिनट",
+ "Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».": "कभी भी सेटिंग्स › «निष्क्रिय कनेक्शन» में बदल सकते हैं।",
+ "Collegamenti inattivi: ": "निष्क्रिय कनेक्शन: ",
+ "nessun limite": "कोई सीमा नहीं",
+ "si chiudono dopo {0}": "{0} बाद बंद होते हैं",
+ "{0} h": "{0} घं",
+ "Nessun comando da {0}: il collegamento si chiude tra {1} s.": "{0} से कोई आदेश नहीं: कनेक्शन {1} से. में बंद होगा।",
+ "Resta collegato": "जुड़े रहें",
+ "Al PC remoto è collegato anche {0}: comandate insieme.": "रिमोट PC से {0} भी जुड़ा है: आप उसे साथ मिलकर नियंत्रित कर रहे हैं।",
+ "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "बाकी लोग डिस्कनेक्ट हो गए: अब रिमोट PC पर केवल आप हैं।",
+ "Uno degli altri si è scollegato; restano collegati: {0}.": "बाकियों में से एक डिस्कनेक्ट हुआ; अभी भी जुड़े हैं: {0}।"
 }

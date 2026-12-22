@@ -182,7 +182,13 @@ namespace IpDeskCtrl.UI
             {
                 bool vis = TopLevel.GetTopLevel(this) is not Window w || (w.IsVisible && w.WindowState != WindowState.Minimized);
                 _session?.SetVisible(vis);
+                IdleCheck();
             };
+            // (miglioria di Claude) ogni mouse, tocco o tasto conta come attività
+            AddHandler(PointerMovedEvent, (_, _) => OnLocalInput(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+            AddHandler(PointerPressedEvent, (_, _) => OnLocalInput(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+            AddHandler(PointerWheelChangedEvent, (_, _) => OnLocalInput(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
+            AddHandler(KeyDownEvent, (_, _) => OnLocalInput(), Avalonia.Interactivity.RoutingStrategies.Tunnel, true);
             _visibleTimer.Start();
             _viewHost.SizeChanged += (_, _) => { if (_fitRes.IsChecked == true) { _resizeTimer.Stop(); _resizeTimer.Start(); } };
             Content = Build();
@@ -771,6 +777,65 @@ namespace IpDeskCtrl.UI
             _tab.IsVisible = !show;
             if (show && (!_toolbarPinned || Shell.Current.IsFullScreen(this))) _hideToolbarAt = DateTime.UtcNow.AddSeconds(Platform.IsMobile ? 5 : 3);
             else if (show) _hideToolbarAt = DateTime.MaxValue;
+        }
+
+        // (miglioria di Claude) altri collegati allo stesso PC remoto: si avvisa chi entra e chi esce
+        private List<string> _others = new();
+
+        private void OnOthers(ViewerSession s, List<(string number, string name)> list)
+        {
+            if (s != _session || IsExtraWindow) return;
+            string Who((string number, string name) o)
+            {
+                string a = _peer.S.Find(o.number)?.Alias ?? "";
+                return a.Length > 0 ? a : Identity.Format(o.number) + (o.name.Length > 0 ? " (" + o.name + ")" : "");
+            }
+            var now = list.Select(o => o.number).ToList();
+            var come = list.Where(o => !_others.Contains(o.number)).Select(Who).ToList();
+            int gone = _others.Count(n => !now.Contains(n));
+            _others = now;
+            SessionLog.Write($"SESSIONE collegati insieme al PC remoto: {(list.Count == 0 ? "nessun altro" : string.Join(", ", list.Select(o => Identity.Format(o.number))))}");
+            if (come.Count > 0)
+                ShowNote(L.F("Al PC remoto è collegato anche {0}: comandate insieme.", string.Join(", ", come)));
+            else if (gone > 0)
+                ShowNote(list.Count == 0 ? L.T("Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.")
+                    : L.F("Uno degli altri si è scollegato; restano collegati: {0}.", string.Join(", ", list.Select(Who))));
+        }
+
+        // (miglioria di Claude) collegamento senza mouse né tastiera per il tempo scelto: un minuto di avviso, poi si chiude.
+        // L'ultimo comando vale per tutte le finestre aperte (monitor in più).
+        private static DateTime _lastLocalInput = DateTime.UtcNow;
+        private DateTime? _idleCloseAt;
+
+        private void OnLocalInput()
+        {
+            _lastLocalInput = DateTime.UtcNow;
+            if (_idleCloseAt != null) { _idleCloseAt = null; ShowNote(""); }
+        }
+
+        internal static string IdleText(int min) => min >= 60 ? (min % 60 == 0 ? L.F("{0} h", min / 60) : L.F("{0} h {1} min", min / 60, min % 60)) : L.F("{0} min", min);
+
+        private void IdleCheck()
+        {
+            var s = _session;
+            var S = _peer.S;
+            if (s == null || s.State != AcceptState.Accepted || S.IdleNoLimit || S.IdleLimitMin <= 0) { _idleCloseAt = null; return; }
+            if (_idleCloseAt == null)
+            {
+                if (DateTime.UtcNow - _lastLocalInput < TimeSpan.FromMinutes(S.IdleLimitMin)) return;
+                _idleCloseAt = DateTime.UtcNow.AddSeconds(60);
+                SessionLog.Write($"SESSIONE nessun comando da {S.IdleLimitMin} min verso {Identity.Format(_number)}: chiudo tra 60 s se nessuno tocca mouse o tastiera");
+            }
+            int left = (int)Math.Ceiling((_idleCloseAt.Value - DateTime.UtcNow).TotalSeconds);
+            if (left <= 0)
+            {
+                _idleCloseAt = null;
+                SessionLog.Write($"SESSIONE chiusa per inattività ({S.IdleLimitMin} min senza comandi)");
+                Disconnect();
+                return;
+            }
+            ShowNote(L.F("Nessun comando da {0}: il collegamento si chiude tra {1} s.", IdleText(S.IdleLimitMin), left));
+            SetNoteAction(L.T("Resta collegato"), OnLocalInput);
         }
 
         private void Tick()
@@ -1754,6 +1819,10 @@ namespace IpDeskCtrl.UI
                         SetNoteAction(L.T("Installa il servizio sul PC remoto…"), AskInstallService);
                 });
                 s.AccessChanged += () => Dispatcher.UIThread.Post(() => OnAccessChanged(s));
+                s.OthersChanged += list => Dispatcher.UIThread.Post(() => OnOthers(s, list));
+                _others = new();
+                _lastLocalInput = DateTime.UtcNow;
+                _idleCloseAt = null;
                 s.TransferChanged += t => Dispatcher.UIThread.Post(() => OnTransfer(t));
                 _sessionStartedAt = DateTime.UtcNow;
                 _resNoticeShown = false;
