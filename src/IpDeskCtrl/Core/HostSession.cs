@@ -194,6 +194,8 @@ namespace IpDeskCtrl.Core
                 entry.Version = PeerVersion;
                 if (d.AlwaysAllow && !entry.AllowUnattended) { entry.AllowUnattended = true; P.S.Save(); }
                 if (d.AlwaysAllow) P.S.SetTrusted(PeerNumber, keyHex, true);
+                // (miglioria di Claude) mouse e tastiera pronti prima di dire «accettato»: i primi comandi non vanno persi
+                if (_allowInput) _input = InputSinks.Create();
                 _accepted = true;
                 _acceptedAt = DateTime.UtcNow;
                 await SendAsync(new MsgWriter(Msg.Accept).U8((byte)AcceptState.Accepted).Str(_allowInput ? "" : L.T("solo visione")).Build());
@@ -207,7 +209,7 @@ namespace IpDeskCtrl.Core
                     if (why.Length > 0) Note(why);
                 }
                 _screen = ScreenSources.Create();
-                if (_allowInput) _input = InputSinks.Create();
+                if (_allowInput) _input ??= InputSinks.Create();
                 SendMonitors();
                 var capture = new Thread(CaptureLoop) { IsBackground = true, Name = L.T("cattura schermo"), Priority = ThreadPriority.AboveNormal };
                 capture.Start();
@@ -300,6 +302,39 @@ namespace IpDeskCtrl.Core
                 _printSink = null;
                 Note(L.T("Stampante «IP-DESK-CTRL» tolta dal PC remoto."));
             }
+        }
+
+        // (miglioria di Claude) il puntatore non si muove: prima si ricreano mouse e tastiera, poi si spiega perché
+        private void ResetInput(int step)
+        {
+            if (_allowInput)
+            {
+                try
+                {
+                    var old = _input;
+                    if (old != null) { _pressed.ReleaseAll(old); old.Dispose(); }
+                    _input = InputSinks.Create();
+                }
+                catch (Exception ex) { SessionLog.Write("INGRESSO mouse e tastiera non ricreati: " + ex.Message); }
+            }
+            string why = InputDiagnosis();
+            SessionLog.Write($"INGRESSO {Identity.Format(PeerNumber)} non vede muoversi il puntatore (passo {step}): mouse e tastiera ricreati" + (why.Length > 0 ? " · " + why : " · nessun problema trovato"));
+            Send(new MsgWriter(Msg.InputStatus).U8((byte)step).Str(why).Build());
+        }
+
+        private string InputDiagnosis()
+        {
+            if (!_allowInput) return L.T("Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.");
+            if (_input == null) return L.T("Mouse e tastiera del PC remoto non sono pronti.");
+            if (Environment.TickCount64 - _lastInputAt > 5000) return L.T("Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.");
+            if (OperatingSystem.IsWindows())
+            {
+                string desk = IpDeskCtrl.Screen.Win32.InputDesktopName();
+                if (desk.Length == 0 || !desk.Equals("Default", StringComparison.OrdinalIgnoreCase))
+                    return IpDeskCtrl.Screen.Win32.LockedNote + (_access.svc == 1 ? "" : " " + L.T("Con il servizio di Windows installato sul PC remoto si comanda anche lì."));
+            }
+            if (_input.Note.Length > 0) return _input.Note;
+            return "";
         }
 
         // (miglioria di Claude) «Sposta un programma su un nuovo monitor virtuale»: crea il monitor, ci porta la
@@ -506,6 +541,13 @@ namespace IpDeskCtrl.Core
                     });
                     break;
                 }
+                case Msg.InputReset:
+                {
+                    // (miglioria di Claude) il visore non vede muoversi il puntatore: si ricreano mouse e tastiera
+                    int step = r.U8();
+                    _ = Task.Run(() => ResetInput(step));
+                    break;
+                }
                 case Msg.WindowList:
                 {
                     if (!_allowInput) break;
@@ -559,11 +601,20 @@ namespace IpDeskCtrl.Core
             }
         }
 
+        private int _statInput;          // (miglioria di Claude) comandi ricevuti nell'ultimo minuto (registro)
+        private bool _firstInputLogged, _noSinkLogged;
+
         private void HandleInput(MsgReader r)
         {
             _lastInputAt = Environment.TickCount64;      // chi comanda sta lavorando: cattura subito a piena velocità
+            Interlocked.Increment(ref _statInput);
+            if (!_firstInputLogged) { _firstInputLogged = true; SessionLog.Write($"INGRESSO primo comando da {Identity.Format(PeerNumber)} (mouse o tastiera)"); }
             var sink = _input;
-            if (sink == null || !_allowInput) return;
+            if (sink == null || !_allowInput)
+            {
+                if (!_noSinkLogged) { _noSinkLogged = true; SessionLog.Write("INGRESSO comandi arrivati ma non eseguiti: " + (_allowInput ? "mouse e tastiera non ancora pronti" : "solo visione")); }
+                return;
+            }
             try
             {
                 switch (r.Type)
@@ -818,6 +869,8 @@ namespace IpDeskCtrl.Core
         {
             var clip = Platform.Clipboard;
             if (clip == null) return;
+            bool first = true;
+            string lastProblem = "";
             while (!Cts.IsCancellationRequested)
             {
                 try { await Task.Delay(2000, Cts.Token); } catch { break; }
@@ -825,7 +878,17 @@ namespace IpDeskCtrl.Core
                 try
                 {
                     var files = await clip.GetFilesAsync();
-                    if (SamePaths(files, _clipFiles)) continue;
+                    // (miglioria di Claude) perché non si leggono file negli appunti (una volta per motivo)
+                    if (files.Count == 0 && OperatingSystem.IsWindows())
+                    {
+                        string pb = IpDeskCtrl.Screen.WinClip.LastFilesProblem;
+                        if (pb.Length > 0 && pb != lastProblem) { lastProblem = pb; ClipLog("file negli appunti del PC non letti: " + pb, "files"); }
+                    }
+                    // (miglioria di Claude) il primo giro si annuncia sempre, anche «nessun file»: così il visore sa che i
+                    // file copiati dopo sono nuovi e li porta di qua da solo (prima il primo annuncio veniva preso per
+                    // «file già copiati prima del collegamento» e Ctrl+C sul PC remoto → Ctrl+V qui non funzionava)
+                    if (!first && SamePaths(files, _clipFiles)) continue;
+                    first = false;
                     _clipFiles = files;
                     var items = files.Count > 0 ? FromPaths(files) : new List<TransferItem>();
                     string first = files.Count > 0 ? System.IO.Path.GetFileName(files[0].TrimEnd('/', '\\')) : "";
@@ -1208,7 +1271,7 @@ namespace IpDeskCtrl.Core
                     _statAt = Environment.TickCount64;
                     long vb = Interlocked.Exchange(ref _statBytesVideo, 0);
                     SessionLog.Write($"SCHERMO ultimo minuto: {_statFrames} fotogrammi, " + (_video != null ? $"video {Ffmpeg.CodecNames[_video.Codec]} {vb / 1024} kB" : $"{_statTiles} riquadri, {_statBytes / 1024} kB") +
-                                     L.F(", {0} catture non riuscite · ritardo {1:F0} ms · {2}", _statFail, _ackMs, Route) + " · " + ResourceUse.Sample());
+                                     L.F(", {0} catture non riuscite · ritardo {1:F0} ms · {2}", _statFail, _ackMs, Route) + $" · comandi {Interlocked.Exchange(ref _statInput, 0)}" + " · " + ResourceUse.Sample());
                     _statFrames = 0; _statTiles = 0; _statBytes = 0; _statFail = 0;
                 }
                 // monitor collegati o staccati

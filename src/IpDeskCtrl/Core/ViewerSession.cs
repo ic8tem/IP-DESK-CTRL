@@ -152,6 +152,7 @@ namespace IpDeskCtrl.Core
                         SetAudio(P.S.PlayAudio);
                         _ = Task.Run(ClipboardLoopAsync);
                         _ = Task.Run(ResumeParkedAsync);   // (miglioria di Claude) file rimasti a metà per una caduta
+                        _ = Task.Run(InputWatchAsync);     // (miglioria di Claude) il puntatore del PC remoto segue il mouse?
                         if (!_throttleOff) { _throttleOff = true; PowerThrottle.SessionStarted(); }
                     }
                     StateChanged?.Invoke();
@@ -178,6 +179,15 @@ namespace IpDeskCtrl.Core
                     var list = new List<(long Handle, string Title, string App)>();
                     for (int i = 0; i < n; i++) list.Add((r.I64(), r.Str(), r.Str()));
                     WindowsListed?.Invoke(list);
+                    break;
+                }
+                case Msg.InputStatus:
+                {
+                    int step = r.U8();
+                    string why = r.Str();
+                    // (miglioria di Claude) al primo passo si è solo riprovato; al secondo si spiega perché
+                    if (step >= 2 || why.Length > 0) InputProblem?.Invoke(why.Length > 0 ? why
+                        : L.T("Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti."));
                     break;
                 }
                 case Msg.OpenMonitor:
@@ -513,6 +523,8 @@ namespace IpDeskCtrl.Core
                 await Task.Delay(10);
                 Interlocked.Exchange(ref _movePending, 0);
                 var (mx, my) = _pendingMove;
+                _sentMove = (mx, my);
+                _sentMoveAt = Environment.TickCount64;
                 byte[] m = new MsgWriter(Msg.MouseMove).I32(mx).I32(my).Build();
                 var udp = Udp;
                 if (udp == null) { await SendAsync(m); return; }
@@ -530,6 +542,43 @@ namespace IpDeskCtrl.Core
         }
         private int _moveVer;
         private long _lastSafeMove;
+
+        // (miglioria di Claude) controllo del mouse: se il puntatore del PC remoto (che arriva con ogni fotogramma) resta
+        // lontano da dove lo si manda per più di 3 secondi, prima si fanno ricreare mouse e tastiera di là, poi, se non
+        // basta, il PC remoto spiega perché (bloccato, programma da amministratore, solo visione…)
+        private (int x, int y) _sentMove = (-1, -1);
+        private long _sentMoveAt;
+        public event Action<string>? InputProblem;
+
+        private async Task InputWatchAsync()
+        {
+            if (!PeerHas("inputcheck")) return;
+            long stuckSince = 0;
+            int step = 0;
+            while (!IsClosed)
+            {
+                try { await Task.Delay(1000, Cts.Token); } catch { break; }
+                if (State != AcceptState.Accepted || !InputAllowed) { stuckSince = 0; continue; }
+                long now = Environment.TickCount64;
+                if (now - _sentMoveAt > 4000) { stuckSince = 0; continue; }     // il mouse è fermo: niente da controllare
+                var rc = RemoteCursor;
+                var sm = _sentMove;
+                bool off = Math.Abs(rc.x - sm.x) > 12 || Math.Abs(rc.y - sm.y) > 12;
+                if (!off)
+                {
+                    if (step > 0) SessionLog.Write("INGRESSO il puntatore del PC remoto segue di nuovo il mouse");
+                    stuckSince = 0; step = 0;
+                    continue;
+                }
+                if (stuckSince == 0) { stuckSince = now; continue; }
+                if (now - stuckSince < 3000 || step >= 2) continue;
+                step++;
+                stuckSince = now;
+                SessionLog.Write($"INGRESSO il puntatore del PC remoto non segue il mouse (mandato a {sm.x},{sm.y}, là è a {rc.x},{rc.y}): " +
+                                 (step == 1 ? "chiedo di ricreare mouse e tastiera" : "chiedo il motivo"));
+                Send(new MsgWriter(Msg.InputReset).U8((byte)step).Build());
+            }
+        }
 
         public void MouseButton(int button, bool down, int x, int y) =>
             Send(new MsgWriter(Msg.MouseButton).U8((byte)button).Bool(down).I32(x).I32(y).Build());

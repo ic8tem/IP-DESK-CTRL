@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "제거하려면: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "제거하려면: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "알림 상자 보이기",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«이 PC를 제어 중…» 상자를 원래 크기로 다시 맨 앞에 띄웁니다"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«이 PC를 제어 중…» 상자를 원래 크기로 다시 맨 앞에 띄웁니다",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "이 PC는 보기만 할 수 있습니다: 상대 PC 사용자가 마우스와 키보드를 껐습니다.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "원격 PC의 마우스와 키보드가 준비되지 않았습니다.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "내 PC에서 명령이 전혀 도착하지 않습니다: 네트워크나 백신이 막고 있습니다. 연결을 끊었다가 다시 연결하세요.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "원격 PC에 Windows 서비스를 설치하면 그곳에서도 제어할 수 있습니다.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "원격 PC 포인터가 마우스를 따라오지 않지만 그쪽에는 문제가 보이지 않습니다: 연결을 끊었다가 다시 연결하세요.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "원격 PC에서 끌어오기: 파일이었다면 이 PC의 바탕 화면으로 옵니다…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "원격 PC의 화면은 {0}×{1}입니다: 여기서는 창 크기로 줄어들어 작은 글자를 읽기 어렵습니다.",
+ "Come vederlo…": "보는 방법…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "더 선명하게: 실제 크기(100 %)로, 스크롤하며 보기",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "글자 크게: 원격 PC가 이 창에 맞는 해상도로 바뀝니다(연결이 끝나면 원래대로)",
+ "Va bene così: adattato alla finestra": "이대로 좋음: 창에 맞춤"
 }

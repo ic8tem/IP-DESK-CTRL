@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "ہٹانے کے لیے: «brew uninstall ffmpeg»۔",
  "Per toglierlo: «sudo apt remove ffmpeg».": "ہٹانے کے لیے: «sudo apt remove ffmpeg»۔",
  "Mostra il riquadro": "خانہ دکھائیں",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«اس پی سی کو کنٹرول کر رہا ہے…» والا خانہ دوبارہ پورے سائز میں سامنے لاتا ہے"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«اس پی سی کو کنٹرول کر رہا ہے…» والا خانہ دوبارہ پورے سائز میں سامنے لاتا ہے",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "آپ یہ پی سی صرف دیکھ سکتے ہیں: دوسرے پی سی کے صارف نے ماؤس اور کی بورڈ بند کر دیے۔",
+ "Mouse e tastiera del PC remoto non sono pronti.": "ریموٹ پی سی کا ماؤس اور کی بورڈ تیار نہیں۔",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "آپ کے پی سی سے کوئی کمانڈ نہیں پہنچ رہی: نیٹ ورک یا اینٹی وائرس روک رہا ہے۔ منقطع کر کے دوبارہ جڑیں۔",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "ریموٹ پی سی پر Windows سروس انسٹال ہو تو وہاں بھی کنٹرول ہوتا ہے۔",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "ریموٹ پی سی کا پوائنٹر ماؤس کے ساتھ نہیں چلتا، مگر وہاں کوئی مسئلہ نظر نہیں آتا: منقطع کر کے دوبارہ جڑیں۔",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "ریموٹ پی سی سے گھسیٹنا: اگر فائلیں تھیں تو اس پی سی کے ڈیسک ٹاپ پر آئیں گی…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "ریموٹ پی سی کی اسکرین {0}×{1} ہے: یہاں کھڑکی جتنی چھوٹی دکھتی ہے اور چھوٹا متن مشکل سے پڑھا جاتا ہے۔",
+ "Come vederlo…": "کیسے دیکھیں…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "زیادہ واضح: اصل سائز (100 %)، اسکرول کے ساتھ",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "بڑا متن: ریموٹ پی سی اس کھڑکی کے مطابق ریزولوشن پر آ جاتا ہے (آخر میں واپس)",
+ "Va bene così: adattato alla finestra": "ایسے ٹھیک ہے: کھڑکی کے مطابق"
 }

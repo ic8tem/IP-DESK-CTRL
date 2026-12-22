@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Pentru eliminare: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Pentru eliminare: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Arată caseta",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Readuce în față caseta «Acest PC este controlat de…», la dimensiune completă"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Readuce în față caseta «Acest PC este controlat de…», la dimensiune completă",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Poți doar să vezi acest PC: utilizatorul celuilalt PC a dezactivat mouse-ul și tastatura.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Mouse-ul și tastatura PC-ului la distanță nu sunt pregătite.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Nu sosește nicio comandă de la PC-ul tău: rețeaua sau un antivirus le blochează. Deconectează-te și conectează-te din nou.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Cu serviciul Windows instalat pe PC-ul la distanță se comandă și acolo.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Cursorul PC-ului la distanță nu urmează mouse-ul, dar acolo nu se vede nicio problemă: deconectează-te și conectează-te din nou.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Tragere de pe PC-ul la distanță: dacă erau fișiere, ajung pe Desktopul acestui PC…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "PC-ul la distanță are un ecran {0}×{1}: aici îl vezi micșorat la fereastră și textele mici se citesc greu.",
+ "Come vederlo…": "Cum să-l vezi…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Mai clar: mărime reală (100 %), derulând imaginea",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Text mai mare: PC-ul la distanță trece la o rezoluție potrivită acestei ferestre (revine la final)",
+ "Va bene così: adattato alla finestra": "E bine așa: adaptat la fereastră"
 }

@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Om dit te verwyder: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Om dit te verwyder: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Wys die blokkie",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Bring die blokkie «Hierdie rekenaar word beheer deur…» weer na voor, in volle grootte"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Bring die blokkie «Hierdie rekenaar word beheer deur…» weer na voor, in volle grootte",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Jy kan hierdie rekenaar net kyk: die gebruiker van die ander rekenaar het muis en sleutelbord afgeskakel.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Die afgeleë rekenaar se muis en sleutelbord is nie gereed nie.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Geen opdragte kom van jou rekenaar aan nie: die netwerk of 'n antivirus blokkeer hulle. Ontkoppel en koppel weer.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Met die Windows-diens op die afgeleë rekenaar geïnstalleer word dit ook daar beheer.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Die afgeleë rekenaar se wyser volg nie die muis nie, maar daar is geen probleem sigbaar nie: ontkoppel en koppel weer.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Sleep van die afgeleë rekenaar: as dit lêers was, beland hulle op hierdie rekenaar se lessenaar…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Die afgeleë rekenaar het 'n {0}×{1}-skerm: hier sien jy dit verklein na die venster en klein teks is moeilik leesbaar.",
+ "Come vederlo…": "Hoe om te kyk…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Skerper: werklike grootte (100 %), met rol",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Groter teks: die afgeleë rekenaar skakel na 'n resolusie wat by hierdie venster pas (aan die einde terug)",
+ "Va bene così: adattato alla finestra": "Dis goed so: by die venster aangepas"
 }

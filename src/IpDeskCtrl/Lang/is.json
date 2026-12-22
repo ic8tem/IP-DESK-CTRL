@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Til að fjarlægja: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Til að fjarlægja: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Sýna reitinn",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Setur reitinn «Þessari tölvu er stjórnað af…» aftur fremst, í fullri stærð"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Setur reitinn «Þessari tölvu er stjórnað af…» aftur fremst, í fullri stærð",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Þú getur aðeins skoðað þessa tölvu: notandi hinnar tölvunnar slökkti á mús og lyklaborði.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Mús og lyklaborð fjartölvunnar eru ekki tilbúin.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Engar skipanir berast frá tölvunni þinni: netið eða vírusvörn stöðvar þær. Aftengdu og tengdu aftur.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Með Windows-þjónustunni uppsettri á fjartölvunni stýrirðu henni líka þar.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Bendill fjartölvunnar fylgir ekki músinni en þar sést ekkert vandamál: aftengdu og tengdu aftur.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Dregið frá fjartölvunni: ef þetta voru skrár lenda þær á skjáborði þessarar tölvu…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Fjartölvan er með {0}×{1} skjá: hér sérðu hann minnkaðan í gluggann og smár texti er illlæsilegur.",
+ "Come vederlo…": "Hvernig á að sjá…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Skarpara: raunstærð (100 %), með skruni",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Stærri texti: fjartölvan skiptir í upplausn sem passar glugganum (fer til baka í lok tengingar)",
+ "Va bene così: adattato alla finestra": "Þetta er fínt: aðlagað glugganum"
 }

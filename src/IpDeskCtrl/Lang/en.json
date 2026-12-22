@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "To remove it: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "To remove it: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Show the panel",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Brings the «This PC is controlled by…» panel back to the front, full size"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Brings the «This PC is controlled by…» panel back to the front, full size",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "You can only view this PC: mouse and keyboard were turned off by the user of the other PC.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "The remote PC's mouse and keyboard are not ready.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "No commands are arriving from your PC: the network or an antivirus is blocking them. Try disconnecting and reconnecting.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "With the Windows service installed on the remote PC you can control it there too.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "The remote PC's pointer does not follow the mouse, but no problem shows up there: try disconnecting and reconnecting.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Drag from the remote PC: if they were files, they arrive on this PC's Desktop…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "The remote PC has a {0}×{1} screen: here you see it shrunk to the window and small text is hard to read.",
+ "Come vederlo…": "How to view it…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Sharper: actual size (100 %), scrolling the image",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Bigger text: the remote PC switches to a resolution that fits this window (it goes back at the end of the connection)",
+ "Va bene così: adattato alla finestra": "Fine as it is: fitted to the window"
 }

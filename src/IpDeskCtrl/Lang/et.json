@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Eemaldamiseks: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Eemaldamiseks: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Näita kasti",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Toob kasti «Seda arvutit juhib…» täissuuruses uuesti esiplaanile"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Toob kasti «Seda arvutit juhib…» täissuuruses uuesti esiplaanile",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Sa saad seda arvutit ainult vaadata: teise arvuti kasutaja lülitas hiire ja klaviatuuri välja.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Kaugarvuti hiir ja klaviatuur pole valmis.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Sinu arvutist ei jõua ühtki käsku kohale: võrk või viirusetõrje blokeerib need. Katkesta ühendus ja ühenda uuesti.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Kui kaugarvutisse on paigaldatud Windowsi teenus, saab seda ka seal juhtida.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Kaugarvuti kursor ei järgi hiirt, aga seal pole probleemi näha: katkesta ühendus ja ühenda uuesti.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Lohistamine kaugarvutist: kui need olid failid, jõuavad need selle arvuti töölauale…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Kaugarvutil on {0}×{1} ekraan: siin näed seda aknale vähendatuna ja väikest teksti on raske lugeda.",
+ "Come vederlo…": "Kuidas vaadata…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Teravam: tegelik suurus (100 %), kerides",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Suurem tekst: kaugarvuti lülitub sellele aknale sobivale eraldusvõimele (ühenduse lõpus taastub)",
+ "Va bene così: adattato alla finestra": "Nii on hästi: aknale sobitatud"
 }

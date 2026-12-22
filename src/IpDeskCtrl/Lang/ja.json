@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "削除するには：«brew uninstall ffmpeg»。",
  "Per toglierlo: «sudo apt remove ffmpeg».": "削除するには：«sudo apt remove ffmpeg»。",
  "Mostra il riquadro": "表示枠を出す",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "「このPCは…が操作中」の枠をフルサイズで再び前面に出します"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "「このPCは…が操作中」の枠をフルサイズで再び前面に出します",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "このPCは見ることしかできません：相手のPCのユーザーがマウスとキーボードをオフにしました。",
+ "Mouse e tastiera del PC remoto non sono pronti.": "リモートPCのマウスとキーボードの準備ができていません。",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "あなたのPCからコマンドが届いていません：ネットワークかウイルス対策ソフトが遮断しています。切断して再接続してください。",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "リモートPCに Windows サービスを入れると、そこでも操作できます。",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "リモートPCのポインターがマウスに付いてきませんが、相手側に問題は見当たりません：切断して再接続してください。",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "リモートPCからのドラッグ：ファイルなら、このPCのデスクトップに届きます…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "リモートPCの画面は {0}×{1} です：ここではウィンドウに縮小され、小さな文字が読みにくくなります。",
+ "Come vederlo…": "表示方法…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "よりくっきり：実寸（100 %）でスクロールして表示",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "文字を大きく：リモートPCをこのウィンドウに合う解像度に切り替え（接続終了で元に戻ります）",
+ "Va bene così: adattato alla finestra": "このままでよい：ウィンドウに合わせる"
 }

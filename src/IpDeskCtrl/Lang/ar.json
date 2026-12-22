@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "لإزالته: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "لإزالته: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "إظهار الإطار",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "يعيد إطار «هذا الحاسوب يتحكم به…» إلى الواجهة بالحجم الكامل"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "يعيد إطار «هذا الحاسوب يتحكم به…» إلى الواجهة بالحجم الكامل",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "يمكنك مشاهدة هذا الحاسوب فقط: أوقف مستخدم الحاسوب الآخر الفأرة ولوحة المفاتيح.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "فأرة ولوحة مفاتيح الحاسوب البعيد غير جاهزتين.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "لا يصل أي أمر من حاسوبك: الشبكة أو برنامج مكافحة فيروسات يحجبها. افصل الاتصال واتصل من جديد.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "مع تثبيت خدمة Windows على الحاسوب البعيد يمكن التحكم به هناك أيضًا.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "مؤشر الحاسوب البعيد لا يتبع الفأرة، لكن لا تظهر هناك أي مشكلة: افصل الاتصال واتصل من جديد.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "سحب من الحاسوب البعيد: إذا كانت ملفات فستصل إلى سطح مكتب هذا الحاسوب…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "للحاسوب البعيد شاشة {0}×{1}: تراها هنا مصغرة إلى النافذة والنصوص الصغيرة صعبة القراءة.",
+ "Come vederlo…": "كيف أراها…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "أوضح: بالحجم الحقيقي (100 %) مع التمرير",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "نصوص أكبر: يتحول الحاسوب البعيد إلى دقة تناسب هذه النافذة (تعود في نهاية الاتصال)",
+ "Va bene così: adattato alla finestra": "هكذا جيد: مناسبة للنافذة"
 }

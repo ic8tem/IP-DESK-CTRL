@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Untuk menghapus: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Untuk menghapus: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Tampilkan kotak",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Menampilkan lagi kotak «PC ini dikendalikan oleh…» di depan, ukuran penuh"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Menampilkan lagi kotak «PC ini dikendalikan oleh…» di depan, ukuran penuh",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Anda hanya bisa melihat PC ini: pengguna PC lain mematikan mouse dan keyboard.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Mouse dan keyboard PC jarak jauh belum siap.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Tidak ada perintah yang sampai dari PC Anda: jaringan atau antivirus memblokirnya. Putuskan dan sambungkan lagi.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Dengan layanan Windows terpasang di PC jarak jauh, PC itu bisa dikendalikan juga di sana.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Penunjuk PC jarak jauh tidak mengikuti mouse, tetapi di sana tidak terlihat masalah: putuskan dan sambungkan lagi.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Seret dari PC jarak jauh: jika berupa file, file akan sampai di Desktop PC ini…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "PC jarak jauh punya layar {0}×{1}: di sini terlihat diperkecil ke jendela dan teks kecil sulit dibaca.",
+ "Come vederlo…": "Cara melihat…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Lebih tajam: ukuran sebenarnya (100 %), dengan menggulir",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Teks lebih besar: PC jarak jauh beralih ke resolusi yang pas untuk jendela ini (kembali di akhir koneksi)",
+ "Va bene così: adattato alla finestra": "Begini sudah baik: disesuaikan ke jendela"
 }

@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "卸载方法：«brew uninstall ffmpeg»。",
  "Per toglierlo: «sudo apt remove ffmpeg».": "卸载方法：«sudo apt remove ffmpeg»。",
  "Mostra il riquadro": "显示提示框",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "把“此电脑正被…控制”提示框以完整大小重新放到最前面"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "把“此电脑正被…控制”提示框以完整大小重新放到最前面",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "你只能查看这台电脑：另一台电脑的用户关闭了鼠标和键盘。",
+ "Mouse e tastiera del PC remoto non sono pronti.": "远程电脑的鼠标和键盘尚未就绪。",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "你的电脑没有任何指令到达：被网络或杀毒软件拦截。请断开后重新连接。",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "在远程电脑上安装 Windows 服务后，在那里也能控制。",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "远程电脑的指针不跟随鼠标，但那边看不出问题：请断开后重新连接。",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "从远程电脑拖出：如果是文件，会放到这台电脑的桌面…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "远程电脑的屏幕为 {0}×{1}：这里缩小到窗口大小，小字难以阅读。",
+ "Come vederlo…": "如何查看…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "更清晰：实际大小（100 %），滚动查看",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "文字更大：远程电脑切换到适合此窗口的分辨率（连接结束后恢复）",
+ "Va bene così: adattato alla finestra": "这样就好：适应窗口"
 }

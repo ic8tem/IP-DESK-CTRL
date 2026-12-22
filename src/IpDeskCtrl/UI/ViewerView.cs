@@ -151,6 +151,7 @@ namespace IpDeskCtrl.UI
         private bool _clipErrLogged;      // file negli appunti di questo PC (letti ogni 1,5 s)
         private List<string> _exchangedFiles = new();      // ultimi file passati da un PC all'altro: non si rimandano
         private bool _clipPolling;
+        private DateTime _sessionStartedAt = DateTime.UtcNow;   // (miglioria di Claude)
         private bool _remoteFilesSeen;                     // il primo annuncio (file già copiati prima di collegarsi) non si scarica da solo
         private DateTime _nextClipPoll;
 
@@ -479,11 +480,13 @@ namespace IpDeskCtrl.UI
                 SessionLog.Write("TRASCINAMENTO portato fuori dalla finestra del PC remoto: chiedo i file trascinati");
                 s.DragOut();
                 // dove viene lasciato su questo PC: Scrivania o cartella di Esplora file → i file vanno lì
-                _dropPlace = OperatingSystem.IsWindows() ? DropPlace.WatchAsync() : null;
+                // (miglioria di Claude) su macOS e Linux non si sa su quale cartella viene lasciato: sempre sulla Scrivania
+                _dropPlace = OperatingSystem.IsWindows() ? DropPlace.WatchAsync() : Platform.IsMobile ? null : Task.FromResult<string?>(DesktopFolder());
                 _dropPlaceAt = Environment.TickCount64;
                 ShowNote(OperatingSystem.IsWindows()
                     ? L.T("Trascinamento dal PC remoto: lascialo sulla Scrivania o in una cartella, i file arrivano lì…")
-                    : L.T("Trascinamento dal PC remoto: se erano file, arrivano qui in Scaricati e negli appunti (incollali con Ctrl+V)…"));
+                    : Platform.IsMobile ? L.T("Trascinamento dal PC remoto: se erano file, arrivano qui in Scaricati e negli appunti (incollali con Ctrl+V)…")
+                    : L.T("Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…"));
             };
             _drawBtn.IsCheckedChanged += (_, _) => SetDrawMode(_drawBtn.IsChecked == true);
 
@@ -991,9 +994,51 @@ namespace IpDeskCtrl.UI
         }
 
         /// <summary>File copiati sul PC remoto: arrivano da soli negli appunti di qua (fino a 2 GB).</summary>
+        // (miglioria di Claude) schermo del PC remoto molto più grande della finestra (per esempio 4K): una volta per
+        // sessione si dice la risoluzione e si propone come vederlo
+        private bool _resNoticeShown;
+
+        private void CheckResolution(ViewerSession s)
+        {
+            if (_resNoticeShown || IsExtraWindow || s.State != AcceptState.Accepted || s.Monitors.Count == 0) return;
+            int iw = _view.ImageWidth;
+            if (iw <= 0) return;
+            int mi = Math.Clamp(s.SelectedMonitor, 0, s.Monitors.Count - 1);
+            var m = s.Monitors[mi];
+            _resNoticeShown = true;
+            if (m.W < 2560 || iw >= m.W * 0.7) return;
+            SessionLog.Write($"SCHERMO il PC remoto è {m.W}×{m.H}: qui arriva rimpicciolito a {iw} punti di larghezza, propongo come vederlo");
+            ShowNote(L.F("Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.", m.W, m.H), true);
+            SetNoteAction(L.T("Come vederlo…"), () =>
+            {
+                var fl = new MenuFlyout();
+                var full = new MenuItem { Header = L.T("Più nitido: a grandezza naturale (100 %), scorrendo l'immagine") };
+                full.Click += (_, _) => { int i = Array.IndexOf(Zooms, 100); if (i >= 0) _zoom.SelectedIndex = i; };
+                fl.Items.Add(full);
+                if (_fitRes.IsVisible)
+                {
+                    var res = new MenuItem { Header = L.T("Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)") };
+                    res.Click += (_, _) => _fitRes.IsChecked = true;
+                    fl.Items.Add(res);
+                }
+                var keep = new MenuItem { Header = L.T("Va bene così: adattato alla finestra") };
+                keep.Click += (_, _) => { int i = Array.IndexOf(Zooms, 0); if (i >= 0) _zoom.SelectedIndex = i; };
+                fl.Items.Add(keep);
+                fl.ShowAt(_noteAction);
+            });
+        }
+
+        private static string DesktopFolder()
+        {
+            string d = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            if (string.IsNullOrEmpty(d) || !Directory.Exists(d)) d = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            return d;
+        }
+
         private void AutoFetch(ViewerSession s, int count, long bytes, string first)
         {
-            bool firstSeen = !_remoteFilesSeen;
+            // (miglioria di Claude) «già copiati prima del collegamento» solo se l'annuncio arriva nei primi secondi
+            bool firstSeen = !_remoteFilesSeen && DateTime.UtcNow - _sessionStartedAt < TimeSpan.FromSeconds(8);
             _remoteFilesSeen = true;
             if (count <= 0) return;
             string head = $"APPUNTI il PC remoto annuncia {count} file/cartelle copiati ({first}, {Size(bytes)}): ";
@@ -1690,18 +1735,21 @@ namespace IpDeskCtrl.UI
                 s.FrameReady += () =>
                 {
                     if (Interlocked.Exchange(ref _framePosted, 1) == 1) return;
-                    Dispatcher.UIThread.Post(() => { Interlocked.Exchange(ref _framePosted, 0); _view.UpdateImage(); }, DispatcherPriority.Render);
+                    Dispatcher.UIThread.Post(() => { Interlocked.Exchange(ref _framePosted, 0); _view.UpdateImage(); CheckResolution(s); }, DispatcherPriority.Render);
                 };
                 s.CursorMoved += () => Dispatcher.UIThread.Post(() => _view.InvalidateVisual());
                 s.NoteChanged += () => Dispatcher.UIThread.Post(() =>
                 {
                     ShowNote(s.Note);
                     // schermata nera per la UAC e servizio assente: si offre di installarlo
-                    if (s.RemoteService == 2 && (s.Note.Contains("UAC") || DateTime.UtcNow - _rebootAskedAt < TimeSpan.FromSeconds(30)))
+                    if (s.RemoteService != 1 && s.PeerOs.Contains("Windows") && (s.Note.Contains("UAC") || DateTime.UtcNow - _rebootAskedAt < TimeSpan.FromSeconds(30)))
                         SetNoteAction(L.T("Installa il servizio sul PC remoto…"), AskInstallService);
                 });
                 s.AccessChanged += () => Dispatcher.UIThread.Post(() => OnAccessChanged(s));
                 s.TransferChanged += t => Dispatcher.UIThread.Post(() => OnTransfer(t));
+                _sessionStartedAt = DateTime.UtcNow;
+                _resNoticeShown = false;
+                _remoteFilesSeen = false;
                 s.RemoteFilesChanged += (count, bytes, first) => Dispatcher.UIThread.Post(() => AutoFetch(s, count, bytes, first));
                 s.FilesReceived += (folder, items, onClip) => Dispatcher.UIThread.Post(async () =>
                 {
@@ -1728,6 +1776,12 @@ namespace IpDeskCtrl.UI
                              (onClip ? (Platform.IsMobile ? "." : L.T(": sono negli appunti, incollali con Ctrl+V dove vuoi.")) : "."), true);
                 });
                 s.TunnelMessage += m => Dispatcher.UIThread.Post(() => ShowNote(m));
+                // (miglioria di Claude) il mouse non comanda il PC remoto: perché, e se serve il servizio lo si propone
+                s.InputProblem += why => Dispatcher.UIThread.Post(() =>
+                {
+                    ShowNote(why, true);
+                    if (s.RemoteService != 1 && why.Contains("UAC")) SetNoteAction(L.T("Installa il servizio sul PC remoto…"), AskInstallService);
+                });
                 s.WindowsListed += l => Dispatcher.UIThread.Post(() => ShowRemoteWindows(l));
                 s.OpenMonitorRequested += i => Dispatcher.UIThread.Post(() => { if (!IsExtraWindow) ExtraWindowRequested?.Invoke(i); });
                 s.PrintArrived += (pdf, err) => Dispatcher.UIThread.Post(() =>

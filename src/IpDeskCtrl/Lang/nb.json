@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Fjern det: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Fjern det: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Vis ruten",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Legger ruten «Denne PC-en styres av…» øverst igjen, i full størrelse"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Legger ruten «Denne PC-en styres av…» øverst igjen, i full størrelse",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Du kan bare se denne PC-en: brukeren av den andre PC-en har slått av mus og tastatur.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Mus og tastatur på den eksterne PC-en er ikke klare.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Ingen kommandoer kommer fram fra PC-en din: nettverket eller et antivirus blokkerer dem. Koble fra og koble til igjen.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Med Windows-tjenesten installert på den eksterne PC-en styrer du den også der.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Pekeren på den eksterne PC-en følger ikke musen, men der vises ingen problemer: koble fra og koble til igjen.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Dra fra den eksterne PC-en: var det filer, havner de på skrivebordet til denne PC-en…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Den eksterne PC-en har en skjerm på {0}×{1}: her ser du den forminsket til vinduet og liten tekst er vanskelig å lese.",
+ "Come vederlo…": "Hvordan vise…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Skarpere: faktisk størrelse (100 %), med rulling",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Større tekst: den eksterne PC-en bytter til en oppløsning som passer vinduet (tilbake når tilkoblingen slutter)",
+ "Va bene così: adattato alla finestra": "Det er greit sånn: tilpasset vinduet"
 }

@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "हटाने के लिए: «brew uninstall ffmpeg»।",
  "Per toglierlo: «sudo apt remove ffmpeg».": "हटाने के लिए: «sudo apt remove ffmpeg»।",
  "Mostra il riquadro": "बॉक्स दिखाएँ",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«यह पीसी नियंत्रित है…» बॉक्स को पूरे आकार में फिर सामने लाता है"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«यह पीसी नियंत्रित है…» बॉक्स को पूरे आकार में फिर सामने लाता है",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "आप यह पीसी केवल देख सकते हैं: दूसरे पीसी के उपयोगकर्ता ने माउस और कीबोर्ड बंद किए हैं।",
+ "Mouse e tastiera del PC remoto non sono pronti.": "रिमोट पीसी के माउस और कीबोर्ड तैयार नहीं हैं।",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "आपके पीसी से कोई कमांड नहीं पहुँच रही: नेटवर्क या एंटीवायरस रोक रहा है। डिस्कनेक्ट करके फिर जुड़ें।",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "रिमोट पीसी पर Windows सेवा इंस्टॉल हो तो वहाँ भी नियंत्रण होता है।",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "रिमोट पीसी का पॉइंटर माउस के साथ नहीं चल रहा, पर वहाँ कोई समस्या नहीं दिखती: डिस्कनेक्ट करके फिर जुड़ें।",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "रिमोट पीसी से खींचना: अगर फ़ाइलें थीं तो वे इस पीसी के डेस्कटॉप पर आएँगी…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "रिमोट पीसी की स्क्रीन {0}×{1} है: यहाँ वह विंडो जितनी छोटी दिखती है और छोटा पाठ पढ़ना मुश्किल है।",
+ "Come vederlo…": "कैसे देखें…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "ज़्यादा साफ़: असली आकार (100 %), स्क्रॉल करके",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "बड़ा पाठ: रिमोट पीसी इस विंडो के अनुसार रिज़ॉल्यूशन पर जाता है (अंत में वापस)",
+ "Va bene così: adattato alla finestra": "ऐसे ठीक है: विंडो के अनुसार"
 }

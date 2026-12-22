@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Lai noņemtu: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Lai noņemtu: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Rādīt lodziņu",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Atkal izvirza priekšplānā lodziņu «Šo datoru vada…» pilnā izmērā"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Atkal izvirza priekšplānā lodziņu «Šo datoru vada…» pilnā izmērā",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Šo datoru vari tikai skatīt: otra datora lietotājs izslēdza peli un tastatūru.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Attālā datora pele un tastatūra nav gatavas.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "No tava datora nepienāk neviena komanda: tīkls vai antivīruss tās bloķē. Atvienojies un pievienojies vēlreiz.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Ar Windows pakalpojumu attālajā datorā to var vadīt arī tur.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Attālā datora rādītājs neseko pelei, bet tur problēmu nav redzams: atvienojies un pievienojies vēlreiz.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Vilkšana no attālā datora: ja tie bija faili, tie nonāk šī datora darbvirsmā…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Attālajam datoram ir {0}×{1} ekrāns: šeit to redzi samazinātu līdz logam, un mazu tekstu grūti izlasīt.",
+ "Come vederlo…": "Kā skatīt…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Asāk: īstajā izmērā (100 %), ritinot attēlu",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Lielāks teksts: attālais dators pāriet uz šim logam atbilstošu izšķirtspēju (savienojuma beigās atgriežas)",
+ "Va bene così: adattato alla finestra": "Tā ir labi: pielāgots logam"
 }

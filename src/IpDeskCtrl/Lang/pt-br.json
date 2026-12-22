@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Para removê-lo: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Para removê-lo: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Mostrar o quadro",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Traz de volta para a frente o quadro «Este PC é controlado por…», em tamanho completo"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Traz de volta para a frente o quadro «Este PC é controlado por…», em tamanho completo",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Você só pode ver este PC: o usuário do outro PC desativou mouse e teclado.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "O mouse e o teclado do PC remoto não estão prontos.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Nenhum comando chega do seu PC: a rede ou um antivírus os bloqueia. Desconecte e conecte de novo.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Com o serviço do Windows instalado no PC remoto, ele também é controlado lá.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "O ponteiro do PC remoto não segue o mouse, mas lá não aparece nenhum problema: desconecte e conecte de novo.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Arrastar do PC remoto: se eram arquivos, chegam à Área de trabalho deste PC…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "O PC remoto tem uma tela de {0}×{1}: aqui você a vê reduzida à janela e textos pequenos ficam difíceis de ler.",
+ "Come vederlo…": "Como ver…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Mais nítido: tamanho real (100 %), rolando a imagem",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Textos maiores: o PC remoto passa a uma resolução adequada a esta janela (volta ao fim da conexão)",
+ "Va bene così: adattato alla finestra": "Assim está bom: ajustado à janela"
 }

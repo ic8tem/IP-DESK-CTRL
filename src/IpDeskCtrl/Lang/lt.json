@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Kad pašalintum: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Kad pašalintum: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Rodyti langelį",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Vėl iškelia į priekį langelį «Šį kompiuterį valdo…», visu dydžiu"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Vėl iškelia į priekį langelį «Šį kompiuterį valdo…», visu dydžiu",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Šį kompiuterį gali tik žiūrėti: kito kompiuterio naudotojas išjungė pelę ir klaviatūrą.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Nuotolinio kompiuterio pelė ir klaviatūra neparuoštos.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Iš tavo kompiuterio neateina jokios komandos: jas blokuoja tinklas ar antivirusinė. Atsijunk ir prisijunk iš naujo.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Įdiegus Windows tarnybą nuotoliniame kompiuteryje jį galima valdyti ir ten.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Nuotolinio kompiuterio žymeklis neseka pelės, bet ten problemų nematyti: atsijunk ir prisijunk iš naujo.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Tempimas iš nuotolinio kompiuterio: jei tai buvo failai, jie atsidurs šio kompiuterio darbalaukyje…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Nuotolinio kompiuterio ekranas yra {0}×{1}: čia jį matai sumažintą iki lango, o mažą tekstą sunku perskaityti.",
+ "Come vederlo…": "Kaip žiūrėti…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Ryškiau: tikras dydis (100 %), slenkant vaizdą",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Didesnis tekstas: nuotolinis kompiuteris pereina prie šiam langui tinkamos skyros (ryšio pabaigoje grįžta)",
+ "Va bene così: adattato alla finestra": "Taip gerai: pritaikyta langui"
 }

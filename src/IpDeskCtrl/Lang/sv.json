@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Ta bort: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Ta bort: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Visa rutan",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Lägger rutan «Den här datorn styrs av…» överst igen, i full storlek"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Lägger rutan «Den här datorn styrs av…» överst igen, i full storlek",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Du kan bara titta på den här datorn: användaren av den andra datorn har stängt av mus och tangentbord.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Fjärrdatorns mus och tangentbord är inte redo.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Inga kommandon når fram från din dator: nätverket eller ett antivirus blockerar dem. Koppla från och anslut igen.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Med Windows-tjänsten installerad på fjärrdatorn styr du den även där.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Fjärrdatorns pekare följer inte musen, men där syns inget problem: koppla från och anslut igen.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Dra från fjärrdatorn: om det var filer hamnar de på den här datorns skrivbord…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Fjärrdatorn har en skärm på {0}×{1}: här ser du den förminskad till fönstret och liten text är svårläst.",
+ "Come vederlo…": "Hur visa…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Skarpare: verklig storlek (100 %), med rullning",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Större text: fjärrdatorn byter till en upplösning som passar fönstret (återställs när anslutningen slutar)",
+ "Va bene così: adattato alla finestra": "Det är bra så: anpassat till fönstret"
 }

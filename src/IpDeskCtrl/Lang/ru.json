@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Чтобы удалить: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Чтобы удалить: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Показать окошко",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Снова выводит на передний план окошко «Этим ПК управляет…» в полный размер"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Снова выводит на передний план окошко «Этим ПК управляет…» в полный размер",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Вы можете только смотреть на этот ПК: пользователь другого ПК отключил мышь и клавиатуру.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Мышь и клавиатура удалённого ПК не готовы.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "С вашего ПК не приходит ни одной команды: их блокирует сеть или антивирус. Отключитесь и подключитесь снова.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Если на удалённом ПК установлена служба Windows, им можно управлять и там.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Указатель удалённого ПК не следует за мышью, но там проблем не видно: отключитесь и подключитесь снова.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Перетаскивание с удалённого ПК: если это были файлы, они попадут на рабочий стол этого ПК…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "У удалённого ПК экран {0}×{1}: здесь он уменьшен до окна, и мелкий текст плохо читается.",
+ "Come vederlo…": "Как смотреть…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Чётче: в натуральную величину (100 %), с прокруткой",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Крупнее текст: удалённый ПК переходит на разрешение под это окно (в конце подключения вернётся)",
+ "Va bene così: adattato alla finestra": "Так хорошо: по размеру окна"
 }

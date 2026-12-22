@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Pour le retirer : «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Pour le retirer : «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Afficher l'encadré",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Remet au premier plan l'encadré «Ce PC est contrôlé par…», en taille réelle"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Remet au premier plan l'encadré «Ce PC est contrôlé par…», en taille réelle",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Vous ne pouvez que voir ce PC : souris et clavier ont été désactivés par l'utilisateur de l'autre PC.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "La souris et le clavier du PC distant ne sont pas prêts.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Aucune commande n'arrive de votre PC : le réseau ou un antivirus les bloque. Déconnectez-vous et reconnectez-vous.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Avec le service Windows installé sur le PC distant, on le contrôle aussi là.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Le pointeur du PC distant ne suit pas la souris, mais aucun problème n'apparaît là-bas : déconnectez-vous et reconnectez-vous.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Glisser depuis le PC distant : si c'étaient des fichiers, ils arrivent sur le Bureau de ce PC…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Le PC distant a un écran {0}×{1} : ici vous le voyez réduit à la fenêtre et les petits textes se lisent mal.",
+ "Come vederlo…": "Comment l'afficher…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Plus net : taille réelle (100 %), en faisant défiler l'image",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Textes plus grands : le PC distant passe à une résolution adaptée à cette fenêtre (elle revient à la fin de la connexion)",
+ "Va bene così: adattato alla finestra": "C'est bien ainsi : adapté à la fenêtre"
 }

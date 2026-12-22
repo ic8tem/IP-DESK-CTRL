@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Aby usunąć: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Aby usunąć: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Pokaż ramkę",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Przywraca na wierzch ramkę «Ten komputer jest sterowany przez…» w pełnym rozmiarze"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Przywraca na wierzch ramkę «Ten komputer jest sterowany przez…» w pełnym rozmiarze",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Możesz tylko oglądać ten komputer: użytkownik drugiego komputera wyłączył mysz i klawiaturę.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Mysz i klawiatura zdalnego komputera nie są gotowe.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Z twojego komputera nie docierają żadne polecenia: blokuje je sieć lub antywirus. Rozłącz się i połącz ponownie.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Z usługą Windows zainstalowaną na zdalnym komputerze steruje się nim także tam.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Wskaźnik zdalnego komputera nie podąża za myszą, ale tam nie widać problemu: rozłącz się i połącz ponownie.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Przeciąganie ze zdalnego komputera: jeśli były to pliki, trafią na Pulpit tego komputera…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Zdalny komputer ma ekran {0}×{1}: tutaj widzisz go zmniejszonego do okna i mały tekst słabo się czyta.",
+ "Come vederlo…": "Jak oglądać…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Ostrzej: rzeczywisty rozmiar (100 %), z przewijaniem",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Większy tekst: zdalny komputer przechodzi na rozdzielczość pasującą do tego okna (po połączeniu wraca)",
+ "Va bene così: adattato alla finestra": "Tak jest dobrze: dopasowane do okna"
 }

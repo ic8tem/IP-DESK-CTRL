@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Verwijderen: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Verwijderen: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Kader tonen",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Zet het kader «Deze pc wordt bestuurd door…» weer op de voorgrond, op volle grootte"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Zet het kader «Deze pc wordt bestuurd door…» weer op de voorgrond, op volle grootte",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Je kunt deze pc alleen bekijken: muis en toetsenbord zijn uitgezet door de gebruiker van de andere pc.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Muis en toetsenbord van de externe pc zijn niet klaar.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Er komen geen opdrachten van je pc aan: het netwerk of een virusscanner blokkeert ze. Verbreek de verbinding en maak opnieuw verbinding.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Met de Windows-service op de externe pc bedien je hem ook daar.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "De aanwijzer van de externe pc volgt de muis niet, maar daar is geen probleem te zien: verbreek de verbinding en maak opnieuw verbinding.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Slepen vanaf de externe pc: als het bestanden waren, komen ze op het bureaublad van deze pc…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "De externe pc heeft een scherm van {0}×{1}: hier zie je het verkleind tot het venster en kleine tekst leest moeilijk.",
+ "Come vederlo…": "Hoe bekijken…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Scherper: ware grootte (100 %), met scrollen",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Grotere tekst: de externe pc schakelt naar een resolutie die bij dit venster past (na de verbinding terug)",
+ "Va bene così: adattato alla finestra": "Zo is het goed: passend in het venster"
 }

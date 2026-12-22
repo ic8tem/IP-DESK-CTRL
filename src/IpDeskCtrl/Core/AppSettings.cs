@@ -86,7 +86,10 @@ namespace IpDeskCtrl.Core
         // ---------------- rete (gestita in automatico)
         // broker pubblici, cifrati con TLS (dalla 0.5.37; test.mosquitto.org usa la 8886, perché la sua 8883 ha un
         // certificato fatto in casa). Se la porta cifrata non passa si ripiega sulla 1883 (vedi Mqtt.ConnectAsync).
-        public static readonly string[] DefaultBrokers = { "mqtts://broker.hivemq.com:8883", "mqtts://test.mosquitto.org:8886", "mqtts://broker.emqx.io:8883" };
+        // (miglioria di Claude) 0.7.0: due broker pubblici in più, anche loro cifrati (Eclipse IoT e Fluux, senza registrazione)
+        public static readonly string[] DefaultBrokers = { "mqtts://broker.hivemq.com:8883", "mqtts://test.mosquitto.org:8886", "mqtts://broker.emqx.io:8883",
+                                                           "mqtts://mqtt.eclipseprojects.io:8883", "mqtts://mqtt.fluux.io:8883" };
+        private static readonly string[] Defaults037 = { "mqtts://broker.hivemq.com:8883", "mqtts://test.mosquitto.org:8886", "mqtts://broker.emqx.io:8883" };
         private static readonly string[] OldDefaultBrokers = { "broker.hivemq.com:1883", "test.mosquitto.org:1883", "broker.emqx.io:1883" };
         public List<string> MqttBrokers { get; set; } = new(DefaultBrokers);
 
@@ -130,6 +133,12 @@ namespace IpDeskCtrl.Core
             s.MigrateTrusted();
             // elenco dei broker mai cambiato a mano: passa a quello cifrato
             if (s.MqttBrokers.Count == OldDefaultBrokers.Length && !s.MqttBrokers.Except(OldDefaultBrokers, StringComparer.OrdinalIgnoreCase).Any())
+            {
+                s.MqttBrokers = DefaultBrokers.ToList();
+                s.Save();
+            }
+            // elenco cifrato della 0.5.37 mai cambiato a mano: si aggiungono i broker nuovi in fondo
+            else if (s.MqttBrokers.Count == Defaults037.Length && !s.MqttBrokers.Except(Defaults037, StringComparer.OrdinalIgnoreCase).Any())
             {
                 s.MqttBrokers = DefaultBrokers.ToList();
                 s.Save();

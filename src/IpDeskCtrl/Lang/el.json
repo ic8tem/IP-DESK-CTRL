@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Για αφαίρεση: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Για αφαίρεση: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Εμφάνιση πλαισίου",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Φέρνει ξανά μπροστά το πλαίσιο «Αυτός ο υπολογιστής ελέγχεται από…» σε πλήρες μέγεθος"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Φέρνει ξανά μπροστά το πλαίσιο «Αυτός ο υπολογιστής ελέγχεται από…» σε πλήρες μέγεθος",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Μπορείς μόνο να βλέπεις αυτόν τον υπολογιστή: ο χρήστης του άλλου υπολογιστή απενεργοποίησε ποντίκι και πληκτρολόγιο.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Το ποντίκι και το πληκτρολόγιο του απομακρυσμένου υπολογιστή δεν είναι έτοιμα.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Δεν φτάνει καμία εντολή από τον υπολογιστή σου: τις μπλοκάρει το δίκτυο ή ένα antivirus. Αποσυνδέσου και συνδέσου ξανά.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Με την υπηρεσία των Windows εγκατεστημένη στον απομακρυσμένο υπολογιστή ελέγχεται και εκεί.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Ο δείκτης του απομακρυσμένου υπολογιστή δεν ακολουθεί το ποντίκι, αλλά εκεί δεν φαίνεται πρόβλημα: αποσυνδέσου και συνδέσου ξανά.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Μεταφορά από τον απομακρυσμένο υπολογιστή: αν ήταν αρχεία, φτάνουν στην Επιφάνεια εργασίας αυτού του υπολογιστή…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Ο απομακρυσμένος υπολογιστής έχει οθόνη {0}×{1}: εδώ τη βλέπεις σμικρυμένη στο παράθυρο και τα μικρά κείμενα διαβάζονται δύσκολα.",
+ "Come vederlo…": "Πώς να τη βλέπω…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Πιο καθαρά: πραγματικό μέγεθος (100 %), με κύλιση",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Μεγαλύτερα κείμενα: ο απομακρυσμένος υπολογιστής περνά σε ανάλυση που ταιριάζει σε αυτό το παράθυρο (επανέρχεται στο τέλος)",
+ "Va bene così: adattato alla finestra": "Καλά είναι έτσι: προσαρμοσμένο στο παράθυρο"
 }

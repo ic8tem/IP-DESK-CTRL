@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "หากต้องการลบ: «brew uninstall ffmpeg»",
  "Per toglierlo: «sudo apt remove ffmpeg».": "หากต้องการลบ: «sudo apt remove ffmpeg»",
  "Mostra il riquadro": "แสดงกรอบ",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "นำกรอบ «พีซีนี้ถูกควบคุมโดย…» กลับมาด้านหน้าในขนาดเต็ม"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "นำกรอบ «พีซีนี้ถูกควบคุมโดย…» กลับมาด้านหน้าในขนาดเต็ม",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "คุณดูพีซีนี้ได้อย่างเดียว: ผู้ใช้อีกเครื่องปิดเมาส์และคีย์บอร์ดไว้",
+ "Mouse e tastiera del PC remoto non sono pronti.": "เมาส์และคีย์บอร์ดของพีซีระยะไกลยังไม่พร้อม",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "ไม่มีคำสั่งใดมาจากพีซีของคุณ: เครือข่ายหรือแอนติไวรัสบล็อกไว้ ตัดการเชื่อมต่อแล้วเชื่อมต่อใหม่",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "ถ้าติดตั้งบริการ Windows บนพีซีระยะไกล ก็ควบคุมที่นั่นได้ด้วย",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "ตัวชี้ของพีซีระยะไกลไม่ตามเมาส์ แต่ที่นั่นไม่เห็นปัญหา: ตัดการเชื่อมต่อแล้วเชื่อมต่อใหม่",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "ลากจากพีซีระยะไกล: ถ้าเป็นไฟล์ จะมาอยู่บนเดสก์ท็อปของพีซีนี้…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "พีซีระยะไกลมีหน้าจอ {0}×{1}: ที่นี่เห็นย่อตามหน้าต่าง ตัวอักษรเล็กอ่านยาก",
+ "Come vederlo…": "ดูอย่างไร…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "คมชัดกว่า: ขนาดจริง (100 %) เลื่อนดูภาพ",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "ตัวอักษรใหญ่ขึ้น: พีซีระยะไกลเปลี่ยนความละเอียดให้พอดีกับหน้าต่างนี้ (กลับคืนเมื่อเลิกเชื่อมต่อ)",
+ "Va bene così: adattato alla finestra": "แบบนี้ดีแล้ว: พอดีกับหน้าต่าง"
 }

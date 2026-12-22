@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "সরাতে: «brew uninstall ffmpeg»।",
  "Per toglierlo: «sudo apt remove ffmpeg».": "সরাতে: «sudo apt remove ffmpeg»।",
  "Mostra il riquadro": "বাক্স দেখান",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«এই পিসি নিয়ন্ত্রণ করছে…» বাক্সটি পূর্ণ আকারে আবার সামনে আনে"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«এই পিসি নিয়ন্ত্রণ করছে…» বাক্সটি পূর্ণ আকারে আবার সামনে আনে",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "আপনি এই পিসি শুধু দেখতে পারেন: অন্য পিসির ব্যবহারকারী মাউস ও কিবোর্ড বন্ধ করেছেন।",
+ "Mouse e tastiera del PC remoto non sono pronti.": "দূরবর্তী পিসির মাউস ও কিবোর্ড প্রস্তুত নয়।",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "আপনার পিসি থেকে কোনো কমান্ড পৌঁছাচ্ছে না: নেটওয়ার্ক বা অ্যান্টিভাইরাস আটকাচ্ছে। সংযোগ বিচ্ছিন্ন করে আবার যুক্ত হন।",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "দূরবর্তী পিসিতে Windows সার্ভিস ইনস্টল থাকলে সেখানেও নিয়ন্ত্রণ হয়।",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "দূরবর্তী পিসির পয়েন্টার মাউস অনুসরণ করছে না, কিন্তু সেখানে কোনো সমস্যা দেখা যাচ্ছে না: সংযোগ বিচ্ছিন্ন করে আবার যুক্ত হন।",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "দূরবর্তী পিসি থেকে টেনে আনা: ফাইল হলে এই পিসির ডেস্কটপে আসবে…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "দূরবর্তী পিসির স্ক্রিন {0}×{1}: এখানে জানালার মাপে ছোট দেখায় এবং ছোট লেখা পড়া কঠিন।",
+ "Come vederlo…": "কীভাবে দেখবেন…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "আরও স্পষ্ট: আসল আকার (100 %), স্ক্রোল করে",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "বড় লেখা: দূরবর্তী পিসি এই জানালার উপযোগী রেজোলিউশনে যায় (শেষে ফিরে আসে)",
+ "Va bene così: adattato alla finestra": "এভাবেই ঠিক: জানালার মাপে"
 }

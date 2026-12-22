@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Kaldırmak için: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Kaldırmak için: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Kutuyu göster",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«Bu bilgisayarı yöneten…» kutusunu tam boyutta yeniden öne getirir"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "«Bu bilgisayarı yöneten…» kutusunu tam boyutta yeniden öne getirir",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Bu bilgisayarı yalnızca izleyebilirsiniz: diğer bilgisayarın kullanıcısı fare ve klavyeyi kapattı.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Uzak bilgisayarın faresi ve klavyesi hazır değil.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Bilgisayarınızdan hiçbir komut ulaşmıyor: ağ veya bir antivirüs engelliyor. Bağlantıyı kesip yeniden bağlanın.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Uzak bilgisayarda Windows hizmeti kuruluysa orada da yönetilir.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Uzak bilgisayarın işaretçisi fareyi izlemiyor ama orada bir sorun görünmüyor: bağlantıyı kesip yeniden bağlanın.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Uzak bilgisayardan sürükleme: dosyaysa bu bilgisayarın Masaüstüne gelir…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Uzak bilgisayarın ekranı {0}×{1}: burada pencereye küçültülmüş görüyorsunuz ve küçük yazılar zor okunuyor.",
+ "Come vederlo…": "Nasıl görüntülensin…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Daha net: gerçek boyut (100 %), kaydırarak",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Daha büyük yazı: uzak bilgisayar bu pencereye uygun bir çözünürlüğe geçer (bağlantı sonunda geri döner)",
+ "Va bene così: adattato alla finestra": "Böyle iyi: pencereye sığdırılmış"
 }

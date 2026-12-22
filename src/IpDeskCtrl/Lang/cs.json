@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Odstranění: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Odstranění: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Zobrazit rámeček",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Vrátí do popředí rámeček «Tento počítač ovládá…» v plné velikosti"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Vrátí do popředí rámeček «Tento počítač ovládá…» v plné velikosti",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Tento počítač můžeš jen sledovat: uživatel druhého počítače vypnul myš a klávesnici.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Myš a klávesnice vzdáleného počítače nejsou připravené.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Z tvého počítače nepřichází žádný příkaz: blokuje je síť nebo antivir. Odpoj se a připoj znovu.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Se službou Windows nainstalovanou na vzdáleném počítači se ovládá i tam.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Ukazatel vzdáleného počítače nesleduje myš, ale tam není vidět žádný problém: odpoj se a připoj znovu.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Přetažení ze vzdáleného počítače: pokud to byly soubory, přijdou na Plochu tohoto počítače…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Vzdálený počítač má obrazovku {0}×{1}: tady ji vidíš zmenšenou na okno a malý text se špatně čte.",
+ "Come vederlo…": "Jak zobrazit…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Ostřeji: skutečná velikost (100 %), s posouváním",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Větší text: vzdálený počítač přejde na rozlišení vhodné pro toto okno (na konci spojení se vrátí)",
+ "Va bene così: adattato alla finestra": "Takhle je to dobré: přizpůsobeno oknu"
 }

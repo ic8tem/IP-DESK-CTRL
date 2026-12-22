@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "להסרה: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "להסרה: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "הצג את המסגרת",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "מחזיר לחזית את המסגרת «המחשב הזה בשליטת…» בגודל מלא"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "מחזיר לחזית את המסגרת «המחשב הזה בשליטת…» בגודל מלא",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "אפשר רק לצפות במחשב הזה: המשתמש במחשב השני כיבה עכבר ומקלדת.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "העכבר והמקלדת של המחשב המרוחק אינם מוכנים.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "לא מגיעה אף פקודה מהמחשב שלך: הרשת או אנטי-וירוס חוסמים אותן. התנתק והתחבר מחדש.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "עם שירות Windows מותקן במחשב המרוחק אפשר לשלוט בו גם שם.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "הסמן של המחשב המרוחק לא עוקב אחרי העכבר, אבל שם לא נראית בעיה: התנתק והתחבר מחדש.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "גרירה מהמחשב המרוחק: אם אלה היו קבצים, הם יגיעו לשולחן העבודה של המחשב הזה…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "למחשב המרוחק מסך {0}×{1}: כאן הוא מוקטן לחלון וקשה לקרוא טקסט קטן.",
+ "Come vederlo…": "איך להציג…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "חד יותר: בגודל אמיתי (100 %), עם גלילה",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "טקסט גדול יותר: המחשב המרוחק עובר לרזולוציה שמתאימה לחלון (חוזרת בסוף החיבור)",
+ "Va bene così: adattato alla finestra": "טוב כך: מותאם לחלון"
 }

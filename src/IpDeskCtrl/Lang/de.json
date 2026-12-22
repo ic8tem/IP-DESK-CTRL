@@ -818,5 +818,16 @@
  "Per toglierlo: «brew uninstall ffmpeg».": "Zum Entfernen: «brew uninstall ffmpeg».",
  "Per toglierlo: «sudo apt remove ffmpeg».": "Zum Entfernen: «sudo apt remove ffmpeg».",
  "Mostra il riquadro": "Hinweisfeld zeigen",
- "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Holt das Feld «Dieser PC wird gesteuert von…» in voller Größe wieder nach vorn"
+ "Rimette in primo piano il riquadro «Questo PC è comandato da…», a grandezza intera": "Holt das Feld «Dieser PC wird gesteuert von…» in voller Größe wieder nach vorn",
+ "Hai solo la visione di questo PC: mouse e tastiera sono disattivati dall'utente dell'altro PC.": "Du kannst diesen PC nur ansehen: Maus und Tastatur hat der Benutzer des anderen PCs ausgeschaltet.",
+ "Mouse e tastiera del PC remoto non sono pronti.": "Maus und Tastatur des entfernten PCs sind nicht bereit.",
+ "Dal tuo PC non arriva nessun comando: la rete o un antivirus li blocca. Prova a scollegarti e ricollegarti.": "Von deinem PC kommen keine Befehle an: Netzwerk oder Virenschutz blockieren sie. Trenne die Verbindung und verbinde dich neu.",
+ "Con il servizio di Windows installato sul PC remoto si comanda anche lì.": "Mit dem Windows-Dienst auf dem entfernten PC lässt er sich auch dort steuern.",
+ "Il puntatore del PC remoto non segue il mouse, ma là non si vede nessun problema: prova a scollegarti e ricollegarti.": "Der Zeiger des entfernten PCs folgt der Maus nicht, dort ist aber kein Problem zu sehen: trenne die Verbindung und verbinde dich neu.",
+ "Trascinamento dal PC remoto: se erano file, arrivano sulla Scrivania di questo PC…": "Ziehen vom entfernten PC: Waren es Dateien, landen sie auf dem Desktop dieses PCs…",
+ "Il PC remoto ha uno schermo {0}×{1}: qui lo vedi rimpicciolito alla finestra e i testi piccoli si leggono male.": "Der entfernte PC hat einen Bildschirm mit {0}×{1}: hier siehst du ihn auf das Fenster verkleinert, kleine Schrift ist schwer lesbar.",
+ "Come vederlo…": "Wie anzeigen…",
+ "Più nitido: a grandezza naturale (100 %), scorrendo l'immagine": "Schärfer: Originalgröße (100 %), mit Scrollen",
+ "Testi più grandi: il PC remoto passa a una risoluzione adatta a questa finestra (a fine collegamento torna com'era)": "Größere Schrift: der entfernte PC wechselt auf eine zu diesem Fenster passende Auflösung (am Ende der Verbindung zurück)",
+ "Va bene così: adattato alla finestra": "So ist es gut: an das Fenster angepasst"
 }
