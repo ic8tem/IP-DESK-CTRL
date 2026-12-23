@@ -3,6 +3,9 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.7.2 — 23 dicembre 2026
+- **Sloveno**: l'interfaccia passa da 37 a 38 lingue. Nessun cambiamento nel collegamento.
+
 ## 0.7.1 — 22 dicembre 2026
 - **Mouse e tastiera con il servizio di Windows**: nella 0.7.0, sui PC con il servizio, mouse e tastiera venivano preparati prima che si collegasse il processo di sistema e non comandavano finché non venivano rifatti (con un visore più vecchio, mai). Ora si preparano di nuovo appena il processo di sistema è collegato.
 - **Niente più «Il PC remoto è bloccato» falsi**: il servizio non vede il desktop dell'utente e lo scambiava per un PC bloccato. Ora, se serve, dice che il processo di sistema si sta riavviando.
