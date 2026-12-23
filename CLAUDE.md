@@ -30,7 +30,7 @@ Autore: Costantino Cerrotta IC8TEM. Rispondere sempre in **italiano**.
 6. Archivio APT (dalla 0.7.0): il job `apt` riscrive il ramo `apt` (solo l'ultima versione) con i .deb della release, firmato con il segreto `APT_GPG_KEY` (chiave pubblica in `packaging/linux/ip-desk-ctrl-archive-keyring.gpg/.asc`). Controllo: `gh api repos/ic8tem/IP-DESK-CTRL/branches/apt -q .commit.commit.message`. Senza il segreto il .deb non aggiunge la sorgente APT. La chiave privata non va mai nel repository.
 
 ## Traduzioni
-- 37 lingue: italiano nel codice (`L.T("…")`, `L.F("…", …)`), le altre in `src/IpDeskCtrl/Lang/*.json` (36 file, chiave = testo italiano).
+- 38 lingue: italiano nel codice (`L.T("…")`, `L.F("…", …)`), le altre in `src/IpDeskCtrl/Lang/*.json` (37 file, chiave = testo italiano).
 - Ogni nuovo testo dell'interfaccia va aggiunto in **tutti** i 36 file JSON (indentazione 1, `ensure_ascii=False`).
 
 ## Lavori in sospeso (dicembre 2026)
