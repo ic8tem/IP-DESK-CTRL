@@ -128,8 +128,13 @@ namespace IpDeskCtrl.UI
             var kofi = Ui.Btn(L.T("♥ Ko-fi"));
             kofi.Click += (_, _) => OpenPath(AppVersion.SupportUrl);
             ToolTip.SetTip(kofi, L.T("IP-DESK-CTRL è gratuito e senza pubblicità. Se ti è utile, puoi offrirmi un caffè su Ko-fi."));
+            var github = Ui.Btn("GitHub");
+            github.Click += (_, _) => OpenPath(AppVersion.RepoUrl);
+            ToolTip.SetTip(github, AppVersion.RepoUrl);
+            github.Padding = new Thickness(10, 4);
+            github.VerticalAlignment = VerticalAlignment.Center;
             help.Padding = kofi.Padding = new Thickness(10, 4);
-            if (Platform.IsMobile) { help.Content = "?"; kofi.Content = "♥"; }
+            if (Platform.IsMobile) { help.Content = "?"; kofi.Content = "♥"; github.Content = "</>"; }
             help.VerticalAlignment = kofi.VerticalAlignment = VerticalAlignment.Center;
             // lo stato in alto resta su una riga corta (puntini e testo intero al passaggio del mouse): un messaggio lungo
             // allargava la fila dei pulsanti fino a coprire il titolo
@@ -138,7 +143,7 @@ namespace IpDeskCtrl.UI
             _netStatus.TextTrimming = TextTrimming.CharacterEllipsis;
             _netStatus.VerticalAlignment = VerticalAlignment.Center;
             _netStatus.PropertyChanged += (_, e) => { if (e.Property == TextBlock.TextProperty) ToolTip.SetTip(_netStatus, _netStatus.Text); };
-            var ledBox = Ui.Row(10, help, kofi, _newVersion, Ui.Row(8, _led, _netStatus));
+            var ledBox = Ui.Row(10, help, github, kofi, _newVersion, Ui.Row(8, _led, _netStatus));
             title.ClipToBounds = true;
             DockPanel.SetDock(ledBox, Dock.Right);
             head.Children.Add(ledBox);
