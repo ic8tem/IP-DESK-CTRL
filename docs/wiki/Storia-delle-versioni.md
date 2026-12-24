@@ -3,6 +3,9 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.7.3 — 24 dicembre 2026
+- **Pulsanti GitHub e Ko-fi** nella finestra del programma. Nessun cambiamento nel collegamento.
+
 ## 0.7.2 — 23 dicembre 2026
 - **Sloveno**: l'interfaccia passa da 37 a 38 lingue. Nessun cambiamento nel collegamento.
 
