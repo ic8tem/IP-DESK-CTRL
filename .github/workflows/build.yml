@@ -14,6 +14,8 @@ jobs:
   build:
     name: ${{ matrix.w7 && format('win7-{0}', matrix.arch) || matrix.rid }}
     runs-on: ${{ matrix.os }}
+    # 25/12/2026, approvata dall'autore: se GitHub non assegna un Mac, Windows e Linux escono lo stesso; i file Mac si aggiungono dopo
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     env:
       # nome del pacchetto: il rid, oppure win7-x64 / win7-x86 per Windows 7 SP1, 8 e 8.1 (.NET 6)
       NAME: ${{ matrix.w7 && format('win7-{0}', matrix.arch) || matrix.rid }}
@@ -321,7 +323,7 @@ jobs:
             ${{ runner.temp }}/fh/*.png
 
   release:
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    if: ${{ !cancelled() && needs.android.result == 'success' && needs.alpine.result == 'success' && github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) }}
     needs: [build, android, alpine]
     runs-on: ubuntu-latest
     steps:
@@ -335,6 +337,15 @@ jobs:
         with:
           path: artifacts
           merge-multiple: true
+      - name: Windows e Linux obbligatori, Mac anche dopo
+        shell: bash
+        run: |
+          for f in win-x64-setup.exe win-x86-setup.exe win-arm64-setup.exe win7-x64-setup.exe win7-x86-setup.exe linux-x64-portatile.tar.gz linux-arm64-portatile.tar.gz linux-arm-portatile.tar.gz; do
+            [ -f "artifacts/IP-DESK-CTRL-$VERSION-$f" ] || { echo "::error::manca $f: release fermata"; exit 1; }
+          done
+          for a in arm64 x64; do
+            [ -f "artifacts/IP-DESK-CTRL-$VERSION-osx-$a.dmg" ] || { echo "::warning::manca il pacchetto Mac $a"; echo "NOTA_MAC=macOS: alcuni pacchetti di questa versione arrivano più tardi. / Some Mac packages will follow later." >> "$GITHUB_ENV"; }
+          done
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION }}
@@ -366,6 +377,8 @@ jobs:
             | macOS Intel | `IP-DESK-CTRL-…-osx-x64.dmg` |
             | Android 8.0 e successivi | `IP-DESK-CTRL-…-android.apk` |
 
+            ${{ env.NOTA_MAC }}
+
             macOS: al primo avvio clic destro › Apri. Android: consenti l'installazione da origini sconosciute; per farti comandare dal PC attiva il servizio in Impostazioni › Accessibilità › IP-DESK-CTRL.
 
             Linux e Raspberry: `sudo apt install ./ip-desk-ctrl_…deb` (aggiunge anche l'archivio APT: le versioni nuove arrivano pure con `sudo apt upgrade`) · Fedora `sudo dnf install ./ip-desk-ctrl-…rpm` · openSUSE `sudo zypper install --allow-unsigned-rpm ./ip-desk-ctrl-…rpm` · Slackware `installpkg ip-desk-ctrl-…txz` · Arch `sudo pacman -U ./ip-desk-ctrl-…pkg.tar.zst` · AppImage: rendilo eseguibile e avvialo · Snap `sudo snap install --dangerous --classic ./ip-desk-ctrl_…snap` · Alpine: `apk add libstdc++ fontconfig libx11`, poi scompatta e avvia (con la sessione Wayland riavvia dopo l'installazione: serve la regola per mouse e tastiera).
@@ -389,9 +402,12 @@ jobs:
       - name: Homebrew, Scoop, winget
         shell: bash
         run: |
+          # senza tutti e due i .dmg Homebrew resta alla versione precedente
+          if [ -f "artifacts/IP-DESK-CTRL-$VERSION-osx-arm64.dmg" ] && [ -f "artifacts/IP-DESK-CTRL-$VERSION-osx-x64.dmg" ]; then
           A=$(sha256sum artifacts/IP-DESK-CTRL-$VERSION-osx-arm64.dmg | cut -d' ' -f1)
           I=$(sha256sum artifacts/IP-DESK-CTRL-$VERSION-osx-x64.dmg | cut -d' ' -f1)
           sed -i -E "s/^  version \".*\"/  version \"$VERSION\"/; s/^  sha256 arm: .*/  sha256 arm:   \"$A\",/; s/^         intel: .*/         intel: \"$I\"/" Casks/ip-desk-ctrl.rb
+          fi
           python3 - <<'PY'
           import json, hashlib, os
           v = os.environ["VERSION"]; f = "bucket/ip-desk-ctrl.json"; m = json.load(open(f))
