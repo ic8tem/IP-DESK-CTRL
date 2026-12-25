@@ -346,7 +346,7 @@ jobs:
           for a in arm64 x64; do
             [ -f "artifacts/IP-DESK-CTRL-$VERSION-osx-$a.dmg" ] || { echo "::warning::manca il pacchetto Mac $a"; echo "NOTA_MAC=macOS: alcuni pacchetti di questa versione arrivano più tardi. / Some Mac packages will follow later." >> "$GITHUB_ENV"; }
           done
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
