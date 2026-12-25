@@ -1,0 +1,20 @@
+Package: ip-desk-ctrl
+Version: 0.7.4
+Architecture: arm64
+Maintainer: ic8tem <ic8tem@users.noreply.github.com>
+Installed-Size: 43828
+Depends: libfontconfig1, libx11-6, libxtst6, libxrandr2, libice6, libsm6
+Recommends: pulseaudio-utils | pipewire-pulse, grim, wlr-randr, ffmpeg, x11-xserver-utils, gvfs-bin | libglib2.0-bin
+Filename: pool/main/ip-desk-ctrl_0.7.4_arm64.deb
+Size: 37519950
+MD5sum: a4d9bb472df930684a96e09200dae0ef
+SHA1: 92548258ba1c39d2639f35c56e90a82e40f6994b
+SHA256: 477c1b721fe256c2e21fd62065a98f7785a17eca1cc4b5c1fbc52b159bee7e88
+Section: net
+Priority: optional
+Homepage: https://github.com/ic8tem/IP-DESK-CTRL
+Description: desktop remoto cifrato con numero fisso di 10 cifre
+ Vedi e comanda un altro PC (Windows, macOS, Linux, Raspberry Pi) con
+ cifratura AES-256-GCM, monitor multipli e audio del sistema. Ritrovo sui
+ broker MQTT, porte aperte con UPnP, collegamento inverso e UDP.
+
