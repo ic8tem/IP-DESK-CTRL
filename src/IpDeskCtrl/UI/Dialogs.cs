@@ -182,7 +182,7 @@ namespace IpDeskCtrl.UI
             var ok = Ui.Btn(L.T("OK"), true);
             static TextBlock Lbl(string t) => new() { Text = t, VerticalAlignment = VerticalAlignment.Center };
             var content = Ui.Col(10, Ui.H1(L.T("Collegamenti inattivi")),
-                Ui.Sub(L.T("Un collegamento a un altro PC in cui per questo tempo non usi mouse, tastiera o tocco si chiude da solo (un minuto prima compare un avviso con «Resta collegato»).")),
+                Ui.Sub(L.T("Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».")),   // (miglioria di Claude) 0.7.4
                 Ui.Row(10, hours, Lbl(L.T("ore")), mins, Lbl(L.T("minuti"))),
                 none,
                 Ui.Sub(L.T("Si può cambiare quando vuoi in Impostazioni › «Collegamenti inattivi».")),

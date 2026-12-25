@@ -116,6 +116,7 @@ namespace IpDeskCtrl.UI
         private static int _panelLast;
         private readonly Button _files = new() { Content = L.T("File ▾") };
         private readonly Button _chatBtn = new() { Content = L.T("Chat") };
+        private readonly ToggleButton _clipBtn = new() { Content = L.T("Appunti"), IsChecked = true };   // (miglioria di Claude)
         private ChatPanel? _chat;
         private readonly Button _recBtn = new() { Content = "⏺" };
         private readonly ToggleButton _drawBtn = new() { Content = "✎" };
@@ -500,6 +501,20 @@ namespace IpDeskCtrl.UI
             ToolTip.SetTip(_recBtn, L.T("Registra la sessione in un video MP4 (cartella Video\\IP-DESK-CTRL). Serve ffmpeg."));
             _recBtn.Click += (_, _) => ToggleRecording();
 
+            // (miglioria di Claude) appunti condivisi o no, ricordato per ogni PC
+            ToolTip.SetTip(_clipBtn, L.T("Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli)."));
+            _clipBtn.IsCheckedChanged += (_, _) =>
+            {
+                bool on = _clipBtn.IsChecked == true;
+                var s = _session;
+                var off = _peer.S.ClipShareOff;
+                if (on ? off.Remove(_number) : (!off.Contains(_number) && AddTrue(off, _number))) _peer.S.Save();
+                if (s == null || s.ClipShare == on) return;
+                s.SetClipShare(on);
+                ShowNote(on ? L.T("Appunti condivisi con il PC remoto.") : L.T("Appunti non condivisi: testo, immagini e file copiati non passano più da soli."));
+            };
+            static bool AddTrue(List<string> l, string v) { l.Add(v); return true; }
+
             _files.Click += (_, _) => ShowFilesMenu();
             ToolTip.SetTip(_files, L.T("Manda file al PC remoto o prendi quelli copiati lì. Puoi anche trascinarli sulla finestra."));
 
@@ -533,7 +548,7 @@ namespace IpDeskCtrl.UI
 
             var bar = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Center };
             _bar = bar;
-            foreach (var c in new Control[] { _fullBtn, minus, _zoom, plus, _monitor, _moreMon, _quality, _codec, _fitRes, _audio, _mic, keyboard, gestures, keys, _files, _chatBtn, _drawBtn, _recBtn, _tunnelBtn, _radio, refresh, _stats, close, hide })
+            foreach (var c in new Control[] { _fullBtn, minus, _zoom, plus, _monitor, _moreMon, _quality, _codec, _fitRes, _audio, _mic, keyboard, gestures, keys, _files, _clipBtn, _chatBtn, _drawBtn, _recBtn, _tunnelBtn, _radio, refresh, _stats, close, hide })
             {
                 c.VerticalAlignment = VerticalAlignment.Center;
                 c.Margin = new Thickness(3);
@@ -807,6 +822,23 @@ namespace IpDeskCtrl.UI
         private static DateTime _lastLocalInput = DateTime.UtcNow;
         private DateTime? _idleCloseAt;
 
+        private DateTime _visibleAt = DateTime.UtcNow;
+
+        /// <summary>La finestra del visore non si vede: ridotta a icona, nascosta o (Windows) coperta del tutto da altre finestre.</summary>
+        private bool WindowHidden()
+        {
+            if (Platform.IsMobile) return Platform.AppInBackground;
+            if (TopLevel.GetTopLevel(this) is not Window w) return false;
+            if (!w.IsVisible || w.WindowState == WindowState.Minimized) return true;
+            if (!OperatingSystem.IsWindows()) return false;
+            try
+            {
+                var h = w.TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;
+                return h != IntPtr.Zero && WinCover.IsCovered(h);
+            }
+            catch { return false; }
+        }
+
         private void OnLocalInput()
         {
             _lastLocalInput = DateTime.UtcNow;
@@ -819,18 +851,22 @@ namespace IpDeskCtrl.UI
         {
             var s = _session;
             var S = _peer.S;
-            if (s == null || s.State != AcceptState.Accepted || S.IdleNoLimit || S.IdleLimitMin <= 0) { _idleCloseAt = null; return; }
+            if (s == null || s.IsClosed || s.State != AcceptState.Accepted || S.IdleNoLimit || S.IdleLimitMin <= 0) { _idleCloseAt = null; return; }
+            // (miglioria di Claude) 0.7.4: il tempo conta solo mentre la finestra non si vede (ridotta a icona, nascosta o
+            // coperta da altre finestre): chi guarda soltanto, per esempio per tenere d'occhio la stazione, non viene chiuso
+            if (!WindowHidden()) { _visibleAt = DateTime.UtcNow; if (_idleCloseAt != null) { _idleCloseAt = null; ShowNote(""); } return; }
             if (_idleCloseAt == null)
             {
-                if (DateTime.UtcNow - _lastLocalInput < TimeSpan.FromMinutes(S.IdleLimitMin)) return;
+                var since = _lastLocalInput > _visibleAt ? _lastLocalInput : _visibleAt;
+                if (DateTime.UtcNow - since < TimeSpan.FromMinutes(S.IdleLimitMin)) return;
                 _idleCloseAt = DateTime.UtcNow.AddSeconds(60);
-                SessionLog.Write($"SESSIONE nessun comando da {S.IdleLimitMin} min verso {Identity.Format(_number)}: chiudo tra 60 s se nessuno tocca mouse o tastiera");
+                SessionLog.Write($"SESSIONE finestra nascosta e nessun comando da {S.IdleLimitMin} min verso {Identity.Format(_number)}: chiudo tra 60 s se nessuno la riapre o tocca mouse e tastiera");
             }
             int left = (int)Math.Ceiling((_idleCloseAt.Value - DateTime.UtcNow).TotalSeconds);
             if (left <= 0)
             {
                 _idleCloseAt = null;
-                SessionLog.Write($"SESSIONE chiusa per inattività ({S.IdleLimitMin} min senza comandi)");
+                SessionLog.Write($"SESSIONE chiusa per inattività ({S.IdleLimitMin} min con la finestra nascosta e senza comandi)");
                 Disconnect();
                 return;
             }
@@ -1115,6 +1151,7 @@ namespace IpDeskCtrl.UI
             _remoteFilesSeen = true;
             if (count <= 0) return;
             string head = $"APPUNTI il PC remoto annuncia {count} file/cartelle copiati ({first}, {Size(bytes)}): ";
+            if (!s.ClipShare) { SessionLog.Write(head + "non li prendo (appunti non condivisi)"); return; }   // (miglioria di Claude)
             if (Platform.IsMobile || !s.InputAllowed || s.State != AcceptState.Accepted)
             {
                 SessionLog.Write(head + "non li prendo " + (Platform.IsMobile ? "(telefono: usa File › Prendi)" : !s.InputAllowed ? "(hai solo la visione)" : "(sessione non accettata)"));
@@ -1166,6 +1203,7 @@ namespace IpDeskCtrl.UI
         {
             var s = _session;
             if (s == null || s.State != AcceptState.Accepted || !s.InputAllowed || Platform.IsMobile) return false;
+            if (!s.ClipShare) return false;                     // (miglioria di Claude) appunti non condivisi: Ctrl+V passa e basta
             var files = _localClipFiles;
             if (files.Count == 0 || HostSession.SamePaths(files, _exchangedFiles))
             {
@@ -1825,6 +1863,9 @@ namespace IpDeskCtrl.UI
                 _idleCloseAt = null;
                 s.TransferChanged += t => Dispatcher.UIThread.Post(() => OnTransfer(t));
                 _sessionStartedAt = DateTime.UtcNow;
+                // (miglioria di Claude) appunti: scelta ricordata per questo PC
+                s.ClipShare = !_peer.S.ClipShareOff.Contains(_number);
+                if (_clipBtn.IsChecked != s.ClipShare) _clipBtn.IsChecked = s.ClipShare;
                 _resNoticeShown = false;
                 _remoteFilesSeen = false;
                 s.RemoteFilesChanged += (count, bytes, first) => Dispatcher.UIThread.Post(() => AutoFetch(s, count, bytes, first));

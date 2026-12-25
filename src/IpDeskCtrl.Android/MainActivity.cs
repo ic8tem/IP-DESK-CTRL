@@ -77,9 +77,17 @@ namespace IpDeskCtrl.Android
             catch { }
         }
 
+        // (miglioria di Claude) app in secondo piano: conta come finestra nascosta per la chiusura dei collegamenti inattivi
+        protected override void OnPause()
+        {
+            IpDeskCtrl.Core.Platform.AppInBackground = true;
+            base.OnPause();
+        }
+
         protected override void OnResume()
         {
             base.OnResume();
+            IpDeskCtrl.Core.Platform.AppInBackground = false;
             // dopo una rotazione o un ritorno all'app la finestra è nuova: si rimette lo schermo sempre acceso se serve
             try { AndroidPlatform.ReapplyAwake(); } catch (Exception ex) { ErrorLog.Write("ReapplyAwake: " + ex); }
         }

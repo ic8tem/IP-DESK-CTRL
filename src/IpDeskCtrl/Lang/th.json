@@ -849,5 +849,10 @@
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "คนอื่นตัดการเชื่อมต่อแล้ว: ตอนนี้มีแค่คุณบนพีซีระยะไกล",
  "Uno degli altri si è scollegato; restano collegati: {0}.": "หนึ่งในคนอื่นตัดการเชื่อมต่อ ยังเชื่อมต่ออยู่: {0}",
  "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "โปรเซสระบบของ IP-DESK-CTRL บนพีซีระยะไกลไม่ตอบสนอง: กำลังเริ่มใหม่ หน้าจอ เมาส์ และคีย์บอร์ดจะกลับมาในไม่ช้า",
- "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "ตัวชี้ของพีซีระยะไกลไม่ขยับทั้งที่คำสั่งมาถึง: อาจมีโปรแกรมด้านหน้าตรึงไว้ (เกมหรือหน้าต่างเต็มจอ) ถ้ายังเป็นอยู่ ให้ตัดการเชื่อมต่อแล้วเชื่อมต่อใหม่"
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "ตัวชี้ของพีซีระยะไกลไม่ขยับทั้งที่คำสั่งมาถึง: อาจมีโปรแกรมด้านหน้าตรึงไว้ (เกมหรือหน้าต่างเต็มจอ) ถ้ายังเป็นอยู่ ให้ตัดการเชื่อมต่อแล้วเชื่อมต่อใหม่",
+ "Appunti": "คลิปบอร์ด",
+ "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "แชร์คลิปบอร์ดกับพีซีระยะไกล: ข้อความ รูปภาพ และไฟล์ที่คัดลอกจะส่งไปเอง เมื่อปิด จะไม่มีอะไรส่งไปเอง (ส่งไฟล์ได้เสมอด้วย “ไฟล์” หรือการลาก)",
+ "Appunti condivisi con il PC remoto.": "แชร์คลิปบอร์ดกับพีซีระยะไกลแล้ว",
+ "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "ไม่แชร์คลิปบอร์ด: ข้อความ รูปภาพ และไฟล์ที่คัดลอกจะไม่ส่งไปเองอีก",
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "การเชื่อมต่อกับพีซีอื่นจะปิดเองเมื่อหน้าต่างถูกซ่อนไว้ (ย่อเล็กสุดหรือถูกหน้าต่างอื่นบัง) นานเท่านี้โดยไม่มีเมาส์ คีย์บอร์ด หรือการสัมผัส ตราบใดที่ยังเห็นหน้าต่าง จะไม่ปิด ก่อนหนึ่งนาทีจะมีข้อความพร้อม “เชื่อมต่อต่อไป”"
 }

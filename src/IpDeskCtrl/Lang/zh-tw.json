@@ -849,5 +849,10 @@
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "其他人已中斷連線:現在遠端電腦上只有你。",
  "Uno degli altri si è scollegato; restano collegati: {0}.": "其他人中有一位已中斷連線;仍在連線:{0}。",
  "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "遠端電腦上的 IP-DESK-CTRL 系統程序沒有回應:正在重新啟動,螢幕、滑鼠和鍵盤很快就會恢復。",
- "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "指令已經送達,但遠端電腦的指標不動:可能是前景的某個程式把它鎖住了(遊戲或全螢幕視窗)。如果一直這樣,請中斷後重新連線。"
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "指令已經送達,但遠端電腦的指標不動:可能是前景的某個程式把它鎖住了(遊戲或全螢幕視窗)。如果一直這樣,請中斷後重新連線。",
+ "Appunti": "剪貼簿",
+ "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "與遠端電腦共用剪貼簿:複製的文字、圖片和檔案會自動傳過去。關閉後不會自動傳任何內容(檔案仍可透過「檔案」或拖放傳送)。",
+ "Appunti condivisi con il PC remoto.": "已與遠端電腦共用剪貼簿。",
+ "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "未共用剪貼簿:複製的文字、圖片和檔案不再自動傳過去。",
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "當連線視窗在這段時間內一直被隱藏(最小化或被其他視窗完全遮住)且沒有滑鼠、鍵盤或觸控操作時,連線會自動關閉。只要視窗可見就不會關閉。提前一分鐘會出現帶「保持連線」的提示。"
 }

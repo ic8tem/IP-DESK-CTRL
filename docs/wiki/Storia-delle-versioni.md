@@ -3,6 +3,13 @@
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+## 0.7.4 — 25 dicembre 2026
+- **Pulsante «Appunti» nella plancia**: acceso di serie. Spento, testo, immagini e file copiati non passano più da soli in nessuno dei due versi; la scelta si ricorda per ogni PC. Riaccendendo non parte niente di quello copiato nel frattempo; i file si possono sempre mandare con «File» o trascinandoli.
+- **Server MQTT**: tolti Eclipse e Fluux, che dalla 0.7.0 non rispondevano mai sulla porta cifrata. Restano HiveMQ, Mosquitto ed EMQX, tutti cifrati; spariscono da soli anche dagli elenchi salvati.
+- **Collegamenti inattivi**: il tempo conta solo mentre la finestra non si vede (ridotta a icona, nascosta o coperta del tutto da altre finestre; sul telefono, app in secondo piano). Chi guarda soltanto, per esempio per tenere d'occhio la stazione, non viene più chiuso. Corretta anche la chiusura di finestre con il collegamento già finito.
+- **Grafica Intel con più monitor**: con la sola grafica Intel anche la codifica Media Foundation (hevc_mf, h264_mf) passa al software, come già Quick Sync.
+- **Video**: se il visore non decodifica H.265 si prova H.264 prima di tornare ai riquadri JPEG.
+
 ## 0.7.3 — 24 dicembre 2026
 - **Pulsanti GitHub e Ko-fi** nella finestra del programma. Nessun cambiamento nel collegamento.
 

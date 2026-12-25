@@ -849,5 +849,10 @@
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "قطع الآخرون الاتصال: أنت الآن وحدك على الحاسوب البعيد.",
  "Uno degli altri si è scollegato; restano collegati: {0}.": "قطع أحد الآخرين الاتصال؛ ما زال متصلًا: {0}.",
  "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "عملية النظام الخاصة بـ IP-DESK-CTRL على الحاسوب البعيد لا تستجيب: أعيد تشغيلها، وستعود الشاشة والفأرة ولوحة المفاتيح بعد قليل.",
- "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "مؤشر الحاسوب البعيد لا يتحرك رغم وصول الأوامر: ربما يحتجزه برنامج في المقدمة (لعبة أو نافذة بملء الشاشة). إن استمر ذلك، اقطع الاتصال ثم أعد الاتصال."
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "مؤشر الحاسوب البعيد لا يتحرك رغم وصول الأوامر: ربما يحتجزه برنامج في المقدمة (لعبة أو نافذة بملء الشاشة). إن استمر ذلك، اقطع الاتصال ثم أعد الاتصال.",
+ "Appunti": "الحافظة",
+ "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "الحافظة مشتركة مع الحاسوب البعيد: ينتقل النص والصور والملفات المنسوخة تلقائيًا. عند الإيقاف لا ينتقل شيء تلقائيًا (يمكنك دائمًا إرسال الملفات عبر «ملفات» أو بسحبها).",
+ "Appunti condivisi con il PC remoto.": "الحافظة مشتركة مع الحاسوب البعيد.",
+ "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "الحافظة غير مشتركة: لم يعد النص والصور والملفات المنسوخة تنتقل تلقائيًا.",
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "يُغلق الاتصال بحاسوب آخر تلقائيًا عندما تبقى نافذته مخفية (مصغّرة أو مغطاة بنوافذ أخرى) طوال هذه المدة دون فأرة أو لوحة مفاتيح أو لمس. ما دامت النافذة ظاهرة فلا يُغلق. قبل دقيقة يظهر تنبيه مع «ابقَ متصلًا»."
 }

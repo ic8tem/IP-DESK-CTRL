@@ -59,6 +59,8 @@ namespace IpDeskCtrl.Core
         // (miglioria di Claude) collegamenti verso altri PC senza mouse né tastiera: si chiudono dopo questi minuti
         // (chiesto all'avvio finché non si sceglie «Nessun limite»)
         public int IdleLimitMin { get; set; } = 60;
+        // (miglioria di Claude) PC per cui gli appunti non si condividono (casella «Appunti» nella plancia)
+        public List<string> ClipShareOff { get; set; } = new();
         public bool IdleNoLimit { get; set; }       // le nuove versioni si scaricano e si installano da sole
         public string SkipAutoVersion { get; set; } = "";  // versione per cui si è scelto «Più tardi»: niente installazione da sola
         public bool AllowObservers { get; set; } = true;   // mentre uno comanda, altri possono chiedere di guardare (solo visione)
@@ -91,9 +93,9 @@ namespace IpDeskCtrl.Core
         // broker pubblici, cifrati con TLS (dalla 0.5.37; test.mosquitto.org usa la 8886, perché la sua 8883 ha un
         // certificato fatto in casa). Se la porta cifrata non passa si ripiega sulla 1883 (vedi Mqtt.ConnectAsync).
         // (miglioria di Claude) 0.7.0: due broker pubblici in più, anche loro cifrati (Eclipse IoT e Fluux, senza registrazione)
-        public static readonly string[] DefaultBrokers = { "mqtts://broker.hivemq.com:8883", "mqtts://test.mosquitto.org:8886", "mqtts://broker.emqx.io:8883",
-                                                           "mqtts://mqtt.eclipseprojects.io:8883", "mqtts://mqtt.fluux.io:8883" };
-        private static readonly string[] Defaults037 = { "mqtts://broker.hivemq.com:8883", "mqtts://test.mosquitto.org:8886", "mqtts://broker.emqx.io:8883" };
+        // (miglioria di Claude) 0.7.4: tolti Eclipse e Fluux, aggiunti nella 0.7.0 ma mai raggiungibili sulla porta cifrata
+        public static readonly string[] DefaultBrokers = { "mqtts://broker.hivemq.com:8883", "mqtts://test.mosquitto.org:8886", "mqtts://broker.emqx.io:8883" };
+        private static readonly string[] Removed074 = { "mqtts://mqtt.eclipseprojects.io:8883", "mqtts://mqtt.fluux.io:8883" };
         private static readonly string[] OldDefaultBrokers = { "broker.hivemq.com:1883", "test.mosquitto.org:1883", "broker.emqx.io:1883" };
         public List<string> MqttBrokers { get; set; } = new(DefaultBrokers);
 
@@ -141,10 +143,11 @@ namespace IpDeskCtrl.Core
                 s.MqttBrokers = DefaultBrokers.ToList();
                 s.Save();
             }
-            // elenco cifrato della 0.5.37 mai cambiato a mano: si aggiungono i broker nuovi in fondo
-            else if (s.MqttBrokers.Count == Defaults037.Length && !s.MqttBrokers.Except(Defaults037, StringComparer.OrdinalIgnoreCase).Any())
+            // (miglioria di Claude) 0.7.4: Eclipse e Fluux (messi di serie dalla 0.7.0) non rispondevano mai in cifrato
+            else if (s.MqttBrokers.Any(b => Removed074.Contains(b, StringComparer.OrdinalIgnoreCase)))
             {
-                s.MqttBrokers = DefaultBrokers.ToList();
+                s.MqttBrokers = s.MqttBrokers.Where(b => !Removed074.Contains(b, StringComparer.OrdinalIgnoreCase)).ToList();
+                if (s.MqttBrokers.Count == 0) s.MqttBrokers = DefaultBrokers.ToList();
                 s.Save();
             }
             L.Current = s.Language;            // lingua scelta, o quella del sistema

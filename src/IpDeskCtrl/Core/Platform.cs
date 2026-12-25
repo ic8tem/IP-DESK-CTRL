@@ -14,6 +14,8 @@ namespace IpDeskCtrl.Core
     public static class Platform
     {
         public static bool IsMobile { get; set; }
+        /// <summary>(miglioria di Claude) Android: l'app è in secondo piano (per la chiusura dei collegamenti inattivi).</summary>
+        public static bool AppInBackground { get; set; }
         /// <summary>Tablet (Android con lato corto da 600 dp in su): schermo grande, il tocco diretto è più comodo.</summary>
         public static bool IsTablet { get; set; }
         /// <summary>La rete del dispositivo è cambiata (Wi-Fi ↔ dati mobili, nuova rete): i collegamenti aperti vanno verificati.</summary>
