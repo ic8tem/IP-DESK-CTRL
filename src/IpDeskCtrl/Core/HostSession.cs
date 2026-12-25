@@ -981,7 +981,14 @@ namespace IpDeskCtrl.Core
             while (!Cts.IsCancellationRequested)
             {
                 try { await Task.Delay(2000, Cts.Token); } catch { break; }
-                if (!FilesAllowed || !ClipShare) continue;      // (miglioria di Claude) appunti non condivisi: nessun annuncio
+                if (!FilesAllowed) continue;
+                if (!ClipShare)
+                {
+                    // (miglioria di Claude) appunti non condivisi: nessun annuncio, ma si tiene il conto di cosa c'è,
+                    // così riaccendendo non partono i file copiati nel frattempo
+                    try { _clipFiles = await clip.GetFilesAsync(); firstPass = false; } catch { }
+                    continue;
+                }
                 try
                 {
                     var files = await clip.GetFilesAsync();
