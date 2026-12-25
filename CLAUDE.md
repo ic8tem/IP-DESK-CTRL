@@ -31,7 +31,7 @@ Autore: Costantino Cerrotta IC8TEM. Rispondere sempre in **italiano**.
 
 ## Traduzioni
 - 38 lingue: italiano nel codice (`L.T("…")`, `L.F("…", …)`), le altre in `src/IpDeskCtrl/Lang/*.json` (37 file, chiave = testo italiano).
-- Ogni nuovo testo dell'interfaccia va aggiunto in **tutti** i 36 file JSON (indentazione 1, `ensure_ascii=False`).
+- Ogni nuovo testo dell'interfaccia va aggiunto in **tutti** i 37 file JSON (indentazione 1, `ensure_ascii=False`).
 
 ## Lavori in sospeso (dicembre 2026)
 - **Monitor virtuali** (0.6.0): da provare sul mini PC di IW2DNI (numero 630 705 7520), che ha già 3 monitor virtuali di un driver esterno.

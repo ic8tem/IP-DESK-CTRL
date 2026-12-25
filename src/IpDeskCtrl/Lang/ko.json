@@ -849,5 +849,10 @@
  "Gli altri si sono scollegati: ora al PC remoto ci sei solo tu.": "다른 사람들이 연결을 끊었습니다: 이제 원격 PC에는 당신뿐입니다.",
  "Uno degli altri si è scollegato; restano collegati: {0}.": "다른 사람 중 한 명이 연결을 끊었습니다. 아직 연결됨: {0}.",
  "Il processo di sistema di IP-DESK-CTRL sul PC remoto non risponde: lo sto riavviando, schermo, mouse e tastiera tornano tra poco.": "원격 PC의 IP-DESK-CTRL 시스템 프로세스가 응답하지 않습니다: 다시 시작하는 중이며 화면, 마우스, 키보드가 곧 돌아옵니다.",
- "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "명령은 도착하는데 원격 PC의 포인터가 움직이지 않습니다: 앞에 있는 프로그램(게임이나 전체 화면 창)이 붙잡고 있을 수 있습니다. 계속되면 연결을 끊고 다시 연결하세요."
+ "Il puntatore del PC remoto non si muove anche se i comandi arrivano: forse in primo piano c'è un programma che lo trattiene (un gioco o una finestra a schermo intero). Se non passa, scollegati e ricollegati.": "명령은 도착하는데 원격 PC의 포인터가 움직이지 않습니다: 앞에 있는 프로그램(게임이나 전체 화면 창)이 붙잡고 있을 수 있습니다. 계속되면 연결을 끊고 다시 연결하세요.",
+ "Appunti": "클립보드",
+ "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "원격 PC와 클립보드 공유: 복사한 텍스트, 이미지, 파일이 저절로 넘어갑니다. 끄면 아무것도 저절로 넘어가지 않습니다(파일은 언제든 «파일»이나 끌어서 보낼 수 있습니다).",
+ "Appunti condivisi con il PC remoto.": "원격 PC와 클립보드를 공유합니다.",
+ "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "클립보드를 공유하지 않음: 복사한 텍스트, 이미지, 파일이 더 이상 저절로 넘어가지 않습니다.",
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "다른 PC와의 연결은 그 창이 이 시간 동안 숨겨진 채(최소화되거나 다른 창에 가려진 채) 마우스, 키보드, 터치가 없으면 저절로 닫힙니다. 창이 보이는 동안은 닫히지 않습니다. 1분 전에 «연결 유지» 알림이 나타납니다."
 }

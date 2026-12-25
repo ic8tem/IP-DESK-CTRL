@@ -150,6 +150,8 @@ namespace IpDeskCtrl.Core
                         Send(new MsgWriter(Msg.SetQuality).Str(P.S.Quality).Build());
                         if (PeerHas("tunnel") || AppVersion.Value(PeerCaps, "vdec").Length > 0 || PeerHas("mic")) Send(new MsgWriter(Msg.SetCodec).Str(P.S.VideoCodec).Build());
                         SetAudio(P.S.PlayAudio);
+                        // (miglioria di Claude) appunti spenti per questo PC: lo si dice subito al PC comandato
+                        if (!ClipShare && PeerHas("clipshare")) Send(new MsgWriter(Msg.ClipShare).U8(0).Build());
                         _ = Task.Run(ClipboardLoopAsync);
                         _ = Task.Run(ResumeParkedAsync);   // (miglioria di Claude) file rimasti a metà per una caduta
                         if (!_throttleOff) { _throttleOff = true; PowerThrottle.SessionStarted(); }
@@ -547,6 +549,14 @@ namespace IpDeskCtrl.Core
         }
         private int _moveVer;
         private long _lastSafeMove;
+
+        /// <summary>(miglioria di Claude) Casella «Appunti» della plancia: condivisione degli appunti accesa o spenta.</summary>
+        public void SetClipShare(bool on)
+        {
+            ClipShare = on;
+            SessionLog.Write($"APPUNTI {(on ? "condivisi" : "non condivisi")} con {PeerLabel} (casella «Appunti»)");
+            if (State == AcceptState.Accepted && PeerHas("clipshare")) Send(new MsgWriter(Msg.ClipShare).U8((byte)(on ? 1 : 0)).Build());
+        }
 
         // (miglioria di Claude) il controllo del mouse lo fa il PC comandato (dalla 0.7.1): qui arriva solo il motivo
         public event Action<string>? InputProblem;

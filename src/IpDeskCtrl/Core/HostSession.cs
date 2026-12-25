@@ -62,6 +62,7 @@ namespace IpDeskCtrl.Core
         // video compresso
         private volatile string _codecWanted = "auto";
         private VideoEncoder? _video;
+        private readonly HashSet<string> _deadCodecs = new();     // (miglioria di Claude) codec che il visore non decodifica
         private int _videoGen, _videoWritten, _videoAcked, _videoGenAcked;
         private volatile bool _videoRestart = true;
         private long _videoBlockedSince;
@@ -638,6 +639,14 @@ namespace IpDeskCtrl.Core
                     });
                     break;
                 }
+                case Msg.ClipShare:
+                {
+                    // (miglioria di Claude) casella «Appunti» nella plancia di chi comanda
+                    bool on = r.U8() == 1;
+                    if (ClipShare != on) SessionLog.Write($"APPUNTI {(on ? "di nuovo condivisi" : "non più condivisi")} con {Identity.Format(PeerNumber)} (scelta di chi comanda)");
+                    ClipShare = on;
+                    break;
+                }
                 case Msg.InputReset:
                 {
                     // (miglioria di Claude) il visore non vede muoversi il puntatore: si ricreano mouse e tastiera
@@ -972,7 +981,7 @@ namespace IpDeskCtrl.Core
             while (!Cts.IsCancellationRequested)
             {
                 try { await Task.Delay(2000, Cts.Token); } catch { break; }
-                if (!FilesAllowed) continue;
+                if (!FilesAllowed || !ClipShare) continue;      // (miglioria di Claude) appunti non condivisi: nessun annuncio
                 try
                 {
                     var files = await clip.GetFilesAsync();
@@ -1626,7 +1635,7 @@ namespace IpDeskCtrl.Core
                 }
                 StopVideo();
                 int nMon = Math.Max(1, _monitors.Count);
-                var enc = Ffmpeg.Choose(encTask.Result, can, _codecWanted, nMon);
+                var enc = Ffmpeg.Choose(encTask.Result.Where(e => !_deadCodecs.Contains(e.Codec)).ToList(), can, _codecWanted, nMon);
                 // solo nel registro (prima compariva come avviso a ogni collegamento: informazione, non c'è niente da fare)
                 if (Ffmpeg.HwGuard.Suspended != null && !_hwNoted) { _hwNoted = true; SessionLog.Write("VIDEO " + Ffmpeg.HwGuard.Suspended); }
                 else if (Ffmpeg.QuickSyncSkipped(encTask.Result, nMon) && !_hwNoted)
@@ -1677,6 +1686,17 @@ namespace IpDeskCtrl.Core
                     _videoBlockedSince = 0;
                     // il visore non ha mai restituito un fotogramma: dopo due prove si torna ai riquadri
                     _videoDead = _videoAcked == 0 ? _videoDead + 1 : 0;
+                    if (_videoDead >= 2 && _video != null && _video.Codec != "h264" && _codecWanted == "auto")
+                    {
+                        // (miglioria di Claude) il visore non decodifica H.265/AV1 (visto il 22/12 con hevc_mf): prima si
+                        // prova H.264, che decodificano tutti, e solo dopo si torna ai riquadri JPEG (molto più pesanti)
+                        SessionLog.Write($"VIDEO il visore non decodifica {_video.Codec}: provo H.264");
+                        _deadCodecs.Add(_video.Codec);
+                        StopVideo();
+                        _videoRestart = true;
+                        _videoDead = 0;
+                        return false;
+                    }
                     if (_videoDead >= 2)
                     {
                         SessionLog.Write("VIDEO il visore non decodifica il flusso: torno ai riquadri JPEG");

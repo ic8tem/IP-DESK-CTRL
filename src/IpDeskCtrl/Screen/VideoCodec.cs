@@ -266,7 +266,54 @@ namespace IpDeskCtrl.Screen
         public static string Format(string codec) => codec switch { "hevc" => "hevc", "av1" => "obu", _ => "h264" };
 
         /// <summary>Intel Quick Sync: il motore video della grafica integrata Intel.</summary>
-        public static bool IsQuickSync(Encoder e) => e.Name.EndsWith("_qsv", StringComparison.Ordinal);
+        // (miglioria di Claude) con la sola grafica Intel anche i codificatori Media Foundation (*_mf) usano Quick Sync:
+        // sul PC di stazione (Intel, 2 monitor) passava hevc_mf, che aggirava la regola dei più monitor
+        public static bool IsQuickSync(Encoder e) => e.Name.EndsWith("_qsv", StringComparison.Ordinal)
+                                                     || (e.Hardware && e.Name.EndsWith("_mf", StringComparison.Ordinal) && IntelOnlyGpu);
+
+        private static bool? _intelOnly;
+        /// <summary>Windows: tutte le schede video vere sono Intel (niente NVIDIA, AMD/Radeon).</summary>
+        public static bool IntelOnlyGpu => _intelOnly ??= DetectIntelOnly();
+
+        private static bool DetectIntelOnly()
+        {
+            if (!OperatingSystem.IsWindows()) return false;
+            try
+            {
+                bool intel = false, other = false;
+                var dd = new DisplayDevice { cb = System.Runtime.InteropServices.Marshal.SizeOf<DisplayDevice>() };
+                var names = new List<string>();
+                for (uint i = 0; EnumDisplayDevices(null, i, ref dd, 0); i++)
+                {
+                    string n = dd.DeviceString ?? "";
+                    dd.cb = System.Runtime.InteropServices.Marshal.SizeOf<DisplayDevice>();
+                    if (n.Length == 0 || names.Contains(n)) continue;
+                    names.Add(n);
+                    // schede «finte» (Microsoft Basic/Remote Display, monitor virtuali) non contano
+                    if (n.Contains("Microsoft", StringComparison.OrdinalIgnoreCase) || n.Contains("Virtual", StringComparison.OrdinalIgnoreCase)
+                        || n.Contains("Idd", StringComparison.OrdinalIgnoreCase) || n.Contains("Parsec", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (n.Contains("Intel", StringComparison.OrdinalIgnoreCase)) intel = true;
+                    else other = true;
+                }
+                if (names.Count > 0) Core.SessionLog.Write("VIDEO schede video: " + string.Join(", ", names));
+                return intel && !other;
+            }
+            catch { return false; }
+        }
+
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private struct DisplayDevice
+        {
+            public int cb;
+            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceString;
+            public int StateFlags;
+            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceID;
+            [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceKey;
+        }
+
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern bool EnumDisplayDevices(string? device, uint devNum, ref DisplayDevice dd, uint flags);
 
         /// <summary>
         /// Sceglie il codificatore: «auto» = AV1 o H.265 solo con l'hardware, altrimenti H.264 (hardware o x264);

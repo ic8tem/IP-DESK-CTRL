@@ -86,6 +86,12 @@ namespace IpDeskCtrl.Core
 
         protected string PeerLabel => Identity.Format(Link.PeerNumber);
 
+        /// <summary>
+        /// (miglioria di Claude) Appunti condivisi con l'altro PC: spenti dalla casella «Appunti» della plancia, testo,
+        /// immagini e file copiati non passano più da soli in nessuno dei due versi.
+        /// </summary>
+        public volatile bool ClipShare = true;
+
         /// <summary>Ogni secondo guarda gli appunti di questo PC; se il testo è cambiato lo manda all'altro.</summary>
         protected async Task ClipboardLoopAsync()
         {
@@ -98,6 +104,12 @@ namespace IpDeskCtrl.Core
             {
                 try { await Task.Delay(1000, Cts.Token); } catch { break; }
                 if (!FilesAllowed) { ClipLog("non condivisi con " + PeerLabel + ": mouse e tastiera non consentiti (solo visione)", "denied"); continue; }
+                if (!ClipShare)
+                {
+                    // spenti: si tiene il conto di cosa c'è qui, così riaccendendo non parte il testo copiato nel frattempo
+                    try { _lastLocalClip = await clip.GetTextAsync(); _clipSeq = await clip.SequenceAsync(); } catch { }
+                    continue;
+                }
                 try
                 {
                     string? t = await clip.GetTextAsync();
@@ -144,6 +156,7 @@ namespace IpDeskCtrl.Core
         {
             var clip = Platform.Clipboard;
             if (clip == null || !FilesAllowed) { ClipLog($"immagine da {PeerLabel} scartata: " + (clip == null ? "su questo PC non ci sono appunti" : "solo visione"), "imgdenied"); return; }
+            if (!ClipShare) { ClipLog($"immagine da {PeerLabel} scartata: appunti non condivisi (casella «Appunti»)", "imgoff"); return; }
             _ = Task.Run(async () =>
             {
                 try
@@ -168,7 +181,7 @@ namespace IpDeskCtrl.Core
         public async Task PushClipboardNowAsync(string why)
         {
             var clip = Platform.Clipboard;
-            if (clip == null || !FilesAllowed || IsClosed) return;
+            if (clip == null || !FilesAllowed || IsClosed || !ClipShare) return;
             try
             {
                 var read = clip.GetTextAsync();
@@ -188,6 +201,7 @@ namespace IpDeskCtrl.Core
             var clip = Platform.Clipboard;
             if (clip == null) { ClipLog($"testo da {PeerLabel} ({text.Length} caratteri) scartato: su questo PC non ci sono appunti"); return; }
             if (!FilesAllowed) { ClipLog($"testo da {PeerLabel} scartato: mouse e tastiera non consentiti (solo visione)", "rdenied"); return; }
+            if (!ClipShare) { ClipLog($"testo da {PeerLabel} scartato: appunti non condivisi (casella «Appunti»)", "roff"); return; }
             _lastRemoteClip = text;
             _lastLocalClip = text;
             _ = Task.Run(async () =>
