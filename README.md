@@ -136,6 +136,17 @@ Nella cartella dei dati (Impostazioni › Apri cartella dati): `sessioni.log`, u
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+### 0.7.5 — 27 dicembre 2026
+- **«Collegati» su un PC con la finestra già aperta**: la finestra torna davanti anche se era ridotta a icona o su un monitor che non c'è più e, se il collegamento era finito, si ricollega subito. Prima il clic non faceva nulla e il PC sembrava irraggiungibile.
+- **PC comandato che si spegne o si riavvia**: avvisa chi lo comanda, che aspetta e rientra da solo appena il PC torna (per 10 minuti senza conferma, con il permesso di prima). Serve la 0.7.5 su tutti e due i PC.
+- **PC remoto spento o bloccato**: dopo una caduta, se il PC remoto non si fa sentire sui server MQTT da più di 7 minuti, il visore smette i tentativi completi e aspetta che torni in linea, fino a 24 ore (pulsante «Riprova ora»). Anche dopo un riavvio che dura più di 10 minuti si continua ad aspettare. Il messaggio dice «spento, bloccato o senza internet» invece di consigliare UPnP.
+- **Desktop remoto di Windows (RDP)**: con il servizio, la sessione lasciata scollegata da Desktop remoto si riporta sullo schermo del PC appena entra chi può comandarlo (il desktop torna visibile anche sul monitor del PC). Senza servizio compare un avviso chiaro con la proposta di installarlo, invece di «PC bloccato».
+- **Router senza UPnP**: la ricerca del router e la prova esterna della porta non si ripetono più a ogni tentativo; l'esito vale 15 minuti.
+- **Appunti**: il testo mandato appena collegati non va più perso mentre parte il processo di sistema.
+- **Monitor virtuali**: quelli finiti sopra o sotto gli altri si mettono in fila a destra; con «Tutti gli schermi» il mouse nelle zone senza monitor va sul monitor più vicino (niente più falso «puntatore fermo»).
+- **Video più fluido**: molte meno ripartenze del codificatore quando il Wi-Fi ha brevi rallentamenti.
+- **Registro**: niente più avviso falso «scegli un solo schermo» all'inizio della sessione; con il servizio, dopo uno spegnimento improvviso, si legge cosa ha segnalato Windows (blocco, mancanza di corrente, schermata blu); tolte le righe innocue che sembravano errori.
+
 ### 0.7.4 — 25 dicembre 2026
 - **Pulsante «Appunti» nella plancia**: acceso di serie. Spento, testo, immagini e file copiati non passano più da soli in nessuno dei due versi; la scelta si ricorda per ogni PC. Riaccendendo non parte niente di quello copiato nel frattempo; i file si possono sempre mandare con «File» o trascinandoli.
 - **Server MQTT**: tolti Eclipse e Fluux, che dalla 0.7.0 non rispondevano mai sulla porta cifrata. Restano HiveMQ, Mosquitto ed EMQX, tutti cifrati; spariscono da soli anche dagli elenchi salvati.
