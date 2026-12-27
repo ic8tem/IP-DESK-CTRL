@@ -203,7 +203,23 @@ namespace IpDeskCtrl.UI
         }
 
         public void CloseViewer(ViewerView v) { if (_windows.TryGetValue(v, out var w)) w.Close(); }
-        public void ActivateViewer(ViewerView v) { if (_windows.TryGetValue(v, out var w)) w.Activate(); }
+        public void ActivateViewer(ViewerView v)
+        {
+            if (!_windows.TryGetValue(v, out var w)) return;
+            // (miglioria di Claude) ridotta a icona o su un monitor che non c'è più, Activate() non la mostrava:
+            // il clic su «Collegati» sembrava non fare nulla
+            try
+            {
+                if (w.WindowState == WindowState.Minimized) w.WindowState = WindowState.Normal;
+                if (!w.IsVisible) w.Show();
+                if (w.Screens.ScreenFromPoint(w.Position) == null && w.Screens.Primary is { } p)
+                    w.Position = new PixelPoint(p.WorkingArea.X + 40, p.WorkingArea.Y + 40);
+                w.Activate();
+                w.Topmost = true;       // davanti anche quando Windows non le passa il fuoco
+                w.Topmost = false;
+            }
+            catch { try { w.Activate(); } catch { } }
+        }
         public void SetViewerTitle(ViewerView v, string title) { if (_windows.TryGetValue(v, out var w)) w.Title = title; }
 
         public void SetFullScreen(ViewerView v, bool on)

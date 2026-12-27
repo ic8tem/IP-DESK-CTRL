@@ -614,6 +614,7 @@ namespace IpDeskCtrl.UI
             if (_viewers.TryGetValue(number, out var existing))
             {
                 Shell.Current.ActivateViewer(existing);
+                existing.ReconnectIfIdle();     // (miglioria di Claude) finestra rimasta aperta ma scollegata: si riparte
                 return;
             }
             var v = new ViewerView(_peer, number, _s.Find(number)?.Alias ?? "");

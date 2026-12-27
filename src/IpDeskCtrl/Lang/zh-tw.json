@@ -854,5 +854,14 @@
  "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "與遠端電腦共用剪貼簿:複製的文字、圖片和檔案會自動傳過去。關閉後不會自動傳任何內容(檔案仍可透過「檔案」或拖放傳送)。",
  "Appunti condivisi con il PC remoto.": "已與遠端電腦共用剪貼簿。",
  "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "未共用剪貼簿:複製的文字、圖片和檔案不再自動傳過去。",
- "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "當連線視窗在這段時間內一直被隱藏(最小化或被其他視窗完全遮住)且沒有滑鼠、鍵盤或觸控操作時,連線會自動關閉。只要視窗可見就不會關閉。提前一分鐘會出現帶「保持連線」的提示。"
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "當連線視窗在這段時間內一直被隱藏(最小化或被其他視窗完全遮住)且沒有滑鼠、鍵盤或觸控操作時,連線會自動關閉。只要視窗可見就不會關閉。提前一分鐘會出現帶「保持連線」的提示。",
+ "nessun segnale sui broker": "代理伺服器上沒有訊號",
+ "ultimo segnale {0} fa": "最後訊號在 {0} 前",
+ "In attesa del PC remoto": "正在等待遠端電腦",
+ "Il PC remoto non risponde ({0}): forse è spento, bloccato o senza internet. Mi ricollego da solo appena torna in linea.": "遠端電腦沒有回應（{0}）：可能已關機、當機或沒有網路。一旦重新上線，我會自動重新連線。",
+ "Riprova ora": "立即重試",
+ "Il PC remoto si spegne o si riavvia": "遠端電腦正在關機或重新啟動",
+ "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "遠端電腦上的 Windows 正在關機或重新啟動：一旦回來我會重新連線",
+ "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "遠端電腦沒有回應：它在代理伺服器上的最後訊號是 {0} 前（通常每 3 分鐘回報一次）。可能已關機、當機或沒有網路。",
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "遠端電腦的 Windows 工作階段已與螢幕中斷連線（Windows 遠端桌面，RDP）：若那台電腦已安裝 IP-DESK-CTRL 服務，可從這裡取回；否則必須在電腦前重新登入。"
 }

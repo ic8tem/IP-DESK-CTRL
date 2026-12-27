@@ -103,8 +103,13 @@ namespace IpDeskCtrl.Core
                     break;
                 }
                 case Msg.Resume:
-                    if (r.U8() == 0) { UpdateRequested = true; SessionLog.Write($"SESSIONE {Identity.Format(PeerNumber)} si aggiorna: mi ricollego appena torna"); }
+                {
+                    byte kind = r.U8();
+                    if (kind == 0) { UpdateRequested = true; SessionLog.Write($"SESSIONE {Identity.Format(PeerNumber)} si aggiorna: mi ricollego appena torna"); }
+                    // (miglioria di Claude) Windows si spegne o si riavvia sul PC remoto: si aspetta che torni
+                    else if (kind == 2) { GoingDown = true; SessionLog.Write($"SESSIONE {Identity.Format(PeerNumber)}: Windows si spegne o si riavvia, mi ricollego appena torna"); }
                     break;
+                }
                 case Msg.VideoStart:
                 {
                     int gen = r.I32(); string codec = r.Str(); int w = r.I32(), h = r.I32(); string enc = r.AtEnd ? "" : r.Str();
@@ -645,6 +650,8 @@ namespace IpDeskCtrl.Core
         public bool RebootRequested { get; private set; }
         /// <summary>Il PC remoto ha detto che si aggiorna: il collegamento si riprende da solo.</summary>
         public bool UpdateRequested { get; private set; }
+        /// <summary>(miglioria di Claude) Il PC remoto ha avvisato che Windows si spegne o si riavvia.</summary>
+        public bool GoingDown { get; private set; }
         private bool _throttleOff;
 
         /// <summary>Questo dispositivo sta per aggiornarsi: il PC remoto lo lascerà rientrare senza conferma.</summary>

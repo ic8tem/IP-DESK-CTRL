@@ -854,5 +854,14 @@
  "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "הלוח משותף עם המחשב המרוחק: טקסט, תמונות וקבצים שמעתיקים עוברים מעצמם. כשהוא כבוי שום דבר לא עובר מעצמו (קבצים תמיד אפשר לשלוח דרך „קבצים” או בגרירה).",
  "Appunti condivisi con il PC remoto.": "הלוח משותף עם המחשב המרוחק.",
  "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "הלוח אינו משותף: טקסט, תמונות וקבצים שמעתיקים כבר לא עוברים מעצמם.",
- "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "חיבור למחשב אחר נסגר מעצמו כשהחלון שלו נשאר מוסתר (ממוזער או מכוסה בחלונות אחרים) למשך זמן זה, בלי עכבר, מקלדת או מגע. כל עוד החלון נראה הוא לא נסגר. דקה לפני מופיעה הודעה עם „הישאר מחובר”."
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "חיבור למחשב אחר נסגר מעצמו כשהחלון שלו נשאר מוסתר (ממוזער או מכוסה בחלונות אחרים) למשך זמן זה, בלי עכבר, מקלדת או מגע. כל עוד החלון נראה הוא לא נסגר. דקה לפני מופיעה הודעה עם „הישאר מחובר”.",
+ "nessun segnale sui broker": "אין אות במתווכים",
+ "ultimo segnale {0} fa": "אות אחרון לפני {0}",
+ "In attesa del PC remoto": "ממתין למחשב המרוחק",
+ "Il PC remoto non risponde ({0}): forse è spento, bloccato o senza internet. Mi ricollego da solo appena torna in linea.": "המחשב המרוחק לא מגיב ({0}): אולי הוא כבוי, תקוע או ללא אינטרנט. אתחבר מחדש בעצמי ברגע שיחזור לרשת.",
+ "Riprova ora": "נסה עכשיו",
+ "Il PC remoto si spegne o si riavvia": "המחשב המרוחק נכבה או מופעל מחדש",
+ "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "Windows נכבה או מופעל מחדש במחשב המרוחק: אתחבר מחדש ברגע שיחזור",
+ "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "המחשב המרוחק לא מגיב: האות האחרון שלו במתווכים היה לפני {0} (בדרך כלל הוא מדווח כל 3 דקות). כנראה שהוא כבוי, תקוע או ללא אינטרנט.",
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "סשן ה-Windows של המחשב המרוחק מנותק מהמסך (שולחן עבודה מרוחק של Windows, RDP): עם שירות IP-DESK-CTRL מותקן במחשב הזה אפשר להחזיר אותו מכאן, אחרת צריך להתחבר שוב מול המחשב."
 }

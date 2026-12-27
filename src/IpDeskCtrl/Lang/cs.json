@@ -854,5 +854,14 @@
  "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "Schránka sdílená se vzdáleným PC: zkopírovaný text, obrázky a soubory přecházejí samy. Vypnutá: nic nepřechází samo (soubory můžete vždy poslat přes „Soubory“ nebo přetažením).",
  "Appunti condivisi con il PC remoto.": "Schránka sdílená se vzdáleným PC.",
  "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "Schránka nesdílená: zkopírovaný text, obrázky a soubory už nepřecházejí samy.",
- "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "Spojení s jiným PC se samo zavře, když jeho okno zůstane tak dlouho skryté (minimalizované nebo zakryté jinými okny) bez myši, klávesnice či dotyku. Dokud je okno vidět, nezavře se. Minutu předem se objeví upozornění s „Zůstat připojen“."
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "Spojení s jiným PC se samo zavře, když jeho okno zůstane tak dlouho skryté (minimalizované nebo zakryté jinými okny) bez myši, klávesnice či dotyku. Dokud je okno vidět, nezavře se. Minutu předem se objeví upozornění s „Zůstat připojen“.",
+ "nessun segnale sui broker": "žádný signál na brokerech",
+ "ultimo segnale {0} fa": "poslední signál před {0}",
+ "In attesa del PC remoto": "Čekám na vzdálený počítač",
+ "Il PC remoto non risponde ({0}): forse è spento, bloccato o senza internet. Mi ricollego da solo appena torna in linea.": "Vzdálený počítač neodpovídá ({0}): možná je vypnutý, zamrzlý nebo bez internetu. Jakmile bude znovu online, připojím se sám.",
+ "Riprova ora": "Zkusit hned",
+ "Il PC remoto si spegne o si riavvia": "Vzdálený počítač se vypíná nebo restartuje",
+ "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "Windows se na vzdáleném počítači vypíná nebo restartuje: připojím se znovu, jakmile se vrátí",
+ "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "Vzdálený počítač neodpovídá: jeho poslední signál na brokerech byl před {0} (obvykle se ozývá každé 3 minuty). Pravděpodobně je vypnutý, zamrzlý nebo bez internetu.",
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "Relace Windows na vzdáleném počítači je odpojená od obrazovky (Vzdálená plocha Windows, RDP): se službou IP-DESK-CTRL nainstalovanou na tom počítači ji lze převzít odsud, jinak je nutné se znovu přihlásit přímo u počítače."
 }

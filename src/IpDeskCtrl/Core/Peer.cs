@@ -237,6 +237,12 @@ namespace IpDeskCtrl.Core
 
         // =================================================================== porta
 
+        // (miglioria di Claude) router senza UPnP, NAT-PMP né PCP: la ricerca del router (fino a 21 s), PCP e la prova
+        // esterna della porta si ripetevano a ogni tentativo di collegamento (giro 2, porte invertite) e a ogni
+        // ricollegamento automatico, con lo stesso esito: per 15 minuti lo si ricorda.
+        private DateTime _noRouterUntil, _noPcpUntil, _probeFailUntil;
+        private static readonly TimeSpan RouterMemory = TimeSpan.FromMinutes(15);
+
         /// <summary>
         /// Apre la porta: con UPnP una porta casuale (TCP e UDP con lo stesso numero) verificata dall'esterno
         /// (ifconfig.co, portchecker.io); se non è raggiungibile ne prova un'altra (fino a 6). Senza UPnP usa
@@ -247,7 +253,15 @@ namespace IpDeskCtrl.Core
         {
             await ClosePortAsync();
             _pm ??= new PortManager { Log = Log };
-            if (!_pm.UpnpAvailable) await _pm.DiscoverAsync(ct);
+            if (!_pm.UpnpAvailable)
+            {
+                if (DateTime.UtcNow >= _noRouterUntil)
+                {
+                    await _pm.DiscoverAsync(ct);
+                    if (!_pm.UpnpAvailable && !ct.IsCancellationRequested) _noRouterUntil = DateTime.UtcNow + RouterMemory;
+                }
+                else Log("PORTE router senza UPnP né NAT-PMP (cercato da poco): non ripeto la ricerca");
+            }
             _publicIp = _pm.ExternalIp ?? await PortManager.GetPublicIpAsync(ct);
             bool upnp = _pm.UpnpAvailable;
             // doppio NAT / CGNAT: il router di casa apre la porta, ma davanti c'è un altro router che la blocca.
@@ -284,7 +298,17 @@ namespace IpDeskCtrl.Core
                 if (upnp) await _pm.OpenUdpAsync(p, "IP-DESK-CTRL (UDP)");
                 if (!upnp && i == 1 && await TryPcp4Async(p, ct)) { }
                 else if (!upnp) Log($"PORTE router senza UPnP: uso la porta locale {p} (va bene con DMZ, inoltro manuale o sulla rete locale)");
-                bool? reach = await ProbeOwnAsync(p, ct);
+                bool? reach;
+                if (!upnp && DateTime.UtcNow < _probeFailUntil)
+                {
+                    reach = false;      // (miglioria di Claude) prova esterna fallita da poco con lo stesso router: non la ripeto
+                    Log($"PORTE porta {p}: prova esterna non ripetuta (non raggiungibile da internet pochi minuti fa)");
+                }
+                else
+                {
+                    reach = await ProbeOwnAsync(p, ct);
+                    if (!upnp && reach == false && !ct.IsCancellationRequested) _probeFailUntil = DateTime.UtcNow + RouterMemory;
+                }
                 if (reach != false || i == tries)
                 {
                     _extPort = p; _localPort = p; _reachable = reach != false;
@@ -305,11 +329,12 @@ namespace IpDeskCtrl.Core
         /// <summary>Router senza UPnP né NAT-PMP: ultima prova con PCP (stessa porta fuori e dentro).</summary>
         private async Task<bool> TryPcp4Async(int port, CancellationToken ct)
         {
+            if (DateTime.UtcNow < _noPcpUntil) return false;      // (miglioria di Claude) non risponde da poco: non si riprova
             if (!IPAddress.TryParse(LanIp(), out var lan)) return false;
             var gw = Net.Ipv6.Gateway4(lan);
             if (gw == null) return false;
             var r = await Net.Pcp.MapAsync(gw, lan, Net.Pcp.Tcp, port, port, 7200, ct);
-            if (r == null) { Log($"PORTE il router ({gw}) non risponde nemmeno a PCP"); return false; }
+            if (r == null) { Log($"PORTE il router ({gw}) non risponde nemmeno a PCP"); if (!ct.IsCancellationRequested) _noPcpUntil = DateTime.UtcNow + RouterMemory; return false; }
             if (!r.Ok) { Log($"PORTE PCP: il router rifiuta la porta ({Net.Pcp.Describe(r.ResultCode)})"); return false; }
             Log($"PORTE porta aperta dal router con PCP: esterna {r.ExternalIp}:{r.ExternalPort} → {port} di questo PC");
             await Net.Pcp.MapAsync(gw, lan, Net.Pcp.Udp, port, port, 7200, ct);
@@ -604,6 +629,17 @@ namespace IpDeskCtrl.Core
         {
             lock (_hostLock)
                 return _host?.PeerNumber == number ? _host : _observers.FirstOrDefault(o => o.PeerNumber == number);
+        }
+
+        /// <summary>
+        /// (miglioria di Claude) Windows si spegne o si riavvia: chi comanda questo PC viene avvisato, così il suo visore
+        /// aspetta che il PC torni e si ricollega da solo (prima vedeva solo «programma chiuso sull'altro PC» e restava lì).
+        /// </summary>
+        public void NotifyGoingDown()
+        {
+            List<HostSession> all;
+            lock (_hostLock) { all = _observers.ToList(); if (_host != null) all.Add(_host); }
+            foreach (var h in all) { try { h.PrepareGoingDown(); } catch { } }
         }
 
         /// <summary>Mouse e tastiera concessi o tolti a tutti quelli collegati a questo PC.</summary>
@@ -1194,6 +1230,11 @@ namespace IpDeskCtrl.Core
                 if (tcs.Task.IsCompletedSuccessfully && (ct.IsCancellationRequested || udpWon)) tcs.Task.Result.Dispose();
             }
             if (ct.IsCancellationRequested) throw new OperationCanceledException();
+            // (miglioria di Claude) il PC remoto tace da più di 7 minuti (di solito ripubblica l'indirizzo ogni 3): non è un
+            // problema di router o di porte, il PC è spento, bloccato o senza internet. Il consiglio su UPnP sviava.
+            if (a.Age > TimeSpan.FromMinutes(7))
+                throw new PeerException(L.F("Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.",
+                    a.Age.TotalMinutes < 120 ? $"{(int)a.Age.TotalMinutes} min" : $"{(int)a.Age.TotalHours} h"));
             throw new PeerException(L.T("Nessuna strada tra i due PC: né il collegamento diretto, né quello inverso, né quello solo UDP, né il relè sui server MQTT sono riusciti. ") +
                                     L.T("Attiva UPnP sul router di almeno uno dei due PC (meglio su entrambi), oppure inoltra a mano la porta sul router. ") +
                                     L.T("Con IP condiviso dell'operatore (CGNAT) su entrambi i lati il collegamento diretto non è possibile.") +
@@ -1253,6 +1294,16 @@ namespace IpDeskCtrl.Core
 
         public void Dispose()
         {
+            // (miglioria di Claude) programma chiuso da Windows che si spegne, si riavvia o chiude la sessione: si avvisa prima
+            try
+            {
+                if (OperatingSystem.IsWindows() && CurrentHost != null && IpDeskCtrl.Screen.Win32.GetSystemMetrics(IpDeskCtrl.Screen.Win32.SM_SHUTTINGDOWN) != 0)
+                {
+                    NotifyGoingDown();
+                    Thread.Sleep(300);
+                }
+            }
+            catch { }
             try { CurrentHost?.Close(L.T("programma chiuso sull'altro PC")); } catch { }
             _life.Cancel();
             StopListen();

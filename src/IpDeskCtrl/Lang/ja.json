@@ -854,5 +854,14 @@
  "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "リモート PC とクリップボードを共有: コピーしたテキスト・画像・ファイルが自動で渡ります。オフにすると何も自動では渡りません(ファイルは「ファイル」やドラッグでいつでも送れます)。",
  "Appunti condivisi con il PC remoto.": "リモート PC とクリップボードを共有しています。",
  "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "クリップボードを共有していません: コピーしたテキスト・画像・ファイルは自動では渡りません。",
- "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "ほかの PC への接続は、そのウィンドウがこの時間ずっと隠れたまま(最小化または他のウィンドウに覆われた状態)でマウス・キーボード・タッチがないと自動的に閉じます。ウィンドウが見えている間は閉じません。1 分前に「接続を続ける」付きの通知が出ます。"
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "ほかの PC への接続は、そのウィンドウがこの時間ずっと隠れたまま(最小化または他のウィンドウに覆われた状態)でマウス・キーボード・タッチがないと自動的に閉じます。ウィンドウが見えている間は閉じません。1 分前に「接続を続ける」付きの通知が出ます。",
+ "nessun segnale sui broker": "ブローカーに信号なし",
+ "ultimo segnale {0} fa": "最後の信号は{0}前",
+ "In attesa del PC remoto": "リモートPCを待機中",
+ "Il PC remoto non risponde ({0}): forse è spento, bloccato o senza internet. Mi ricollego da solo appena torna in linea.": "リモートPCが応答しません（{0}）：電源が切れている、フリーズしている、またはインターネットに接続されていない可能性があります。オンラインに戻りしだい自動で再接続します。",
+ "Riprova ora": "今すぐ再試行",
+ "Il PC remoto si spegne o si riavvia": "リモートPCがシャットダウンまたは再起動しています",
+ "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "リモートPCでWindowsがシャットダウンまたは再起動しています：戻りしだい再接続します",
+ "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "リモートPCが応答しません：ブローカーでの最後の信号は{0}前です（通常は3分ごとに信号を送ります）。電源が切れている、フリーズしている、またはインターネットに接続されていない可能性があります。",
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "リモートPCのWindowsセッションが画面から切断されています（Windowsリモートデスクトップ、RDP）：そのPCにIP-DESK-CTRLサービスがインストールされていればここから取り戻せます。そうでなければPCの前で再度サインインする必要があります。"
 }

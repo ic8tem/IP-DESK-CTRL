@@ -854,5 +854,14 @@
  "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "원격 PC와 클립보드 공유: 복사한 텍스트, 이미지, 파일이 저절로 넘어갑니다. 끄면 아무것도 저절로 넘어가지 않습니다(파일은 언제든 «파일»이나 끌어서 보낼 수 있습니다).",
  "Appunti condivisi con il PC remoto.": "원격 PC와 클립보드를 공유합니다.",
  "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "클립보드를 공유하지 않음: 복사한 텍스트, 이미지, 파일이 더 이상 저절로 넘어가지 않습니다.",
- "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "다른 PC와의 연결은 그 창이 이 시간 동안 숨겨진 채(최소화되거나 다른 창에 가려진 채) 마우스, 키보드, 터치가 없으면 저절로 닫힙니다. 창이 보이는 동안은 닫히지 않습니다. 1분 전에 «연결 유지» 알림이 나타납니다."
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "다른 PC와의 연결은 그 창이 이 시간 동안 숨겨진 채(최소화되거나 다른 창에 가려진 채) 마우스, 키보드, 터치가 없으면 저절로 닫힙니다. 창이 보이는 동안은 닫히지 않습니다. 1분 전에 «연결 유지» 알림이 나타납니다.",
+ "nessun segnale sui broker": "브로커에 신호 없음",
+ "ultimo segnale {0} fa": "마지막 신호 {0} 전",
+ "In attesa del PC remoto": "원격 PC를 기다리는 중",
+ "Il PC remoto non risponde ({0}): forse è spento, bloccato o senza internet. Mi ricollego da solo appena torna in linea.": "원격 PC가 응답하지 않습니다({0}): 꺼져 있거나 멈췄거나 인터넷에 연결되지 않았을 수 있습니다. 다시 온라인이 되면 자동으로 다시 연결합니다.",
+ "Riprova ora": "지금 다시 시도",
+ "Il PC remoto si spegne o si riavvia": "원격 PC가 종료되거나 다시 시작되는 중입니다",
+ "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "원격 PC에서 Windows가 종료되거나 다시 시작되는 중입니다: 돌아오는 즉시 다시 연결합니다",
+ "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "원격 PC가 응답하지 않습니다: 브로커에서의 마지막 신호는 {0} 전입니다(보통 3분마다 신호를 보냅니다). 꺼져 있거나 멈췄거나 인터넷에 연결되지 않았을 가능성이 큽니다.",
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "원격 PC의 Windows 세션이 화면에서 분리되었습니다(Windows 원격 데스크톱, RDP): 그 PC에 IP-DESK-CTRL 서비스가 설치되어 있으면 여기에서 되찾을 수 있고, 그렇지 않으면 PC 앞에서 다시 로그인해야 합니다."
 }

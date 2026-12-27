@@ -536,6 +536,10 @@ namespace IpDeskCtrl.Screen
                     }
                 }
                 catch { }
+                // (miglioria di Claude) decodificatore sostituito appena partito (il PC comandato ha subito adattato
+                // l'immagine alla finestra): ffmpeg chiude senza aver visto il flusso e lo dice come errore. Non lo è.
+                if (_disposed && other.All(l => l.Contains("does not contain any stream") || l.Contains("Error opening output") || l.Contains("Invalid argument")))
+                    other.Clear();
                 if (other.Count > 0) SessionLog.Write("VIDEO decodifica: " + string.Join("\n    ", other));
                 if (skipped > 0) SessionLog.Write($"VIDEO decodifica: {skipped} fotogrammi scartati all'avvio del flusso, in attesa del primo completo (normale)");
             });
@@ -574,8 +578,11 @@ namespace IpDeskCtrl.Screen
             catch { Failed = true; }
         }
 
+        private volatile bool _disposed;
+
         public void Dispose()
         {
+            _disposed = true;
             try { _in.Close(); } catch { }
             try { if (!_p.WaitForExit(300)) _p.Kill(); } catch { }
             _p.Dispose();

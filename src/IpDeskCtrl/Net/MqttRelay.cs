@@ -35,6 +35,9 @@ namespace IpDeskCtrl.Net
         private MqttRelayStream(IMqttClient c, string broker, string outTopic)
         {
             _c = c; Broker = broker; _outTopic = outTopic;
+            // (miglioria di Claude) relè chiuso prima di scrivere: nessuno aspettava _peerHeard e l'eccezione «relè chiuso»
+            // finiva nel registro come errore non osservato (16 volte nei ricollegamenti automatici del 27/12)
+            _ = _peerHeard.Task.ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously);
         }
 
         /// <summary>

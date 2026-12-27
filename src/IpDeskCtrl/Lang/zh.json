@@ -854,5 +854,14 @@
  "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "与远程电脑共享剪贴板:复制的文字、图片和文件会自动传过去。关闭后不会自动传任何内容(文件仍可通过「文件」或拖放发送)。",
  "Appunti condivisi con il PC remoto.": "已与远程电脑共享剪贴板。",
  "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "未共享剪贴板:复制的文字、图片和文件不再自动传过去。",
- "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "当连接窗口在这段时间内一直被隐藏(最小化或被其他窗口完全遮住)且没有鼠标、键盘或触控操作时,连接会自动关闭。只要窗口可见就不会关闭。提前一分钟会出现带「保持连接」的提示。"
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "当连接窗口在这段时间内一直被隐藏(最小化或被其他窗口完全遮住)且没有鼠标、键盘或触控操作时,连接会自动关闭。只要窗口可见就不会关闭。提前一分钟会出现带「保持连接」的提示。",
+ "nessun segnale sui broker": "代理服务器上没有信号",
+ "ultimo segnale {0} fa": "最后信号在 {0} 前",
+ "In attesa del PC remoto": "正在等待远程电脑",
+ "Il PC remoto non risponde ({0}): forse è spento, bloccato o senza internet. Mi ricollego da solo appena torna in linea.": "远程电脑没有响应（{0}）：可能已关机、死机或没有网络。一旦重新上线，我会自动重新连接。",
+ "Riprova ora": "立即重试",
+ "Il PC remoto si spegne o si riavvia": "远程电脑正在关机或重启",
+ "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "远程电脑上的 Windows 正在关机或重启：一旦回来我会重新连接",
+ "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "远程电脑没有响应：它在代理服务器上的最后信号是 {0} 前（通常每 3 分钟报告一次）。可能已关机、死机或没有网络。",
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "远程电脑的 Windows 会话已与屏幕断开（Windows 远程桌面，RDP）：如果那台电脑安装了 IP-DESK-CTRL 服务，可以从这里取回；否则必须在电脑前重新登录。"
 }

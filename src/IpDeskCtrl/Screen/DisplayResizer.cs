@@ -75,6 +75,71 @@ namespace IpDeskCtrl.Screen
 
         private static DEVMODE NewMode() => new() { dmDeviceName = "", dmFormName = "", dmSize = (short)Marshal.SizeOf<DEVMODE>() };
 
+        // ------------------------------------------------------------------ (miglioria di Claude) monitor virtuali in fila
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct DISPLAY_DEVICE
+        {
+            public int cb;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceString;
+            public int StateFlags;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceID;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceKey;
+        }
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool EnumDisplayDevicesW(string? device, uint devNum, ref DISPLAY_DEVICE dd, uint flags);
+        private const int DM_POSITION = 0x20, CDS_UPDATEREGISTRY = 0x1, CDS_NORESET = 0x10000000;
+
+        /// <summary>
+        /// (miglioria di Claude) Monitor virtuali appena aggiunti: Windows può metterli sopra o sotto gli altri (sul mini PC di
+        /// IW2DNI uno era finito a 7390,−1080). Con «tutti gli schermi» l'immagine diventava una striscia e il puntatore si
+        /// fermava nelle zone senza monitor. Qui i monitor del driver «Virtual Display Driver» fuori dalla fila (o
+        /// sovrapposti) si spostano a destra degli altri, sulla riga del monitor principale. Gli altri monitor non si toccano.
+        /// Va chiamato nella sessione dell'utente. Restituisce la riga per il registro ("" = niente da spostare).
+        /// </summary>
+        public static string ArrangeVirtualInRow()
+        {
+            if (!OperatingSystem.IsWindows()) return "";
+            var all = new List<(string dev, bool ours, DEVMODE dm)>();
+            for (uint i = 0; i < 32; i++)
+            {
+                var dd = new DISPLAY_DEVICE { cb = Marshal.SizeOf<DISPLAY_DEVICE>() };
+                if (!EnumDisplayDevicesW(null, i, ref dd, 0)) break;
+                if ((dd.StateFlags & 1) == 0) continue;           // non collegato al desktop
+                var dm = NewMode();
+                if (!EnumDisplaySettingsW(dd.DeviceName, ENUM_CURRENT_SETTINGS, ref dm)) continue;
+                bool ours = (dd.DeviceString ?? "").Contains("Virtual Display Driver", StringComparison.OrdinalIgnoreCase)
+                            || (dd.DeviceID ?? "").Contains("MttVDD", StringComparison.OrdinalIgnoreCase);
+                all.Add((dd.DeviceName, ours, dm));
+            }
+            if (!all.Any(a => a.ours)) return "";
+            var placed = all.Where(a => !a.ours).Select(a => (x: a.dm.dmPositionX, y: a.dm.dmPositionY, w: a.dm.dmPelsWidth, h: a.dm.dmPelsHeight)).ToList();
+            bool Overlaps(int x, int y, int w, int h) => placed.Any(p => x < p.x + p.w && p.x < x + w && y < p.y + p.h && p.y < y + h);
+            int rowY = 0;                                          // riga del monitor principale (sempre a 0,0)
+            int right = placed.Count > 0 ? placed.Max(p => p.x + p.w) : 0;
+            var moved = new List<string>();
+            foreach (var v in all.Where(a => a.ours).OrderBy(a => a.dm.dmPositionX))
+            {
+                var dm = v.dm;
+                if (dm.dmPositionY == rowY && !Overlaps(dm.dmPositionX, dm.dmPositionY, dm.dmPelsWidth, dm.dmPelsHeight))
+                {
+                    placed.Add((dm.dmPositionX, dm.dmPositionY, dm.dmPelsWidth, dm.dmPelsHeight));
+                    right = Math.Max(right, dm.dmPositionX + dm.dmPelsWidth);
+                    continue;
+                }
+                int ox = dm.dmPositionX, oy = dm.dmPositionY;
+                dm.dmPositionX = right; dm.dmPositionY = rowY; dm.dmFields = DM_POSITION;
+                if (ChangeDisplaySettingsExW(v.dev, ref dm, IntPtr.Zero, CDS_UPDATEREGISTRY | CDS_NORESET, IntPtr.Zero) != 0) continue;
+                moved.Add($"{v.dev.Replace(@"\\.\", "")} {ox},{oy} → {right},{rowY}");
+                placed.Add((right, rowY, dm.dmPelsWidth, dm.dmPelsHeight));
+                right += dm.dmPelsWidth;
+            }
+            if (moved.Count == 0) return "";
+            ChangeDisplaySettingsExW(null!, IntPtr.Zero, IntPtr.Zero, 0, IntPtr.Zero);
+            return "SCHERMO monitor virtuali messi in fila a destra degli altri: " + string.Join(", ", moved);
+        }
+
         private string FitWindows(MonitorInfo monitor, int w, int h)
         {
             string dev = @"\\.\" + monitor.Name;

@@ -854,5 +854,14 @@
  "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "แชร์คลิปบอร์ดกับพีซีระยะไกล: ข้อความ รูปภาพ และไฟล์ที่คัดลอกจะส่งไปเอง เมื่อปิด จะไม่มีอะไรส่งไปเอง (ส่งไฟล์ได้เสมอด้วย “ไฟล์” หรือการลาก)",
  "Appunti condivisi con il PC remoto.": "แชร์คลิปบอร์ดกับพีซีระยะไกลแล้ว",
  "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "ไม่แชร์คลิปบอร์ด: ข้อความ รูปภาพ และไฟล์ที่คัดลอกจะไม่ส่งไปเองอีก",
- "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "การเชื่อมต่อกับพีซีอื่นจะปิดเองเมื่อหน้าต่างถูกซ่อนไว้ (ย่อเล็กสุดหรือถูกหน้าต่างอื่นบัง) นานเท่านี้โดยไม่มีเมาส์ คีย์บอร์ด หรือการสัมผัส ตราบใดที่ยังเห็นหน้าต่าง จะไม่ปิด ก่อนหนึ่งนาทีจะมีข้อความพร้อม “เชื่อมต่อต่อไป”"
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "การเชื่อมต่อกับพีซีอื่นจะปิดเองเมื่อหน้าต่างถูกซ่อนไว้ (ย่อเล็กสุดหรือถูกหน้าต่างอื่นบัง) นานเท่านี้โดยไม่มีเมาส์ คีย์บอร์ด หรือการสัมผัส ตราบใดที่ยังเห็นหน้าต่าง จะไม่ปิด ก่อนหนึ่งนาทีจะมีข้อความพร้อม “เชื่อมต่อต่อไป”",
+ "nessun segnale sui broker": "ไม่มีสัญญาณบนโบรกเกอร์",
+ "ultimo segnale {0} fa": "สัญญาณล่าสุดเมื่อ {0} ที่แล้ว",
+ "In attesa del PC remoto": "กำลังรอพีซีระยะไกล",
+ "Il PC remoto non risponde ({0}): forse è spento, bloccato o senza internet. Mi ricollego da solo appena torna in linea.": "พีซีระยะไกลไม่ตอบสนอง ({0}): อาจปิดอยู่ ค้าง หรือไม่มีอินเทอร์เน็ต ฉันจะเชื่อมต่อใหม่เองทันทีที่กลับมาออนไลน์",
+ "Riprova ora": "ลองตอนนี้",
+ "Il PC remoto si spegne o si riavvia": "พีซีระยะไกลกำลังปิดหรือรีสตาร์ท",
+ "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "Windows บนพีซีระยะไกลกำลังปิดหรือรีสตาร์ท: ฉันจะเชื่อมต่อใหม่ทันทีที่กลับมา",
+ "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "พีซีระยะไกลไม่ตอบสนอง: สัญญาณล่าสุดบนโบรกเกอร์เมื่อ {0} ที่แล้ว (ปกติจะส่งสัญญาณทุก 3 นาที) น่าจะปิดอยู่ ค้าง หรือไม่มีอินเทอร์เน็ต",
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "เซสชัน Windows ของพีซีระยะไกลถูกตัดการเชื่อมต่อจากหน้าจอ (Windows Remote Desktop, RDP): ถ้าติดตั้งบริการ IP-DESK-CTRL บนพีซีเครื่องนั้นไว้ ก็ดึงกลับมาได้จากที่นี่ ไม่เช่นนั้นต้องลงชื่อเข้าใช้ใหม่ที่หน้าพีซี"
 }

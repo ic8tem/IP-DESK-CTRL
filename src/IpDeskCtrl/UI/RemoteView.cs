@@ -326,12 +326,12 @@ namespace IpDeskCtrl.UI
             _lastLocal = e.GetPosition(this);
             if (!CanInput)
             {
-                // (miglioria di Claude) registro: perché il mouse non comanda (una volta per sessione)
-                if (!_noInputLogged && _session != null && _pointerInside)
+                // (miglioria di Claude) registro: perché il mouse non comanda (una volta per sessione). Solo il caso utile:
+                // «sessione chiusa» e «non ancora accettata» comparivano a ogni fine collegamento e sembravano errori
+                if (!_noInputLogged && _session != null && _pointerInside && _session.State == Net.AcceptState.Accepted && !_session.InputAllowed && !_session.IsClosed)
                 {
                     _noInputLogged = true;
-                    SessionLog.Write("INGRESSO il mouse non comanda il PC remoto: " + (_session.State != Net.AcceptState.Accepted ? "sessione non ancora accettata"
-                        : !_session.InputAllowed ? "solo visione" : "sessione chiusa"));
+                    SessionLog.Write("INGRESSO il mouse non comanda il PC remoto: solo visione");
                 }
                 return;
             }

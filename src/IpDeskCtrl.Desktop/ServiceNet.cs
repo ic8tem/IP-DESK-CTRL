@@ -35,6 +35,9 @@ namespace IpDeskCtrl.Desktop
 
         /// <summary>Aggiornamento dal servizio: il visore collegato (se c'è) viene avvisato e potrà rientrare.</summary>
         public static void PrepareUpdate() => _peer?.CurrentHost?.PrepareUpdate();
+
+        /// <summary>(miglioria di Claude) Windows si spegne o si riavvia: chi comanda questo PC aspetta che torni.</summary>
+        public static void PrepareShutdown() => _peer?.NotifyGoingDown();
         private static AppSettings? _s;
         private static CancellationToken _life;
         private static readonly List<Attached> Users = new();
@@ -143,6 +146,13 @@ namespace IpDeskCtrl.Desktop
         /// <summary>Avvia il supporto nella sessione della console attiva (utente o schermata di accesso).</summary>
         private static string LaunchHelper()
         {
+            // (miglioria di Claude) sessione lasciata scollegata da Desktop remoto di Windows: per chi può comandare
+            // questo PC la si riporta sullo schermo, invece di mostrare la schermata di accesso o uno schermo nero
+            if (_peer?.CurrentHost is { InputAllowed: true })
+            {
+                try { string r = Launch.ReattachDisconnectedSession(); if (r.Length > 0) SessionLog.Write(r); }
+                catch (Exception ex) { SessionLog.Write("SERVIZIO sessione scollegata non riportata sullo schermo: " + ex.Message); }
+            }
             uint session = WTSGetActiveConsoleSessionId();
             if (session == 0xFFFFFFFF) return "ERR nessuna sessione sulla console";
             string pipe = "IP-DESK-CTRL-aiuto-" + Guid.NewGuid().ToString("N");

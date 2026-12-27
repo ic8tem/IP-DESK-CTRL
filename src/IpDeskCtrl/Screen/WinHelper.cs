@@ -36,7 +36,7 @@ namespace IpDeskCtrl.Screen
         // comandi della pipe del supporto: [u8 comando][i32 lunghezza][dati] → risposta [u8 esito][i32 lunghezza][dati]
         public const byte CmdMonitors = 1, CmdCapture = 2, CmdCursor = 3,
                           CmdMove = 10, CmdButton = 11, CmdWheel = 12, CmdKey = 13, CmdText = 14,
-                          CmdClipGet = 20, CmdClipSet = 21, CmdClipFiles = 22, CmdClipSetFiles = 23, CmdUserFolder = 24, CmdFitDisplay = 25, CmdClipSeq = 26, CmdClipImgGet = 27, CmdClipImgSet = 28, CmdWindows = 29, CmdMoveWindow = 30, CmdBye = 99;
+                          CmdClipGet = 20, CmdClipSet = 21, CmdClipFiles = 22, CmdClipSetFiles = 23, CmdUserFolder = 24, CmdFitDisplay = 25, CmdClipSeq = 26, CmdClipImgGet = 27, CmdClipImgSet = 28, CmdWindows = 29, CmdMoveWindow = 30, CmdArrangeVirtual = 31, CmdBye = 99;
 
         public static HelperClient? Current { get; private set; }
 
@@ -97,6 +97,26 @@ namespace IpDeskCtrl.Screen
             Interlocked.Exchange(ref _nextRevive, long.MaxValue);   // sessione finita: niente ripartenze
             Current?.Dispose();
             Current = null;
+        }
+
+        /// <summary>
+        /// (miglioria di Claude) Monitor virtuali fuori dalla fila messi a destra degli altri. Va fatto nella sessione
+        /// dell'utente: con il servizio lo fa il processo di supporto, altrimenti questo processo. Riga per il registro.
+        /// </summary>
+        public static string ArrangeVirtual()
+        {
+            if (!OperatingSystem.IsWindows()) return "";
+            try
+            {
+                var c = Current;
+                if (c != null && c.Alive)
+                {
+                    var (st, data) = c.Ask(CmdArrangeVirtual);
+                    return st == 0 ? Encoding.UTF8.GetString(data) : "";
+                }
+                return Win32.InSession0 ? "" : DisplayResizer.ArrangeVirtualInRow();
+            }
+            catch (Exception ex) { return "SCHERMO monitor virtuali non messi in fila: " + ex.Message; }
         }
 
         /// <summary>Chiede al servizio Ctrl+Alt+Canc (SendSAS: solo un servizio di sistema può farlo).</summary>
@@ -424,6 +444,14 @@ namespace IpDeskCtrl.Screen
                             var mon = name.Length > 0 ? new MonitorInfo(name, mx, my, 0, 0, false) : null;
                             string err = _resizer.Fit(mon, fw, fh);
                             Reply(bw, 0, Encoding.UTF8.GetBytes(err));
+                            break;
+                        }
+                        case CmdArrangeVirtual:
+                        {
+                            // (miglioria di Claude) qui, nella sessione dell'utente, si spostano i monitor virtuali
+                            string arranged = "";
+                            try { arranged = DisplayResizer.ArrangeVirtualInRow(); } catch (Exception ex) { arranged = "SCHERMO monitor virtuali non messi in fila: " + ex.Message; }
+                            Reply(bw, 0, Encoding.UTF8.GetBytes(arranged));
                             break;
                         }
                         case CmdBye: return 0;
@@ -779,6 +807,9 @@ namespace IpDeskCtrl.Screen
         // l'errore finisce nel registro invece di risultare «messo negli appunti»
         public Task SetTextAsync(string text) => Task.Run(() =>
         {
+            // (miglioria di Claude) all'inizio della sessione il testo del visore arriva un attimo prima che il processo
+            // di supporto sia collegato: lo si aspetta fino a 15 s invece di scartare il testo (4 volte il 27/12)
+            for (int w = 0; w < 60 && WinHelper.Current is not { Alive: true }; w++) Thread.Sleep(250);
             byte st = 255;
             for (int i = 0; i < 4; i++)
             {

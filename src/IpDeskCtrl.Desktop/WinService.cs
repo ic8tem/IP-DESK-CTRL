@@ -46,7 +46,9 @@ namespace IpDeskCtrl.Desktop
         protected override void OnStart(string[] args)
         {
             SessionLog.Write($"SERVIZIO avviato ({AppVersion.Text})");
+            string? previous = TakeRunMarker();          // (miglioria di Claude) la volta scorsa si è fermato regolarmente?
             _ = Task.Run(LogLastCrash);
+            if (previous != null) _ = Task.Run(() => LogUncleanStop(previous));
             _ = Task.Run(() =>
             {
                 try { ServiceNet.Start(_cts.Token); }
@@ -161,7 +163,68 @@ namespace IpDeskCtrl.Desktop
         protected override void OnStop()
         {
             _cts.Cancel();
+            DropRunMarker();
             SessionLog.Write("SERVIZIO fermato");
+        }
+
+        // ------------------------------------------------------------------ (miglioria di Claude) spegnimenti improvvisi
+
+        private static string RunMarkerPath => Path.Combine(Platform.DataFolder ?? AppSettings.Folder, "servizio-acceso.marker");
+
+        /// <summary>Segno «servizio acceso»: se all'avvio c'è ancora, la volta scorsa non si è fermato regolarmente.</summary>
+        private static string? TakeRunMarker()
+        {
+            string? previous = null;
+            try
+            {
+                if (File.Exists(RunMarkerPath)) previous = File.ReadAllText(RunMarkerPath).Trim();
+                File.WriteAllText(RunMarkerPath, DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss") + "Z");
+            }
+            catch { }
+            return previous;
+        }
+
+        private static void DropRunMarker() { try { File.Delete(RunMarkerPath); } catch { } }
+
+        /// <summary>
+        /// Il servizio non si era fermato (nessun «SERVIZIO fermato»): il PC si è spento di colpo, si è bloccato o ha
+        /// avuto una schermata blu. Lo dice Windows nel registro Sistema (Kernel-Power 41, EventLog 6008, BugCheck 1001):
+        /// lo si copia qui, così nel registro di IP-DESK-CTRL si vede subito cosa è successo (mini PC di IW2DNI, 27/12).
+        /// </summary>
+        private static void LogUncleanStop(string previousStart)
+        {
+            SessionLog.Write($"SERVIZIO la volta scorsa (acceso dal {previousStart}) non si è fermato regolarmente: il PC si è spento di colpo, si è bloccato o il servizio è stato chiuso");
+            var checks = new (string provider, int id, string what)[]
+            {
+                ("Microsoft-Windows-Kernel-Power", 41, "riavvio senza spegnimento regolare (blocco, mancanza di corrente o tasto di accensione)"),
+                ("EventLog", 6008, "spegnimento imprevisto"),
+                ("Microsoft-Windows-WER-SystemErrorReporting", 1001, "schermata blu"),
+            };
+            bool any = false;
+            foreach (var (provider, id, what) in checks)
+            {
+                try
+                {
+                    string q = $"*[System[Provider[@Name='{provider}'] and EventID={id} and TimeCreated[timediff(@SystemTime) <= 259200000]]]";
+                    var psi = new ProcessStartInfo("wevtutil.exe", $"qe System /q:\"{q}\" /f:text /rd:true /c:1")
+                    { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true };
+                    using var p = Process.Start(psi);
+                    if (p == null) continue;
+                    string ev = p.StandardOutput.ReadToEnd();
+                    p.WaitForExit(10_000);
+                    if (ev.Trim().Length == 0) continue;
+                    var lines = ev.Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0).ToList();
+                    var date = System.Text.RegularExpressions.Regex.Match(ev, @"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}");
+                    int d = lines.FindIndex(l => l.StartsWith("Description", StringComparison.OrdinalIgnoreCase));
+                    var desc = d >= 0 ? lines.Skip(d + 1) : lines.Skip(Math.Max(0, lines.Count - 3));
+                    string text = string.Join(" ", desc);
+                    if (text.Length > 300) text = text[..300] + "…";
+                    SessionLog.Write($"SERVIZIO Windows segnala {what} ({provider} {id}{(date.Success ? ", " + date.Value.Replace('T', ' ') : "")}): {text}");
+                    any = true;
+                }
+                catch { }
+            }
+            if (!any) SessionLog.Write("SERVIZIO nel registro di Windows non c'è un blocco né una schermata blu degli ultimi 3 giorni: forse il servizio è stato chiuso a mano o da un altro programma");
         }
 
         /// <summary>
@@ -170,7 +233,10 @@ namespace IpDeskCtrl.Desktop
         /// </summary>
         protected override void OnShutdown()
         {
+            // (miglioria di Claude) prima di chiudere si avvisa chi comanda: il suo visore aspetta e rientra da solo
+            try { ServiceNet.PrepareShutdown(); Thread.Sleep(300); } catch { }
             _cts.Cancel();
+            DropRunMarker();
             SessionLog.Write("SERVIZIO fermato: il PC si spegne o si riavvia");
         }
 
@@ -466,6 +532,63 @@ namespace IpDeskCtrl.Desktop
         [DllImport("wtsapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern bool WTSQuerySessionInformationW(IntPtr server, uint session, int infoClass, out IntPtr buffer, out int bytes);
         [DllImport("wtsapi32.dll")] private static extern void WTSFreeMemory(IntPtr memory);
+        [DllImport("wtsapi32.dll", SetLastError = true)]
+        private static extern bool WTSEnumerateSessionsW(IntPtr server, int reserved, int version, out IntPtr sessions, out int count);
+        [DllImport("wtsapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern bool WTSConnectSessionW(uint logonId, uint targetLogonId, string password, bool wait);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct WTS_SESSION_INFO { public uint SessionId; public IntPtr WinStationName; public int State; }
+
+        private const int WTSDisconnected = 4;
+
+        private static string SessionUser(uint session)
+        {
+            try
+            {
+                if (!WTSQuerySessionInformationW(IntPtr.Zero, session, 5 /* WTSUserName */, out IntPtr buf, out _)) return "";
+                string name = Marshal.PtrToStringUni(buf) ?? "";
+                WTSFreeMemory(buf);
+                return name;
+            }
+            catch { return ""; }
+        }
+
+        /// <summary>
+        /// (miglioria di Claude) Desktop remoto di Windows (RDP, anche con Tailscale): quando chi lo usava chiude la
+        /// finestra, la sua sessione di Windows resta «scollegata» e sullo schermo del PC c'è la schermata di accesso;
+        /// IP-DESK-CTRL vedeva un PC bloccato o uno schermo nero (registri di IK7IMK: «WinDisc», «BitBlt errore 6»).
+        /// Se sullo schermo del PC non c'è nessun utente e c'è una sola sessione scollegata, la si riporta sullo schermo
+        /// del PC, come fa «tscon N /dest:console»: lo può fare solo il servizio (SYSTEM) e non chiede la password.
+        /// Il desktop torna visibile anche sul monitor del PC. Restituisce la riga per il registro ("" = niente da fare).
+        /// </summary>
+        public static string ReattachDisconnectedSession()
+        {
+            uint console = WTSGetActiveConsoleSessionId();
+            if (console == 0xFFFFFFFF || SessionUser(console).Length > 0) return "";
+            if (!WTSEnumerateSessionsW(IntPtr.Zero, 0, 1, out IntPtr list, out int count)) return "";
+            var found = new System.Collections.Generic.List<(uint id, string user)>();
+            try
+            {
+                int size = Marshal.SizeOf<WTS_SESSION_INFO>();
+                for (int i = 0; i < count; i++)
+                {
+                    var info = Marshal.PtrToStructure<WTS_SESSION_INFO>(list + i * size);
+                    if (info.SessionId == 0 || info.SessionId == console || info.State != WTSDisconnected) continue;
+                    string user = SessionUser(info.SessionId);
+                    if (user.Length > 0) found.Add((info.SessionId, user));
+                }
+            }
+            finally { WTSFreeMemory(list); }
+            if (found.Count == 0) return "";
+            if (found.Count > 1)
+                return $"SERVIZIO {found.Count} sessioni di Windows scollegate ({string.Join(", ", found.Select(f => f.user))}): non ne riporto nessuna sullo schermo del PC, accedi dalla schermata di accesso";
+            var (id, name) = found[0];
+            if (!WTSConnectSessionW(id, console, "", true))
+                return $"SERVIZIO la sessione {id} di {name} è scollegata (Desktop remoto di Windows?) ma non si riporta sullo schermo del PC (errore {Marshal.GetLastWin32Error()})";
+            Thread.Sleep(2000);      // il tempo per Windows di spostare la sessione sulla console
+            return $"SERVIZIO la sessione {id} di {name} era scollegata (Desktop remoto di Windows): riportata sullo schermo del PC per chi si collega";
+        }
 
         [DllImport("advapi32.dll", SetLastError = true)]
         private static extern bool GetTokenInformation(IntPtr token, int cls, out IntPtr info, int length, out int returned);

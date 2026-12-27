@@ -371,12 +371,12 @@ open '{S(bundle)}' --args {AfterUpdateArg}
         public static readonly TimeSpan Window = TimeSpan.FromMinutes(5);
 
         /// <summary>Questo PC (comandato) lascia rientrare il numero per qualche minuto, con il permesso di prima.</summary>
-        public static void Grant(AppSettings s, string number, bool input)
+        public static void Grant(AppSettings s, string number, bool input, TimeSpan? window = null)
         {
             lock (s)
             {
                 s.ResumeGrants.RemoveAll(g => g.StartsWith(number + "|") || Expired(g));
-                s.ResumeGrants.Add($"{number}|{(input ? 1 : 0)}|{DateTime.UtcNow.Add(Window).Ticks}");
+                s.ResumeGrants.Add($"{number}|{(input ? 1 : 0)}|{DateTime.UtcNow.Add(window ?? Window).Ticks}");
             }
             s.Save();
         }

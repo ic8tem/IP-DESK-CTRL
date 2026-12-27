@@ -96,6 +96,20 @@ namespace IpDeskCtrl.Core
             SessionLog.Write($"AGGIORNAMENTI {Identity.Format(PeerNumber)} potrà rientrare senza conferma per 5 minuti");
         }
 
+        private int _goingDownSent;
+
+        /// <summary>
+        /// (miglioria di Claude) Windows si spegne o si riavvia: chi comanda viene avvisato (Resume 2, le versioni vecchie
+        /// lo ignorano) e per 10 minuti può rientrare senza conferma, con il permesso di prima.
+        /// </summary>
+        public void PrepareGoingDown()
+        {
+            if (!_accepted || IsClosed || Interlocked.Exchange(ref _goingDownSent, 1) == 1) return;
+            ResumeState.Grant(P.S, PeerNumber, _allowInput, TimeSpan.FromMinutes(10));
+            if (AppVersion.Has(PeerCaps, "resume")) Send(new MsgWriter(Msg.Resume).U8(2).I32(600).Build());
+            SessionLog.Write($"SESSIONE Windows si spegne o si riavvia: avviso {Identity.Format(PeerNumber)}, potrà rientrare senza conferma per 10 minuti");
+        }
+
         public bool IsActive => _accepted && !IsClosed;
         public bool InputAllowed => _allowInput;
         public event Action? Activated;
@@ -427,6 +441,8 @@ namespace IpDeskCtrl.Core
                 {
                     if (IpDeskCtrl.Screen.Win32.InSession0) return IpDeskCtrl.Screen.Win32.HelperDownNote;
                     string desk = IpDeskCtrl.Screen.Win32.InputDesktopName();
+                    // (miglioria di Claude) sessione scollegata da Desktop remoto di Windows: non è un PC bloccato
+                    if (desk.Length == 0 && IpDeskCtrl.Screen.Win32.SessionDisconnected()) return IpDeskCtrl.Screen.Win32.DisconnectedNote;
                     if (desk.Length == 0 || !desk.Equals("Default", StringComparison.OrdinalIgnoreCase))
                         return IpDeskCtrl.Screen.Win32.LockedNote + (_access.svc == 1 ? "" : " " + L.T("Con il servizio di Windows installato sul PC remoto si comanda anche lì."));
                 }
@@ -635,6 +651,12 @@ namespace IpDeskCtrl.Core
                                                          : $"SCHERMO monitor virtuali non cambiati: {why}");
                         if (why.Length > 0) Note(L.F("Monitor virtuali non cambiati: {0}", why));
                         Thread.Sleep(4000);                   // il driver si riavvia: poi l'elenco dei monitor si aggiorna da solo
+                        // (miglioria di Claude) quelli finiti sopra o sotto gli altri vanno in fila a destra
+                        if (why.Length == 0 && want > 0 && OperatingSystem.IsWindows())
+                        {
+                            string arranged = IpDeskCtrl.Screen.WinHelper.ArrangeVirtual();
+                            if (arranged.Length > 0) { SessionLog.Write(arranged); Thread.Sleep(1500); }
+                        }
                         SendVirtualDisplays();
                     });
                     break;
@@ -1049,7 +1071,31 @@ namespace IpDeskCtrl.Core
             if (a == null) return (px, py);
             int x = a.X + (int)Math.Round(px * (double)a.W / Math.Max(1, _frameW));
             int y = a.Y + (int)Math.Round(py * (double)a.H / Math.Max(1, _frameH));
-            return (Math.Clamp(x, a.X, a.X + a.W - 1), Math.Clamp(y, a.Y, a.Y + a.H - 1));
+            x = Math.Clamp(x, a.X, a.X + a.W - 1);
+            y = Math.Clamp(y, a.Y, a.Y + a.H - 1);
+            return _selected == -1 ? SnapToMonitor(x, y) : (x, y);
+        }
+
+        /// <summary>
+        /// (miglioria di Claude) Con «tutti gli schermi» l'immagine comprende anche zone senza monitor (monitor più alti,
+        /// sfalsati o uno sopra gli altri): lì Windows non porta il puntatore, che restava fermo su un bordo e faceva
+        /// scattare il falso allarme «il puntatore resta fermo». Il punto va sul monitor più vicino.
+        /// </summary>
+        private (int x, int y) SnapToMonitor(int x, int y)
+        {
+            var mons = _monitors;
+            if (mons.Count < 2) return (x, y);
+            MonitorInfo? best = null;
+            long bestD = long.MaxValue;
+            foreach (var m in mons)
+            {
+                if (m.W <= 0 || m.H <= 0) continue;
+                long dx = x - Math.Clamp(x, m.X, m.X + m.W - 1), dy = y - Math.Clamp(y, m.Y, m.Y + m.H - 1);
+                long d = dx * dx + dy * dy;
+                if (d == 0) return (x, y);
+                if (d < bestD) { bestD = d; best = m; }
+            }
+            return best == null ? (x, y) : (Math.Clamp(x, best.X, best.X + best.W - 1), Math.Clamp(y, best.Y, best.Y + best.H - 1));
         }
 
         private string _othersSent = "";
@@ -1326,11 +1372,30 @@ namespace IpDeskCtrl.Core
         {
             int i;
             if (_quality == "rapida") i = 16;
-            else if (_quality != "auto" || Link.IsRelay || _viewerHidden) { _lanFast = false; i = 40; }
+            else if (_quality != "auto" || Link.IsRelay || _viewerHidden) { _lanFast = false; _lanChangedAt = 0; _lanCondSince = 0; i = 40; }
             else
             {
                 double rtt = RttMs;
-                if (!double.IsNaN(rtt)) { if (rtt < 12) _lanFast = true; else if (rtt > 30) _lanFast = false; }
+                // (miglioria di Claude) prima si passava da rete veloce a lenta a ogni picco di ritardo del Wi-Fi (sopra
+                // 30 ms, sotto 12 ms) e ogni volta il codificatore ripartiva (25↔50 fotogrammi/s, 6000↔10000 kbit/s): uno
+                // scatto dell'immagine ogni pochi secondi nei registri di IW2DNI e IK7IMK. Ora, dopo la prima scelta, la
+                // condizione deve durare 10 s e tra un cambio e l'altro devono passare almeno 60 s.
+                if (!double.IsNaN(rtt))
+                {
+                    long now = Environment.TickCount64;
+                    bool flip = _lanFast ? rtt > 30 : rtt < 12;
+                    if (!flip) _lanCondSince = 0;
+                    else
+                    {
+                        if (_lanCondSince == 0) _lanCondSince = now;
+                        if (_lanChangedAt == 0 || (now - _lanCondSince >= 10_000 && now - _lanChangedAt >= 60_000))
+                        {
+                            _lanFast = !_lanFast;
+                            _lanChangedAt = now;
+                            _lanCondSince = 0;
+                        }
+                    }
+                }
                 i = _lanFast ? 20 : 40;
             }
             // codifica con la scheda video: al massimo 30 al secondo (i blocchi totali con hevc_qsv delle 0.5.2x)
@@ -1530,6 +1595,9 @@ namespace IpDeskCtrl.Core
 
         private void FitResolution(int w, int h)
         {
+            // (miglioria di Claude) richiesta arrivata appena accettati, prima dell'elenco dei monitor: «scegli un solo
+            // schermo» era un avviso falso. La si applica appena l'elenco è pronto (SendMonitors)
+            if (_monitors.Count == 0 || _selected == -2) return;
             if (Interlocked.Exchange(ref _changingMode, 1) == 1) return;
             try
             {
@@ -1724,6 +1792,8 @@ namespace IpDeskCtrl.Core
 
         private long _statBytesVideo;
         private int _videoDead;
+        private long _lanCondSince, _lanChangedAt;      // (miglioria di Claude) isteresi di _lanFast
+        private int _rateBlockedWindows;                 // (miglioria di Claude) finestre di 2 s di fila con il video fermo
 
         private int AutoKbpsCap => _lanFast ? 10000 : 6000;
 
@@ -1763,7 +1833,11 @@ namespace IpDeskCtrl.Core
             //  - si scende al più del 30 % per volta;
             //  - si risale dopo 6 s senza blocchi invece di 15.
             int floor = Math.Clamp((int)((long)Math.Max(_frameW, 640) * Math.Max(_frameH, 360) * 3 / 4000), 500, cap);
-            if (blockedFrac > 0.25 && now - _rateLastChange > 4000)
+            // (miglioria di Claude) in rete locale veloce un solo blocco breve (Wi-Fi del visore, ogni ~5 minuti nel registro
+            // del mini PC di IW2DNI) faceva scendere la banda e 6 s dopo risalire: due ripartenze del codificatore per nulla.
+            // Lì si scende solo se il video resta fermo per due finestre di fila (almeno 4 s).
+            _rateBlockedWindows = blockedFrac > 0.25 ? _rateBlockedWindows + 1 : 0;
+            if (blockedFrac > 0.25 && now - _rateLastChange > 4000 && (!_lanFast || _rateBlockedWindows >= 2))
                 next = (int)Math.Clamp(Math.Max(cur * 0.7, sentKbps * 0.85), floor, cap);
             else if (blockedFrac < 0.02 && cur < cap && now - _rateLastChange > 6000)
                 next = (int)Math.Min(cap, Math.Max(floor, cur * 1.3));

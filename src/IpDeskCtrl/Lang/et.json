@@ -854,5 +854,14 @@
  "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "Lõikelaud on kaugarvutiga jagatud: kopeeritud tekst, pildid ja failid lähevad ise üle. Väljas ei lähe midagi ise üle (faile saad alati saata menüüst „Failid” või lohistades).",
  "Appunti condivisi con il PC remoto.": "Lõikelaud on kaugarvutiga jagatud.",
  "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "Lõikelauda ei jagata: kopeeritud tekst, pildid ja failid ei lähe enam ise üle.",
- "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "Ühendus teise arvutiga suletakse iseenesest, kui selle aken on nii kaua peidus (minimeeritud või teiste akende all) ilma hiire, klaviatuuri või puuteta. Kuni aken on näha, seda ei suleta. Minut enne ilmub teade nupuga „Jää ühendatuks”."
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "Ühendus teise arvutiga suletakse iseenesest, kui selle aken on nii kaua peidus (minimeeritud või teiste akende all) ilma hiire, klaviatuuri või puuteta. Kuni aken on näha, seda ei suleta. Minut enne ilmub teade nupuga „Jää ühendatuks”.",
+ "nessun segnale sui broker": "brokeritel signaali pole",
+ "ultimo segnale {0} fa": "viimane signaal {0} tagasi",
+ "In attesa del PC remoto": "Ootan kaugarvutit",
+ "Il PC remoto non risponde ({0}): forse è spento, bloccato o senza internet. Mi ricollego da solo appena torna in linea.": "Kaugarvuti ei vasta ({0}): võib-olla on see välja lülitatud, hangunud või internetita. Ühendan end ise uuesti, kui see on taas võrgus.",
+ "Riprova ora": "Proovi kohe",
+ "Il PC remoto si spegne o si riavvia": "Kaugarvuti lülitub välja või taaskäivitub",
+ "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "Windows lülitub kaugarvutis välja või taaskäivitub: ühendan uuesti, kui see tagasi on",
+ "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "Kaugarvuti ei vasta: selle viimane signaal brokeritel oli {0} tagasi (tavaliselt annab see endast märku iga 3 minuti järel). Tõenäoliselt on see välja lülitatud, hangunud või internetita.",
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "Kaugarvuti Windowsi seanss on ekraanist lahti ühendatud (Windowsi kaugtöölaud, RDP): kui selles arvutis on IP-DESK-CTRL-i teenus installitud, saab selle siit tagasi võtta, muidu tuleb arvuti ees uuesti sisse logida."
 }

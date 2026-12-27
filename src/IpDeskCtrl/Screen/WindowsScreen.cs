@@ -110,6 +110,80 @@ namespace IpDeskCtrl.Screen
 
         public static string LockedNote => L.T("Il PC remoto è bloccato (schermata di blocco o di accesso) oppure mostra una finestra di sicurezza (UAC, Ctrl+Alt+Canc): ") +
                                            L.T("Windows non la lascia vedere né comandare. Sbloccalo e l'immagine torna da sola.");
+
+        // ------------------------------------------------------------------ (miglioria di Claude) Desktop remoto di Windows
+
+        /// <summary>Sessione lasciata scollegata da Desktop remoto di Windows (RDP): niente schermo da catturare.</summary>
+        public static string DisconnectedNote => L.T("La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.");
+
+        [DllImport("kernel32.dll")] private static extern uint WTSGetActiveConsoleSessionId();
+        [DllImport("wtsapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern bool WTSQuerySessionInformationW(IntPtr server, uint session, int infoClass, out IntPtr buffer, out int bytes);
+        [DllImport("wtsapi32.dll")] private static extern void WTSFreeMemory(IntPtr memory);
+        [DllImport("wtsapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern bool WTSConnectSessionW(uint logonId, uint targetLogonId, string password, bool wait);
+
+        private static long _disconnCheckedAt = long.MinValue;
+        private static bool _disconnected;
+
+        /// <summary>La sessione di questo processo è scollegata (nessuno schermo, di solito dopo Desktop remoto)? Al più ogni 2 s.</summary>
+        public static bool SessionDisconnected()
+        {
+            if (!OperatingSystem.IsWindows() || InSession0) return false;
+            long now = Environment.TickCount64;
+            if (now - System.Threading.Interlocked.Read(ref _disconnCheckedAt) < 2000) return _disconnected;
+            System.Threading.Interlocked.Exchange(ref _disconnCheckedAt, now);
+            try
+            {
+                if (WTSQuerySessionInformationW(IntPtr.Zero, 0xFFFFFFFF /* questa sessione */, 8 /* WTSConnectState */, out IntPtr buf, out _))
+                {
+                    int state = Marshal.ReadInt32(buf);
+                    WTSFreeMemory(buf);
+                    _disconnected = state == 4;    // WTSDisconnected
+                }
+            }
+            catch { _disconnected = false; }
+            return _disconnected;
+        }
+
+        private static long _reattachAt = long.MinValue;
+        private static bool _reattachLogged;
+
+        /// <summary>
+        /// Prova a riportare questa sessione sullo schermo del PC (come «tscon /dest:console»), solo se lì c'è la
+        /// schermata di accesso senza nessun utente. Riesce solo con i permessi di amministratore; altrimenti serve il
+        /// servizio. Al più ogni 30 s.
+        /// </summary>
+        public static bool TryReattachToConsole()
+        {
+            long now = Environment.TickCount64;
+            if (now - System.Threading.Interlocked.Read(ref _reattachAt) < 30000) return false;
+            System.Threading.Interlocked.Exchange(ref _reattachAt, now);
+            try
+            {
+                uint own = (uint)CurrentSessionId(), console = WTSGetActiveConsoleSessionId();
+                if (console == 0xFFFFFFFF || console == own) return false;
+                if (WTSQuerySessionInformationW(IntPtr.Zero, console, 5 /* WTSUserName */, out IntPtr buf, out _))
+                {
+                    string user = Marshal.PtrToStringUni(buf) ?? "";
+                    WTSFreeMemory(buf);
+                    if (user.Length > 0) return false;     // sullo schermo del PC c'è un altro utente: non lo si caccia
+                }
+                if (WTSConnectSessionW(own, console, "", false))
+                {
+                    SessionLog.Write("SCHERMO la sessione di Windows era scollegata (Desktop remoto): riportata sullo schermo del PC");
+                    System.Threading.Interlocked.Exchange(ref _disconnCheckedAt, long.MinValue);
+                    return true;
+                }
+                if (!_reattachLogged)
+                {
+                    _reattachLogged = true;
+                    SessionLog.Write($"SCHERMO la sessione di Windows è scollegata (Desktop remoto): per riportarla sullo schermo del PC serve il servizio di IP-DESK-CTRL (errore {Marshal.GetLastWin32Error()})");
+                }
+            }
+            catch { }
+            return false;
+        }
         [DllImport("gdi32.dll")] public static extern IntPtr CreateCompatibleDC(IntPtr hdc);
         [DllImport("gdi32.dll")] public static extern bool DeleteDC(IntPtr hdc);
         [DllImport("gdi32.dll")] public static extern IntPtr SelectObject(IntPtr hdc, IntPtr obj);
@@ -119,6 +193,7 @@ namespace IpDeskCtrl.Screen
 
         public const uint SRCCOPY = 0x00CC0020;
         public const int SM_XVIRTUALSCREEN = 76, SM_YVIRTUALSCREEN = 77, SM_CXVIRTUALSCREEN = 78, SM_CYVIRTUALSCREEN = 79;
+        public const int SM_SHUTTINGDOWN = 0x2000;      // (miglioria di Claude) la sessione di Windows si sta chiudendo
     }
 
     /// <summary>
@@ -166,6 +241,12 @@ namespace IpDeskCtrl.Screen
             string desktop = FollowInputDesktop ? Win32.FollowInputDesktop() : Win32.InputDesktopName();
             if (!FollowInputDesktop && (desktop.Length == 0 || !desktop.Equals("Default", StringComparison.OrdinalIgnoreCase)))
             {
+                // (miglioria di Claude) non è un PC bloccato: la sessione è stata lasciata scollegata da Desktop remoto
+                if (desktop.Length == 0 && Win32.SessionDisconnected())
+                {
+                    Note = Win32.TryReattachToConsole() ? "" : Win32.DisconnectedNote;
+                    return false;
+                }
                 Note = Win32.InSession0 ? Win32.HelperDownNote : Win32.LockedNote + (desktop.Length > 0 ? L.F(" (desktop attivo: {0})", desktop) : "");
                 return false;
             }

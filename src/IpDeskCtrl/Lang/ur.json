@@ -854,5 +854,14 @@
  "Appunti condivisi con il PC remoto: il testo, le immagini e i file copiati passano da soli. Spento, non passa niente da solo (i file li mandi sempre con «File» o trascinandoli).": "ریموٹ PC کے ساتھ مشترکہ کلپ بورڈ: کاپی کیا گیا متن، تصاویر اور فائلیں خود منتقل ہوتی ہیں۔ بند ہونے پر کچھ خود منتقل نہیں ہوتا (فائلیں آپ ہمیشہ «فائلیں» سے یا گھسیٹ کر بھیج سکتے ہیں)۔",
  "Appunti condivisi con il PC remoto.": "ریموٹ PC کے ساتھ کلپ بورڈ مشترک ہے۔",
  "Appunti non condivisi: testo, immagini e file copiati non passano più da soli.": "کلپ بورڈ مشترک نہیں: کاپی کیا گیا متن، تصاویر اور فائلیں اب خود منتقل نہیں ہوتیں۔",
- "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "کسی دوسرے PC سے کنکشن خود بند ہو جاتا ہے جب اس کی ونڈو اتنی دیر چھپی رہے (چھوٹی کی ہوئی یا دوسری ونڈوز کے نیچے)، ماؤس، کی بورڈ یا ٹچ کے بغیر۔ جب تک ونڈو نظر آتی ہے، یہ بند نہیں ہوتا۔ ایک منٹ پہلے «جڑے رہیں» کے ساتھ اطلاع آتی ہے۔"
+ "Un collegamento a un altro PC si chiude da solo quando la sua finestra resta nascosta (ridotta a icona o coperta da altre finestre) per questo tempo, senza mouse, tastiera o tocco. Finché la finestra si vede non si chiude. Un minuto prima compare un avviso con «Resta collegato».": "کسی دوسرے PC سے کنکشن خود بند ہو جاتا ہے جب اس کی ونڈو اتنی دیر چھپی رہے (چھوٹی کی ہوئی یا دوسری ونڈوز کے نیچے)، ماؤس، کی بورڈ یا ٹچ کے بغیر۔ جب تک ونڈو نظر آتی ہے، یہ بند نہیں ہوتا۔ ایک منٹ پہلے «جڑے رہیں» کے ساتھ اطلاع آتی ہے۔",
+ "nessun segnale sui broker": "بروکرز پر کوئی سگنل نہیں",
+ "ultimo segnale {0} fa": "آخری سگنل {0} پہلے",
+ "In attesa del PC remoto": "ریموٹ پی سی کا انتظار",
+ "Il PC remoto non risponde ({0}): forse è spento, bloccato o senza internet. Mi ricollego da solo appena torna in linea.": "ریموٹ پی سی جواب نہیں دے رہا ({0}): شاید یہ بند ہے، رکا ہوا ہے یا انٹرنیٹ کے بغیر ہے۔ جیسے ہی یہ دوبارہ آن لائن ہوگا، میں خود دوبارہ جڑ جاؤں گا۔",
+ "Riprova ora": "ابھی دوبارہ کوشش کریں",
+ "Il PC remoto si spegne o si riavvia": "ریموٹ پی سی بند یا دوبارہ شروع ہو رہا ہے",
+ "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "ریموٹ پی سی پر Windows بند یا دوبارہ شروع ہو رہا ہے: واپس آتے ہی میں دوبارہ جڑ جاؤں گا",
+ "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "ریموٹ پی سی جواب نہیں دے رہا: بروکرز پر اس کا آخری سگنل {0} پہلے تھا (عام طور پر یہ ہر 3 منٹ میں سگنل دیتا ہے)۔ غالباً یہ بند ہے، رکا ہوا ہے یا انٹرنیٹ کے بغیر ہے۔",
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "ریموٹ پی سی کا Windows سیشن اسکرین سے منقطع ہے (Windows ریموٹ ڈیسک ٹاپ، RDP): اس پی سی پر IP-DESK-CTRL سروس انسٹال ہو تو اسے یہیں سے واپس لیا جا سکتا ہے، ورنہ پی سی کے سامنے دوبارہ سائن ان کرنا ہوگا۔"
 }

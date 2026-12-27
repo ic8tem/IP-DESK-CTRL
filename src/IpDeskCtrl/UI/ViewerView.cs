@@ -1817,8 +1817,32 @@ namespace IpDeskCtrl.UI
             _overlay.IsVisible = true;
         }
 
+        // (miglioria di Claude) tentativi di collegamento in corso (per non ripartire due volte da «Collegati»)
+        private int _connecting;
+
+        /// <summary>
+        /// (miglioria di Claude) «Collegati» su un PC che ha già la sua finestra aperta: se lì il collegamento è finito,
+        /// non riuscito o in attesa del PC remoto, si riparte subito. Prima il clic portava solo in primo piano la
+        /// finestra (ridotta a icona o dietro le altre non si vedeva nulla) e nel registro non restava traccia: dal PC
+        /// dello studio di IW2DNI il mini PC sembrava irraggiungibile per ore.
+        /// </summary>
+        public void ReconnectIfIdle()
+        {
+            if (_ended || Volatile.Read(ref _connecting) > 0) return;
+            if (_session is { IsClosed: false }) return;
+            SessionLog.Write($"SESSIONE {Identity.Format(_number)}: la finestra era già aperta ma senza collegamento: mi ricollego");
+            _ = ConnectAsync();
+        }
+
         /// <param name="quiet">true = tentativo dopo il riavvio: in caso di errore non mostra nulla e restituisce false</param>
         private async Task<bool> ConnectAsync(bool quiet = false)
+        {
+            Interlocked.Increment(ref _connecting);
+            try { return await ConnectCoreAsync(quiet); }
+            finally { Interlocked.Decrement(ref _connecting); }
+        }
+
+        private async Task<bool> ConnectCoreAsync(bool quiet)
         {
             if (!quiet) _rebootCts?.Cancel();
             _cts.Cancel();
@@ -1853,7 +1877,8 @@ namespace IpDeskCtrl.UI
                 {
                     ShowNote(s.Note);
                     // schermata nera per la UAC e servizio assente: si offre di installarlo
-                    if (s.RemoteService != 1 && s.PeerOs.Contains("Windows") && (s.Note.Contains("UAC") || DateTime.UtcNow - _rebootAskedAt < TimeSpan.FromSeconds(30)))
+                    // (miglioria di Claude) anche con la sessione scollegata da Desktop remoto (RDP) il servizio risolve
+                    if (s.RemoteService != 1 && s.PeerOs.Contains("Windows") && (s.Note.Contains("UAC") || s.Note.Contains("RDP") || DateTime.UtcNow - _rebootAskedAt < TimeSpan.FromSeconds(30)))
                         SetNoteAction(L.T("Installa il servizio sul PC remoto…"), AskInstallService);
                 });
                 s.AccessChanged += () => Dispatcher.UIThread.Post(() => OnAccessChanged(s));
@@ -1993,6 +2018,8 @@ namespace IpDeskCtrl.UI
             var netBack = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             void OnNet() => netBack.TrySetResult(true);
             Platform.NetworkChanged += OnNet;
+            long lastTicks = 0;        // (miglioria di Claude) ultimo indirizzo visto sui broker
+            bool waitLight = false;
             try
             {
                 for (int i = 0; DateTime.UtcNow < until && !cts.IsCancellationRequested; i++)
@@ -2009,15 +2036,96 @@ namespace IpDeskCtrl.UI
                         netBack = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
                         try { await Task.Delay(1500, cts.Token); } catch { return; }      // il tempo di avere un indirizzo
                     }
+                    // (miglioria di Claude) dopo i primi tentativi si guarda prima sui broker: il PC remoto ripubblica il suo
+                    // indirizzo ogni 3 minuti; se tace da più di 7 è spento, bloccato o senza rete e i tentativi completi
+                    // (router, porte, collegamento inverso, relè) non servono: si passa all'attesa leggera. Il 27/12 il mini PC
+                    // di IW2DNI si era fermato e il PC dello studio ha ripetuto tutto per 30 minuti, poi si è arreso.
+                    if (i >= 2)
+                    {
+                        Announce? seen = null;
+                        try { seen = await ViewerRendezvous.LookupAsync(_number, _peer.S.MqttBrokers, null, cts.Token); }
+                        catch (OperationCanceledException) { return; }
+                        catch { }
+                        if (seen == null || seen.Age > TimeSpan.FromMinutes(7))
+                        {
+                            lastTicks = Math.Max(lastTicks, seen?.Ticks ?? 0);
+                            waitLight = true;
+                            break;
+                        }
+                        lastTicks = Math.Max(lastTicks, seen.Ticks);
+                    }
                     if (await ConnectAsync(true)) { if (_rebootCts == cts) _rebootCts = null; SessionLog.Write($"SESSIONE ricollegata da sola al tentativo {i + 1}"); return; }
                 }
             }
             finally { Platform.NetworkChanged -= OnNet; }
             if (cts.IsCancellationRequested) return;
-            SessionLog.Write("SESSIONE ricollegamento automatico non riuscito in 30 minuti");
+            // (miglioria di Claude) non ci si arrende dopo 30 minuti: si aspetta che il PC remoto torni in linea
+            if (!waitLight) SessionLog.Write("SESSIONE ricollegamento automatico non riuscito in 30 minuti: aspetto che il PC remoto si rifaccia vivo");
+            await WaitForPeerAsync(cts, reason, lastTicks);
+        }
+
+        /// <summary>
+        /// (miglioria di Claude) Attesa leggera del PC remoto spento, bloccato o senza rete: si guardano soltanto i broker
+        /// (ogni 15 s nei primi 10 minuti, poi ogni minuto) e ci si ricollega appena il PC ripubblica il suo indirizzo,
+        /// senza ricerca del router, porte nuove, collegamento inverso o relè a ogni giro. Dura al massimo 24 ore, o
+        /// finché si chiude la finestra o si preme «Riprova ora».
+        /// </summary>
+        /// <param name="sinceTicks">ora dell'ultimo indirizzo già visto: conta solo uno più nuovo</param>
+        private async Task WaitForPeerAsync(CancellationTokenSource cts, string reason, long sinceTicks)
+        {
+            var ct = cts.Token;
+            var start = DateTime.UtcNow;
+            var until = start.AddHours(24);
+            var retryNow = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var lastTry = DateTime.MinValue;
+            SessionLog.Write($"SESSIONE {Identity.Format(_number)} non risponde: aspetto che torni in linea (guardo solo i broker)");
+            try
+            {
+                while (DateTime.UtcNow < until && !ct.IsCancellationRequested)
+                {
+                    Announce? a = null;
+                    try { a = await ViewerRendezvous.LookupAsync(_number, _peer.S.MqttBrokers, null, ct); }
+                    catch (OperationCanceledException) { return; }
+                    catch { }
+                    if (ct.IsCancellationRequested) return;
+                    bool forced = retryNow.Task.IsCompleted;
+                    if (forced) retryNow = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                    bool back = a != null && a.Ticks > sinceTicks;
+                    if (forced || (back && DateTime.UtcNow - lastTry > TimeSpan.FromMinutes(2)))
+                    {
+                        lastTry = DateTime.UtcNow;
+                        if (back) SessionLog.Write($"SESSIONE {Identity.Format(_number)} è di nuovo in linea: mi ricollego");
+                        if (await ConnectAsync(true))
+                        {
+                            if (_rebootCts == cts) _rebootCts = null;
+                            SessionLog.Write($"SESSIONE ricollegata da sola dopo {Since(DateTime.UtcNow - start)} di attesa");
+                            return;
+                        }
+                        if (ct.IsCancellationRequested) return;
+                        if (a != null) sinceTicks = Math.Max(sinceTicks, a.Ticks);     // stesso indirizzo: si aspetta il prossimo
+                    }
+                    string last = a == null ? L.T("nessun segnale sui broker") : L.F("ultimo segnale {0} fa", Since(a.Age));
+                    var tcs = retryNow;
+                    Overlay(L.T("In attesa del PC remoto"),
+                        (reason.Length > 0 ? reason + "\n" : "") +
+                        L.F("Il PC remoto non risponde ({0}): forse è spento, bloccato o senza internet. Mi ricollego da solo appena torna in linea.", last),
+                        (L.T("Riprova ora"), true, () => { tcs.TrySetResult(true); }),
+                        (L.T("Chiudi"), false, () => { cts.Cancel(); Disconnect(); }));
+                    var delay = Task.Delay(TimeSpan.FromSeconds(DateTime.UtcNow - start < TimeSpan.FromMinutes(10) ? 15 : 60), ct);
+                    try { await Task.WhenAny(delay, retryNow.Task); } catch { }
+                }
+            }
+            catch (OperationCanceledException) { return; }
+            catch (Exception ex) { ErrorLog.Write(ex.ToString()); }
+            if (ct.IsCancellationRequested || _ended) return;
+            SessionLog.Write("SESSIONE il PC remoto non è tornato in linea in 24 ore");
             Overlay(L.T("Collegamento terminato"), reason + "\n" + L.T("Ricollegamento automatico non riuscito."),
                 (L.T("Ricollegati"), true, () => _ = ConnectAsync()), (L.T("Chiudi"), false, Disconnect));
         }
+
+        /// <summary>(miglioria di Claude) Durata breve con unità che si capiscono in ogni lingua.</summary>
+        private static string Since(TimeSpan t) =>
+            t.TotalMinutes < 1 ? "< 1 min" : t.TotalMinutes < 120 ? $"{(int)t.TotalMinutes} min" : $"{(int)t.TotalHours} h";
 
         /// <summary>Dopo il riavvio: controlla sui broker ogni 15 s (per 10 minuti) e si ricollega appena il PC ripubblica l'indirizzo.</summary>
         private async Task WaitRebootAsync(bool update = false, string? customTitle = null, string? customText = null)
@@ -2030,11 +2138,12 @@ namespace IpDeskCtrl.UI
             var ct = cts.Token;
             var until = DateTime.UtcNow.AddMinutes(update ? 5 : 10);
             Overlay(title, text + "…", (L.T("Annulla"), false, Disconnect));
+            long beforeTicks = 0;
             try
             {
                 // indirizzo di prima del riavvio (o nessuno, se il PC l'ha già tolto chiudendosi)
                 var before = await ViewerRendezvous.LookupAsync(_number, _peer.S.MqttBrokers, null, ct);
-                long beforeTicks = before?.Ticks ?? 0;
+                beforeTicks = before?.Ticks ?? 0;
                 int attempt = 0;
                 while (DateTime.UtcNow < until)
                 {
@@ -2052,8 +2161,10 @@ namespace IpDeskCtrl.UI
             catch (OperationCanceledException) { return; }
             catch (Exception ex) { ErrorLog.Write(ex.ToString()); }
             if (ct.IsCancellationRequested || _ended) return;
-            Overlay(L.T("Il PC remoto non è tornato"), L.F("Dopo {0} minuti il PC remoto non risulta ancora in linea.", (update ? 5 : 10)),
-                (L.T("Riprova"), true, () => _ = ConnectAsync()), (L.T("Chiudi"), false, Disconnect));
+            // (miglioria di Claude) un riavvio con gli aggiornamenti di Windows può durare più di 10 minuti: non ci si
+            // arrende, si continua con l'attesa leggera finché il PC non ripubblica il suo indirizzo
+            SessionLog.Write($"SESSIONE {Identity.Format(_number)} non ancora tornato dopo {(update ? 5 : 10)} minuti: continuo ad aspettarlo");
+            await WaitForPeerAsync(cts, L.F("Dopo {0} minuti il PC remoto non risulta ancora in linea.", (update ? 5 : 10)), beforeTicks);
         }
 
         private void Failed(string why)
@@ -2134,6 +2245,8 @@ namespace IpDeskCtrl.UI
             if (_ended) return;
             if (s.RebootRequested) { _ = WaitRebootAsync(); return; }
             if (s.UpdateRequested) { _ = WaitRebootAsync(true); return; }
+            // (miglioria di Claude) il PC remoto ha avvisato che Windows si spegne o si riavvia: si aspetta che torni
+            if (s.GoingDown) { _ = WaitRebootAsync(false, L.T("Il PC remoto si spegne o si riavvia"), L.T("Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna")); return; }
             if (s.Dropped && s.State == AcceptState.Accepted) { _ = AutoReconnectAsync(reason); return; }
             if (s.ServiceInstallRequested) { _ = WaitRebootAsync(true, L.T("Il PC remoto installa il servizio"), L.T("IP-DESK-CTRL si riavvia sul PC remoto con l'accesso completo: mi ricollego appena torna")); return; }
             if (s.State == AcceptState.Accepted || s.State == AcceptState.Waiting)
