@@ -25,6 +25,7 @@ Sui broker pubblici passano solo indirizzo e porta (e, per il collegamento solo 
 - **Elenco protetto dei PC «senza conferma»** (dalla 0.5.36): con il servizio di Windows l'elenco dei numeri che entrano senza conferma sta nella cartella del servizio, leggibile e modificabile solo da sistema e amministratori. Lo storico condiviso (che ogni utente del PC può scrivere) serve solo per la rubrica: scriverci «senza conferma» a mano non basta più per entrare. I numeri già autorizzati prima della 0.5.36 passano da soli nell'elenco protetto, e il registro li elenca.
 - **Freno alle richieste** (dalla 0.5.36): un numero a cui hai detto No (o che non ha avuto risposta) non può richiedere per 2 minuti; se in un minuto arrivano più di 5 richieste da numeri sconosciuti, per 3 minuti quelli sconosciuti vengono respinti da soli. Chi è già nella rubrica passa sempre. Così nessuno può riempirti lo schermo di richieste sperando in un Sì per sbaglio.
 - Chi è al PC vede sempre la finestrella con **Disconnetti** e può togliere mouse e tastiera.
+- **Accessi a questo PC** (dalla 0.5.43): l'elenco di chi è entrato, quando, per quanto e da dove, e di chi è stato rifiutato e perché, per l'ultimo anno.
 
 ## Su GitHub
 

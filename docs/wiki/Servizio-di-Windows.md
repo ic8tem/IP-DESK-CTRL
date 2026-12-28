@@ -38,6 +38,19 @@ Dalla versione 0.4 il servizio tiene anche **la rete**: il PC è raggiungibile *
 
 Lo storico è condiviso in `dati\storico.json` nella cartella del programma (`C:\Program Files\IP-DESK-CTRL\dati`); il servizio scrive nel registro unico `dati\sessioni.log` e tiene la sua chiave in `dati\servizio`, leggibile solo dal sistema e dagli amministratori. Se un PC con una versione più nuova vuole collegarsi, il servizio scarica e installa l'aggiornamento da solo, anche prima dell'accesso.
 
+## Sessione lasciata scollegata da Desktop remoto (RDP)
+
+Se qualcuno ha lavorato sul PC con **Desktop remoto di Windows** (RDP, anche passando da Tailscale o da una VPN) e ha chiuso la finestra senza disconnettersi, la sessione di Windows resta **scollegata**: lo schermo vero del PC è spento e IP-DESK-CTRL vedrebbe solo nero.
+
+- **Con il servizio** (dalla 0.7.5), appena si collega chi può comandare il PC con mouse e tastiera, il servizio riporta quella sessione sullo schermo del PC, come farebbe il comando `tscon`. Lo fa solo se davanti al PC non c'è un altro utente collegato e se la sessione scollegata è una sola. Nel registro: «SERVIZIO la sessione … di … era scollegata (Desktop remoto di Windows): riportata sullo schermo del PC per chi si collega». Il desktop torna visibile anche sul monitor del PC.
+- **Senza il servizio** il visore mostra l'avviso «La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP)…» con la proposta di installarlo (vedi sopra). Altrimenti bisogna accedere di nuovo dalla tastiera del PC, oppure chiudere la sessione RDP.
+
+## Spegnimenti e riavvii
+
+Quando Windows si spegne o si riavvia, il servizio avvisa chi è collegato (che aspetta e rientra da solo, vedi [Primo collegamento](Primo-collegamento#il-pc-remoto-si-spegne-o-si-riavvia)) e scrive nel registro «SERVIZIO fermato: il PC si spegne o si riavvia».
+
+Se invece al riavvio il servizio si accorge di non essersi fermato regolarmente (corrente mancata, PC bloccato, tasto di accensione tenuto premuto, servizio chiuso a forza), scrive nel `sessioni.log` «SERVIZIO la volta scorsa … non si è fermato regolarmente» e copia quello che Windows ha annotato negli ultimi 3 giorni: riavvio senza spegnimento regolare (Kernel-Power 41), spegnimento imprevisto (EventLog 6008) o schermata blu (WER 1001). Serve a capire perché un PC lontano è sparito.
+
 ## Controllare che sia attivo
 
 Apri **Servizi** (`services.msc`) e cerca «IP-DESK-CTRL accesso completo»: deve essere **In esecuzione** con avvio **Automatico**. Se manca, reinstalla il programma lasciando spuntato **Accesso completo**, oppure installalo a distanza (vedi sopra).

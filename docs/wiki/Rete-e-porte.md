@@ -4,12 +4,12 @@ IP-DESK-CTRL usa lo stesso sistema di **IP-TRX-CTRL**: di norma non devi aprire 
 
 ## Come i PC si trovano
 
-1. All'avvio il programma apre una porta casuale (TCP e UDP con lo stesso numero) sul router con **UPnP/NAT-PMP** e la **verifica dall'esterno**. Se non è raggiungibile ne prova un'altra.
-2. Lascia indirizzo pubblico, porta e indirizzo locale, **firmati e cifrati**, sui **broker MQTT** (di serie hivemq, mosquitto ed emqx, **cifrati con TLS** dalla 0.5.37: hivemq ed emqx sulla 8883, mosquitto sulla 8886; se la porta cifrata non passa si ripiega da soli sulla 1883 in chiaro per 30 minuti. Si cambiano in Impostazioni › «Broker MQTT») e li aggiorna ogni 3 minuti.
+1. All'avvio il programma apre una porta casuale (TCP e UDP con lo stesso numero) sul router con **UPnP/NAT-PMP** e la **verifica dall'esterno**. Se non è raggiungibile ne prova un'altra. Se il router non risponde, o la prova dall'esterno non riesce, l'esito vale 15 minuti (dalla 0.7.5): nel frattempo i tentativi di collegamento non rifanno ogni volta la ricerca del router, e i ricollegamenti sono più rapidi.
+2. Lascia indirizzo pubblico, porta e indirizzo locale, **firmati e cifrati**, sui **broker MQTT** (di serie HiveMQ, Mosquitto ed EMQX, **cifrati con TLS** dalla 0.5.37: HiveMQ ed EMQX sulla 8883, Mosquitto sulla 8886; se la porta cifrata non passa si ripiega da soli sulla 1883 in chiaro per 30 minuti, poi sempre più a lungo, fino a 12 ore. Si cambiano in Impostazioni › «Broker MQTT») e li aggiorna ogni 3 minuti.
 3. Il visore li legge e si collega **diretto** (prima in rete locale, se i due PC sono nella stessa casa).
 4. Se non ci riesce chiede il **collegamento inverso**: è l'host a collegarsi alla porta del visore. Se la rete del visore lascia uscire solo poche porte (443, 80…) l'host usa proprio quelle. I giri sono **2**: nel primo chiede all'altro PC di collegarsi; nel secondo le porte si **invertono**: è il PC che chiama ad aprirne una nuova tra 443, 8443, 80 e 8080 prima di richiedere di nuovo il collegamento.
 5. Fin dal **primo giro**, in parallelo, i due PC si scambiano anche i **candidati UDP**, forano i NAT e fanno **tutto su UDP**, con un trasporto affidabile e ordinato sotto lo stesso canale cifrato. Vince la prima strada che riesce, TCP inverso o solo UDP.
-6. Se non passa niente, ultima strada: il **relè sul broker MQTT**. I dati del collegamento (sempre cifrati da un capo all'altro: il broker non li può leggere) passano dal broker su due argomenti usa e getta. È lento e l'immagine si alleggerisce, ma ci si collega anche con l'IP condiviso dell'operatore su entrambi i lati. Serve la 0.5.22 su tutti e due i PC.
+6. Se non passa niente, ultima strada: il **relè sul broker MQTT**. I dati del collegamento (sempre cifrati da un capo all'altro: il broker non li può leggere) passano dal broker su due argomenti usa e getta. È lento e l'immagine si alleggerisce, ma ci si collega anche con l'IP condiviso dell'operatore su entrambi i lati. Serve la 0.5.22 su tutti e due i PC. Quando succede, un avviso nella finestra lo dice e spiega come avere un collegamento veloce: UPnP sul router di almeno uno dei due PC, oppure il telefono sul Wi-Fi.
 7. Con un collegamento TCP riuscito i due PC provano comunque **UDP**: audio e mouse passano lì, lo schermo resta su TCP.
 
 ### IPv6 e PCP (dalla 0.5.38)
@@ -31,6 +31,10 @@ La plancia mostra la strada usata: **TCP**, **UDP + TCP**, **solo UDP** o **rel�
 | NAT simmetrico (es. CGNAT dell'operatore) su **entrambi** i lati | anche UDP può non passare: **relè MQTT**, lento ma funziona |
 
 Se hai un router con UPnP disattivato, attivarlo migliora la velocità ma non è indispensabile.
+
+### Telefono sulla rete mobile
+
+Gli operatori mobili mettono spesso il telefono dietro un NAT simmetrico (CGNAT). Per questo la perforazione UDP prova anche le 1024 porte vicine a quella prevista (dalla 0.6.4), e il movimento del mouse viaggia anche dal canale sicuro, così il cursore si muove anche quando l'UDP della rete telefonica passa in un verso solo (dalla 0.6.5).
 
 ## Aprire una porta a mano
 

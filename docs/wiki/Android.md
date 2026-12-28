@@ -6,7 +6,9 @@ Il telefono ha il suo numero di 10 cifre ed è raggiungibile **mentre l'app è a
 
 ## Il telefono come visore
 
-Il dito fa da **touchpad** (sposta il puntatore di quanto si muove) oppure, a scelta, **tocco diretto** (si clicca dove si tocca). Tutto si regola con il pulsante **✋** della plancia o da Impostazioni › **Tocco e gesti…**.
+Il dito fa da **touchpad** (sposta il puntatore di quanto si muove) oppure, a scelta, **tocco diretto** (si clicca dove si tocca). Sui tablet si parte con il tocco diretto, sui telefoni con il touchpad; la scelta fatta resta quella. Tutto si regola con il pulsante **✋** della plancia o da Impostazioni › **Tocco e gesti…**.
+
+Mentre la finestra del collegamento è aperta lo schermo del telefono non va in standby. Quando il telefono passa dal Wi-Fi ai dati mobili, o cambia rete, il collegamento si controlla subito e, se non risponde, si ricollega in pochi secondi.
 
 ### Gesti (profilo Sofatap, quello di serie)
 
@@ -45,6 +47,10 @@ Un mouse o una tastiera **Bluetooth o USB** collegati al telefono o al tablet (a
 Il pulsante **Microfono** della plancia manda la tua voce al PC remoto (la prima volta Android chiede il permesso). Vedi [Plancia di comando](Plancia-di-comando#microfono).
 
 **Inquadra QR** legge il QR del numero di un PC con un'app lettore QR compatibile (ZXing «Barcode Scanner» e simili). Se non ce n'è, scrivi il numero a mano.
+
+## Avvisi sul telefono
+
+Nello storico, dal menu **`···`** di un PC: **Avvisami se si spegne, si riaccende o rifiuta una richiesta**. Ogni ora, anche con l'app chiusa, il telefono controlla quel PC e manda una notifica se si è spento, se è tornato in linea o se ha rifiutato una richiesta di collegamento. Utile per tenere d'occhio il PC della stazione. Si toglie dalla stessa voce, che quando è attiva ha il segno ✓.
 
 ## Il telefono come host (comandato dal PC)
 

@@ -19,6 +19,8 @@ Se cambi la password, i visori che la ricordavano la chiederanno di nuovo.
 
 Dalla plancia, **Tasti ▾ › Riavvia il PC remoto…**. La plancia si ricollega da sola appena il PC torna in linea. Con il [servizio di Windows](Servizio-di-Windows) il PC torna raggiungibile prima ancora dell'accesso, ma solo per i numeri con accesso senza conferma.
 
+Dalla 0.7.5, anche quando Windows si spegne o si riavvia per conto suo (aggiornamenti, menu Start), chi era collegato viene avvisato e rientra senza conferma per 10 minuti, con il permesso che aveva: vedi [Primo collegamento](Primo-collegamento#il-pc-remoto-si-spegne-o-si-riavvia).
+
 ## Wake-on-LAN (accendere un PC spento)
 
 Dallo storico: **`···` › Accendi (Wake-on-LAN)**.

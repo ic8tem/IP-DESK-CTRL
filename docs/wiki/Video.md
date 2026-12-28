@@ -14,6 +14,8 @@ Dalla 0.5 lo schermo del PC remoto può viaggiare come **video compresso** invec
 
 Senza ffmpeg da una delle due parti si usano i riquadri JPEG come prima. Su Android, per ora, sempre riquadri.
 
+Per toglierlo: Impostazioni › **Disinstalla ffmpeg** (su Windows; su Mac e Linux il programma indica il comando, `brew uninstall ffmpeg` o `sudo apt remove ffmpeg`). Si può riscaricare quando vuoi.
+
 ## Codec e scheda video
 
 Il PC comandato prova all'inizio i codificatori disponibili e usa, in quest'ordine:
@@ -23,6 +25,10 @@ Il PC comandato prova all'inizio i codificatori disponibili e usa, in quest'ordi
 3. **H.264** software (x264, preimpostazione ultraveloce a bassa latenza).
 
 Nella plancia, il menu **Video automatico** permette di forzare **H.264**, **H.265**, **AV1** o i **Riquadri JPEG**. Le statistiche in alto mostrano il codec e il codificatore in uso.
+
+Se il visore non riesce a decodificare H.265, il PC comandato passa a H.264 prima di tornare ai riquadri JPEG (dalla 0.7.4).
+
+**Grafica integrata Intel (Quick Sync).** Con più monitor collegati al PC comandato non si usa, perché la stessa grafica che disegna i monitor ha bloccato tutto il PC mentre codificava: si codifica in software e nel registro compare «VIDEO grafica integrata Intel (Quick Sync) non usata con … monitor collegati». Con un monitor solo, in automatico si usa solo per H.264 (i blocchi sono stati visti con `hevc_qsv`). Se il PC ha soltanto la grafica Intel, le stesse regole valgono anche per i codificatori Media Foundation di Windows (`h264_mf`, `hevc_mf`).
 
 ## Qualità
 
@@ -36,9 +42,18 @@ Nella plancia, il menu **Video automatico** permette di forzare **H.264**, **H.2
 
 Le altre qualità vanno a 25 fotogrammi al secondo. Quando codifica la scheda video (Quick Sync, NVENC, AMF…) si resta comunque al massimo a 30 fotogrammi al secondo e 12 Mbit/s, per prudenza dopo i blocchi visti con `hevc_qsv`.
 
+### Banda adattata alla linea
+
+In qualità **Automatica** (dalla 0.6.6) la banda segue quello che la linea porta davvero, utile sul 4G e sulle linee lente. Ogni 2 secondi il PC comandato guarda se il video è rimasto fermo ad aspettare le conferme del visore:
+
+- se succede spesso, la banda scende, al più del 30 % per volta e mai sotto una soglia legata alla risoluzione (circa 1,5 Mbit/s a 1920×1080): così l'immagine resta nitida e calano piuttosto i fotogrammi al secondo;
+- dopo 6 secondi senza blocchi risale del 30 %, fino al massimo della qualità.
+
+Nel registro compare «VIDEO banda adattata alla linea». In rete locale (dalla 0.7.5) si scende solo se il video resta fermo per due controlli di fila, e il passaggio tra la modalità veloce a 50 fotogrammi al secondo e quella normale chiede che la condizione duri 10 secondi, con almeno un minuto tra un cambio e l'altro: quando il Wi-Fi rallenta per un attimo il codificatore non riparte più ogni volta.
+
 ## Schermo fermo
 
-Se lo schermo del PC comandato non cambia e chi guarda non muove il mouse e non preme tasti, la cattura rallenta: dopo 3 secondi 5 volte al secondo, dopo 30 secondi 2 volte al secondo. Basta un movimento del mouse (anche sul PC comandato), un tasto o un cambio dello schermo per tornare subito alla velocità piena. Nelle sessioni lunghe la scheda grafica lavora molto meno; nel registro della sessione compare «SCHERMO fermo da 30 s».
+Se lo schermo del PC comandato non cambia e chi guarda non muove il mouse e non preme tasti, la cattura rallenta: dopo 3 secondi 5 volte al secondo, dopo 30 secondi 2 volte al secondo. Con piccoli cambiamenti (un orologio, un cursore che lampeggia) e nessun comando scende a 10 immagini al secondo. Basta un movimento del mouse (anche sul PC comandato), un tasto o un cambio dello schermo per tornare subito alla velocità piena. Nelle sessioni lunghe la scheda grafica lavora molto meno; nel registro della sessione compare «SCHERMO fermo da 30 s».
 
 ## Immagine adattata alla finestra
 

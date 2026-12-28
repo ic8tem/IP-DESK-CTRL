@@ -17,7 +17,7 @@ Per **Windows 10 e 11** ci sono i pacchetti `win`. Per **Windows 7 SP1, 8 e 8.1*
 | Windows 7 SP1, 8, 8.1 - 32 bit | `IP-DESK-CTRL-…-win7-x86-setup.exe` |
 
 1. Avvia l'installatore e accetta la richiesta di Windows (serve l'amministratore).
-2. Lascia attiva l'opzione **Accesso completo**: installa il [servizio di Windows](Servizio-di-Windows), che permette di vedere e comandare le finestre UAC, la schermata di blocco e i programmi da amministratore, e rende il PC raggiungibile appena acceso.
+2. Lascia attiva l'opzione **Accesso completo**: installa il [servizio di Windows](Servizio-di-Windows), che permette di vedere e comandare le finestre UAC, la schermata di blocco e i programmi da amministratore, e rende il PC raggiungibile appena acceso. L'installatore a 64 bit porta anche il driver dei [monitor virtuali](Plancia-di-comando#più-monitor-e-monitor-virtuali).
 3. Se vuoi, scegli anche **l'avvio automatico all'accesso**: il programma parte nascosto, con la sola icona vicino all'orologio, e il PC è subito raggiungibile.
 
 Esiste anche la versione **portatile** (`…-portatile.zip`), che non si installa: in quel caso il servizio non c'è, quindi UAC e schermata di blocco restano nere e il PC è raggiungibile solo con il programma aperto.

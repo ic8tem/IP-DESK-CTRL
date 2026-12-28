@@ -19,17 +19,17 @@ Il programma parla **38 lingue**: si sceglie in Impostazioni › «Lingua» (con
 | Pagina | Di cosa parla |
 |---|---|
 | [Installazione](Installazione) | File da scaricare, installazione su ogni sistema, permessi |
-| [Primo collegamento](Primo-collegamento) | Numero, QR, storico, alias, consenso |
-| [Plancia di comando](Plancia-di-comando) | Finestra e schermo intero, zoom, monitor, audio, tasti |
-| [File e appunti](File-e-appunti) | Copia/incolla e trascinamento di file tra i PC |
+| [Primo collegamento](Primo-collegamento) | Numero, QR, rubrica, alias, consenso, ricollegamento, collegamenti inattivi |
+| [Plancia di comando](Plancia-di-comando) | Finestra e schermo intero, zoom, monitor e monitor virtuali, audio, tasti, stampa remota |
+| [File e appunti](File-e-appunti) | Copia/incolla di testo, immagini e file, trascinamento, pulsante «Appunti» |
 | [Accesso senza conferma](Accesso-senza-conferma) | PC di fiducia, password, riavvio, Wake-on-LAN |
-| [Servizio di Windows](Servizio-di-Windows) | UAC, schermata di blocco, PC raggiungibile prima dell'accesso |
-| [Android](Android) | Il telefono come visore e come host |
-| [Video compresso](Video) | H.264, H.265, AV1 con ffmpeg |
+| [Servizio di Windows](Servizio-di-Windows) | UAC, schermata di blocco, PC raggiungibile prima dell'accesso, Desktop remoto (RDP), spegnimenti |
+| [Android](Android) | Il telefono come visore e come host, avvisi sul telefono |
+| [Video compresso](Video) | H.264, H.265, AV1 con ffmpeg, banda adattata alla linea |
 | [Tunnel di porte](Tunnel-di-porte) | rigctld, flrig, web della radio raggiungibili da qui |
 | [Rete e porte](Rete-e-porte) | Come i PC si trovano: UPnP, broker MQTT, collegamento inverso, UDP |
 | [Sicurezza](Sicurezza) | Chiavi, cifratura, password |
-| [Problemi e registri](Problemi-e-registri) | Messaggi frequenti e dove sono i registri |
+| [Problemi e registri](Problemi-e-registri) | Messaggi frequenti, dove sono i registri e le righe utili |
 | [Storia delle versioni](Storia-delle-versioni) | Cosa è cambiato in ogni versione |
 
 ## Scaricare

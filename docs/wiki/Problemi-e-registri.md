@@ -6,6 +6,13 @@
 |---|---|
 | Schermo **nero** e «Windows ha bloccato mouse e tastiera» | Il PC remoto è bloccato, su una finestra UAC o su un programma da amministratore. Installa sul PC remoto il [servizio di Windows](Servizio-di-Windows) (opzione **Accesso completo**). |
 | «Nessuno al PC per accettare» | Il PC è acceso ma nessuno ha fatto l'accesso. Entrano solo i numeri con [accesso senza conferma](Accesso-senza-conferma). |
+| Schermo **nero** e avviso «sessione … scollegata … (Desktop remoto di Windows, RDP)» | Sul PC remoto è rimasta una sessione di Desktop remoto scollegata, che spegne lo schermo vero. Con il servizio torna sullo schermo da sola: vedi [Servizio di Windows](Servizio-di-Windows#sessione-lasciata-scollegata-da-desktop-remoto-rdp). |
+| «Il PC remoto non risponde (…): forse è spento, bloccato o senza internet» | Il PC remoto non si fa sentire sui server MQTT da oltre 7 minuti. Il visore aspetta da solo che torni (fino a 24 ore) e si ricollega; **Riprova ora** prova subito. Vedi [Primo collegamento](Primo-collegamento#se-il-collegamento-cade). |
+| «Il PC remoto si spegne o si riavvia» | Windows si sta spegnendo o riavviando di là: la finestra aspetta e rientra da sola appena il PC torna. |
+| Clic su **Collegati** e non succede niente | Prima della 0.7.5 la finestra di quel PC era già aperta, magari ridotta a icona o su un altro monitor: chiudila e ricollegati. Dalla 0.7.5 la finestra torna davanti e si ricollega. |
+| Il mouse non comanda il PC remoto | Il programma riprova da solo; se non basta, l'avviso dice il motivo: PC remoto bloccato, finestra UAC (serve il [servizio](Servizio-di-Windows)), solo visione o comandi che non arrivano. Nel registro le righe «INGRESSO». |
+| «Collegato passando dai server MQTT (ultima strada): l'immagine arriva lenta» | Nessuna strada diretta tra i due PC. Attiva l'UPnP sul router di almeno uno dei due, oppure collega il telefono al Wi-Fi. Vedi [Rete e porte](Rete-e-porte). |
+| Il collegamento si chiude da solo dopo un po' | È il limite dei [collegamenti inattivi](Primo-collegamento#collegamenti-inattivi), che conta solo con la finestra nascosta; si cambia in Impostazioni. |
 | «Uscita audio non disponibile» / BadDeviceId | Sul tuo PC non c'è un'uscita audio attiva (casse o cuffie scollegate o disattivate). L'audio riparte da solo appena ne colleghi una. |
 | ⚠ nello storico: «L'altro dispositivo ha la …» | Versioni diverse ma compatibili: si collegano, ma le funzioni nuove ci sono solo aggiornando il più vecchio. |
 | Riducendo a icona la finestra del visore la qualità scendeva | Dalla 0.5.1 il PC remoto va in pausa (un fotogramma al secondo) e la qualità resta quella di prima. |
@@ -27,7 +34,7 @@
 
 Nella cartella dei dati (Impostazioni › **Apri cartella dati**):
 
-- `sessioni.log` — un solo registro: collegamenti, porte, broker, UDP, monitor, audio ed errori (righe «ERRORE»). Fino alla 0.5.14 gli errori stavano a parte in `errori.log`: dalla 0.5.15 sono fusi qui, in ordine di tempo.
+- `sessioni.log` — un solo registro: collegamenti, porte, broker, UDP, monitor, audio ed errori (righe «ERRORE»). Tiene gli ultimi 30 giorni (dalla 0.7.0). Fino alla 0.5.14 gli errori stavano a parte in `errori.log`: dalla 0.5.15 sono fusi qui, in ordine di tempo.
 
 | Sistema | Cartella |
 |---|---|
@@ -40,5 +47,20 @@ Nella cartella dei dati (Impostazioni › **Apri cartella dati**):
 Dentro `dati`: `sessioni.log` e `storico.json` comuni; `utenti/<nome>` con impostazioni e chiave di ogni utente (leggibile solo da lui); `servizio` con la chiave del servizio di Windows (solo sistema e amministratori). Fino alla 0.5.14 i dati stavano in AppData / ProgramData / `~/.config`: al primo avvio della 0.5.15 si spostano da soli.
 
 Sul telefono: Impostazioni › **Informazioni e licenze** › **Condividi il registro** (dalla 0.5.2).
+
+Per sapere chi è entrato in questo PC, e chi è stato rifiutato, c'è anche il pulsante **Accessi a questo PC** nella finestra principale.
+
+### Righe utili nel registro
+
+| Riga | Cosa vuol dire |
+|---|---|
+| «SESSIONE … non risponde: aspetto che torni in linea» | Il visore è passato all'attesa del PC spento o senza internet |
+| «SERVIZIO la sessione … era scollegata (Desktop remoto di Windows)…» | Il servizio ha riportato sullo schermo una sessione RDP rimasta scollegata |
+| «SERVIZIO la volta scorsa … non si è fermato regolarmente», poi «SERVIZIO Windows segnala …» | Il PC si era spento di colpo o bloccato; segue quello che ha annotato Windows |
+| «SERVIZIO fermato: il PC si spegne o si riavvia» | Spegnimento o riavvio regolare di Windows |
+| «SCHERMO monitor virtuali messi in fila…» | I monitor virtuali sono stati risistemati a destra degli altri |
+| «VIDEO banda adattata alla linea: …» | La qualità automatica ha cambiato la banda del video |
+| «SCHERMO ultimo minuto …» | Ogni minuto: fotogrammi, dati mandati, processore e memoria del programma e di ffmpeg |
+| «INGRESSO …» | Mouse e tastiera: comandi arrivati ma non eseguiti, puntatore fermo, solo visione |
 
 Per segnalare un problema apri una [issue](https://github.com/ic8tem/IP-DESK-CTRL/issues) allegando il `sessioni.log` di **entrambi** i PC.
