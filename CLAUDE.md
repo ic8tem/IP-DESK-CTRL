@@ -18,6 +18,7 @@ Autore: Costantino Cerrotta IC8TEM. Rispondere sempre in **italiano**.
 - Lavoro sul ramo **`lavoro`**; le release escono da **`main`**.
 - Prima di tutto sempre `git pull --no-rebase`: la CI fa commit propri (Flathub, winget, Homebrew, Scoop, «Schermata per Flathub [skip ci]») e altre sessioni pubblicano.
 - Compilazione di prova: `gh workflow run 413958495 --ref lavoro`, poi verificare che l'`headSha` del run sia il commit giusto.
+- Wiki senza release (dal 28/12/2026, voluto dall'autore: «fai tutto in automatico»): `gh workflow run 413958495 --ref lavoro -f wiki=true`; il job `wiki` pubblica `docs/wiki` di `lavoro` (da questa sessione non si può spingere direttamente sul repository della wiki). Finito il job si può annullare il resto della compilazione. Il sito ic8tem.github.io copia la wiki da solo ogni 3 ore (o subito con `gh workflow run aggiorna-link.yml -R ic8tem/ic8tem.github.io`).
 - Le macchine Mac di GitHub a volte non arrivano (job `osx-*` annullato dopo 15 minuti in coda): `gh run rerun <id> --failed`.
 - Un push su `main` fa partire la compilazione completa **e la release**: non spingere su `main` per sbaglio (per i soli file di servizio usare `lavoro`).
 

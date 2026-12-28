@@ -6,6 +6,12 @@ on:
     tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      # (miglioria di Claude) 28/12/2026: la wiki si pubblica anche senza release, da una compilazione di prova
+      wiki:
+        description: "Pubblica anche le pagine di docs/wiki nella wiki di GitHub"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -503,8 +509,10 @@ jobs:
           else { Write-Host "CHOCOLATEY_API_KEY non impostato: il pacchetto resta solo nella release" }
 
   # Pubblica le pagine di docs/wiki nella wiki di GitHub a ogni push su main.
+  # (miglioria di Claude) anche a mano, senza release: gh workflow run 413958495 --ref lavoro -f wiki=true
+  # (pubblica docs/wiki del ramo scelto; il resto della compilazione di prova si può annullare)
   wiki:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.wiki)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
