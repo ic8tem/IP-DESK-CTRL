@@ -136,6 +136,12 @@ Nella cartella dei dati (Impostazioni › Apri cartella dati): `sessioni.log`, u
 
 Le versioni con protocollo diverso non si collegano tra loro: aggiorna tutti i dispositivi alla stessa versione principale (la 0.4.1 si collega con la 0.4.0; la 0.5 si collega con la 0.4).
 
+### 0.7.6 — 31 dicembre 2026
+- **«Disconnetti» sul PC comandato**: chiude sempre il collegamento, anche con il servizio di Windows. Prima, se la chiusura si bloccava, il riquadro «comandato da» restava aperto e i «Disconnetti» successivi non facevano nulla (segnalazione di IK0NHT). Ora la sessione si chiude al massimo in 8 secondi; con il servizio, se dopo 10 secondi il riquadro è ancora lì, il programma chiede al servizio se il collegamento c'è ancora: se non c'è il riquadro sparisce, se c'è ne richiede la chiusura.
+- **Processo di sistema bloccato**: se il processo che cattura lo schermo e muove il mouse smette di rispondere, non blocca più mouse, tastiera e chiusura della sessione; dopo 20 secondi riparte da solo.
+- **Collegamenti muti**: se dall'altro PC non arriva più niente per 90 secondi (i due PC si mandano un controllo ogni 2 secondi), il collegamento si chiude come caduto: sul PC comandato sparisce il riquadro «comandato da», il visore si ricollega da solo. Prima, passando dal relè MQTT o dal solo UDP, poteva restare aperto per sempre.
+- **Riquadro «comandato da»**: si chiude anche quando il programma perde il collegamento con il servizio di Windows.
+
 ### 0.7.5 — 27 dicembre 2026
 - **«Collegati» su un PC con la finestra già aperta**: la finestra torna davanti anche se era ridotta a icona o su un monitor che non c'è più e, se il collegamento era finito, si ricollega subito. Prima il clic non faceva nulla e il PC sembrava irraggiungibile.
 - **PC comandato che si spegne o si riavvia**: avvisa chi lo comanda, che aspetta e rientra da solo appena il PC torna (per 10 minuti senza conferma, con il permesso di prima). Serve la 0.7.5 su tutti e due i PC.

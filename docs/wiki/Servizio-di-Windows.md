@@ -45,6 +45,10 @@ Se qualcuno ha lavorato sul PC con **Desktop remoto di Windows** (RDP, anche pas
 - **Con il servizio** (dalla 0.7.5), appena si collega chi può comandare il PC con mouse e tastiera, il servizio riporta quella sessione sullo schermo del PC, come farebbe il comando `tscon`. Lo fa solo se davanti al PC non c'è un altro utente collegato e se la sessione scollegata è una sola. Nel registro: «SERVIZIO la sessione … di … era scollegata (Desktop remoto di Windows): riportata sullo schermo del PC per chi si collega». Il desktop torna visibile anche sul monitor del PC.
 - **Senza il servizio** il visore mostra l'avviso «La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP)…» con la proposta di installarlo (vedi sopra). Altrimenti bisogna accedere di nuovo dalla tastiera del PC, oppure chiudere la sessione RDP.
 
+## «Disconnetti» con il servizio
+
+Con il servizio i collegamenti in arrivo li tiene il servizio: **Disconnetti**, nella finestra principale o nel riquadro «comandato da», glielo chiede. Dalla 0.7.6 la chiusura avviene in sottofondo e finisce al massimo in 8 secondi, anche se qualcosa si blocca. Se dopo 10 secondi il riquadro è ancora lì, il programma chiede al servizio se il collegamento c'è ancora: se non c'è, il riquadro sparisce; se c'è, ne richiede la chiusura. Finché il riquadro è aperto, lo stesso controllo si ripete ogni 30 secondi. Prima della 0.7.6 una chiusura bloccata lasciava il riquadro aperto e i «Disconnetti» successivi non facevano nulla: bisognava riavviare il servizio o il PC.
+
 ## Spegnimenti e riavvii
 
 Quando Windows si spegne o si riavvia, il servizio avvisa chi è collegato (che aspetta e rientra da solo, vedi [Primo collegamento](Primo-collegamento#il-pc-remoto-si-spegne-o-si-riavvia)) e scrive nel registro «SERVIZIO fermato: il PC si spegne o si riavvia».

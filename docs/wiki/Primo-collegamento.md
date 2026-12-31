@@ -48,6 +48,8 @@ La finestra resta aperta e il visore **si ricollega da solo**: riprova per 30 mi
 
 Se il PC remoto non si fa più sentire sui server MQTT da oltre 7 minuti, di solito è spento, bloccato o senza internet. Allora il visore smette i tentativi completi e **aspetta che torni in linea**, guardando solo i server MQTT: ogni 15 secondi per i primi 10 minuti, poi ogni minuto, fino a 24 ore. Appena il PC ricompare si ricollega; **Riprova ora** prova subito. Lo stesso succede dopo 30 minuti di tentativi a vuoto (dalla 0.7.5).
 
+I due PC si mandano un controllo ogni 2 secondi. Se dall'altro non arriva più niente per 90 secondi, il collegamento si considera caduto anche quando la rete non dà errori, per esempio passando dal relè MQTT o dal solo UDP (dalla 0.7.6): sul PC comandato sparisce il riquadro «comandato da» e il visore si ricollega da solo.
+
 ### Il PC remoto si spegne o si riavvia
 
 Quando Windows si spegne o si riavvia sul PC comandato (dal menu Start, per un aggiornamento…), chi lo comanda riceve l'avviso **«Il PC remoto si spegne o si riavvia»**. La finestra aspetta e **rientra da sola** appena il PC torna: per 10 minuti senza conferma, con il permesso di prima (mouse e tastiera o solo visione). Serve la 0.7.5 su tutti e due i PC. Se dopo il riavvio nessuno fa l'accesso a Windows, il PC torna raggiungibile solo con il [servizio di Windows](Servizio-di-Windows).
