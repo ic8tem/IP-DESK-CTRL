@@ -863,5 +863,6 @@
  "Il PC remoto si spegne o si riavvia": "Attālais dators izslēdzas vai restartējas",
  "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "Attālajā datorā Windows izslēdzas vai restartējas: pieslēgšos atkal, tiklīdz tas atgriezīsies",
  "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "Attālais dators neatbild: tā pēdējais signāls brokeros bija pirms {0} (parasti tas piesakās ik pēc 3 minūtēm). Visticamāk, tas ir izslēgts, uzkāries vai bez interneta.",
- "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "Attālā datora Windows sesija ir atvienota no ekrāna (Windows attālā darbvirsma, RDP): ja tajā datorā ir instalēts IP-DESK-CTRL pakalpojums, to var atgūt no šejienes, citādi jāpiesakās vēlreiz pie paša datora."
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "Attālā datora Windows sesija ir atvienota no ekrāna (Windows attālā darbvirsma, RDP): ja tajā datorā ir instalēts IP-DESK-CTRL pakalpojums, to var atgūt no šejienes, citādi jāpiesakās vēlreiz pie paša datora.",
+ "l'altro PC non risponde più da {0} s": "otrs dators neatbild jau {0} s"
 }

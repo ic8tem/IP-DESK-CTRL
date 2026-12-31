@@ -68,7 +68,13 @@ namespace IpDeskCtrl.UI
         /// <summary>Riquadro mentre questo PC è comandato da un altro.</summary>
         public static Control Controlled(HostSession hs, string who, bool forceFull = false) =>
             Controlled(who, hs.InputAllowed, on => hs.Node.SetIncomingInput(on),
-                () => { foreach (var o in hs.Node.Observers) o.Close(L.T("chiuso dall'utente dell'altro PC")); hs.Close(L.T("chiuso dall'utente dell'altro PC")); },
+                () =>
+                {
+                    // (miglioria di Claude) 31/12/2026: in sottofondo e tutte insieme, così una sessione appesa non blocca la finestra
+                    string why = L.T("chiuso dall'utente dell'altro PC");
+                    var node = hs.Node;
+                    _ = System.Threading.Tasks.Task.Run(() => { node.CloseIncoming(why); hs.Close(why); });
+                },
                 () =>
                 {
                     if (hs.IsClosed) return null;

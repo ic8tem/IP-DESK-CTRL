@@ -863,5 +863,6 @@
  "Il PC remoto si spegne o si riavvia": "A távoli gép leáll vagy újraindul",
  "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "A Windows leáll vagy újraindul a távoli gépen: amint visszatér, újracsatlakozom",
  "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "A távoli gép nem válaszol: utolsó jele a brókereken {0} ezelőtt volt (általában 3 percenként jelentkezik). Valószínűleg ki van kapcsolva, lefagyott vagy nincs internet.",
- "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "A távoli gép Windows-munkamenete le van választva a képernyőről (Windows Távoli asztal, RDP): ha azon a gépen telepítve van az IP-DESK-CTRL szolgáltatás, innen visszavehető, különben újra be kell jelentkezni a gép előtt."
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "A távoli gép Windows-munkamenete le van választva a képernyőről (Windows Távoli asztal, RDP): ha azon a gépen telepítve van az IP-DESK-CTRL szolgáltatás, innen visszavehető, különben újra be kell jelentkezni a gép előtt.",
+ "l'altro PC non risponde più da {0} s": "a másik gép {0} másodperce nem válaszol"
 }

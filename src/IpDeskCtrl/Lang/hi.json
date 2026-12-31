@@ -863,5 +863,6 @@
  "Il PC remoto si spegne o si riavvia": "दूरस्थ पीसी बंद हो रहा है या फिर से शुरू हो रहा है",
  "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "दूरस्थ पीसी पर Windows बंद या फिर से शुरू हो रहा है: वापस आते ही मैं फिर से जुड़ जाऊँगा",
  "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "दूरस्थ पीसी जवाब नहीं दे रहा: ब्रोकरों पर इसका आखिरी संकेत {0} पहले था (आमतौर पर यह हर 3 मिनट में संकेत देता है)। शायद यह बंद है, अटका हुआ है या इंटरनेट के बिना है।",
- "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "दूरस्थ पीसी का Windows सत्र स्क्रीन से अलग है (Windows रिमोट डेस्कटॉप, RDP): उस पीसी पर IP-DESK-CTRL सेवा स्थापित हो तो इसे यहीं से वापस लिया जा सकता है, वरना पीसी के सामने फिर से साइन इन करना होगा।"
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "दूरस्थ पीसी का Windows सत्र स्क्रीन से अलग है (Windows रिमोट डेस्कटॉप, RDP): उस पीसी पर IP-DESK-CTRL सेवा स्थापित हो तो इसे यहीं से वापस लिया जा सकता है, वरना पीसी के सामने फिर से साइन इन करना होगा।",
+ "l'altro PC non risponde più da {0} s": "दूसरा पीसी {0} सेकंड से जवाब नहीं दे रहा"
 }

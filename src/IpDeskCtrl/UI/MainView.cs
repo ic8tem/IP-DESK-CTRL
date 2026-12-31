@@ -185,8 +185,11 @@ namespace IpDeskCtrl.UI
             var stop = Ui.Btn(L.T("Disconnetti"));
             stop.Click += (_, _) =>
             {
-                _peer?.CloseIncoming(L.T("chiuso dall'utente dell'altro PC"));
-                _svc?.Kick();
+                // (miglioria di Claude) 31/12/2026: la chiusura in sottofondo (una sessione appesa bloccava la finestra)
+                var pk = _peer;
+                string why = L.T("chiuso dall'utente dell'altro PC");
+                if (pk != null) _ = Task.Run(() => pk.CloseIncoming(why));
+                KickService();
             };
             _incomingBanner.Background = Themes.B(Themes.Current.TxDim);
             var chat = Ui.Btn(L.T("Chat"));
@@ -532,7 +535,17 @@ namespace IpDeskCtrl.UI
                     });
                 _netDetail.Text = L.F("{0} ha una versione più nuova: il servizio aggiorna IP-DESK-CTRL, il programma si chiude e si riapre.", Identity.Format(n));
             });
-            _svc.Lost += () => Dispatcher.UIThread.Post(() => { _svcHosts = 0; _incomingBanner.IsVisible = false; });
+            // (miglioria di Claude) servizio perso: sparisce anche il riquadro «comandato da» (prima restava aperto)
+            _svc.Lost += () => Dispatcher.UIThread.Post(() => { _svcHosts = 0; _incomingBanner.IsVisible = false; _controlled?.Close(); _controlled = null; });
+            // (miglioria di Claude) 31/12/2026: il servizio dice se la sessione in arrivo c'è davvero; finché il riquadro di
+            // una sessione del servizio è aperto lo si chiede ogni 30 s, così un riquadro rimasto senza sessione sparisce
+            _svc.StateReplied += on => Dispatcher.UIThread.Post(() => OnServiceState(on));
+            if (_svcStateTimer == null)
+            {
+                _svcStateTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
+                _svcStateTimer.Tick += (_, _) => { if (ServiceBannerOpen()) _svc?.AskState(); };
+                _svcStateTimer.Start();
+            }
             _svc.SendSettings(_s.AcceptIncoming, _s.AllowInput, _s.ShareAudio, _s.AllowResize, _s.AllowAdminRun);
             _svc.Send($"PORTS {_s.ManualPort1} {_s.ManualPort2}");
             if (_s.PasswordHash.Length > 0) _svc.Send($"PWD {_s.PasswordSalt} {_s.PasswordHash} {_s.PasswordIterations}");
@@ -1259,6 +1272,52 @@ namespace IpDeskCtrl.UI
         private HostSession? _controlledHost;
         private string _controlledWho = "";
         private DateTime _svcHostStart;
+        private DispatcherTimer? _svcStateTimer;
+        private bool _kickPending;
+
+        /// <summary>
+        /// (miglioria di Claude) 31/12/2026: «Disconnetti» per una sessione del servizio di Windows. Se dopo 10 s il
+        /// riquadro è ancora qui si chiede al servizio se la sessione c'è davvero: se non c'è più (la fine non era arrivata
+        /// al programma) il riquadro sparisce, se c'è ancora si richiede la chiusura. Prima «Disconnetti» poteva non fare
+        /// niente e il riquadro restava aperto (video di IK0NHT).
+        /// </summary>
+        private void KickService()
+        {
+            var svc = _svc;
+            if (svc == null) return;
+            SessionLog.Write("SESSIONE «Disconnetti» premuto su questo PC: lo chiedo al servizio di Windows");
+            svc.Kick();
+            _ = Task.Run(async () =>
+            {
+                await Task.Delay(10000);
+                Dispatcher.UIThread.Post(() => { if (ServiceBannerOpen()) { _kickPending = true; svc.AskState(); } });
+            });
+        }
+
+        /// <summary>(miglioria di Claude) È aperto il riquadro «comandato da» di una sessione del servizio.</summary>
+        private bool ServiceBannerOpen() => _svc != null && _incomingBanner.IsVisible && (_controlledHost == null || _controlledHost.IsClosed);
+
+        /// <summary>(miglioria di Claude) Risposta del servizio: c'è (true) o non c'è una sessione in arrivo.</summary>
+        private void OnServiceState(bool active)
+        {
+            bool kicked = _kickPending;
+            _kickPending = false;
+            if (!ServiceBannerOpen()) return;
+            if (!active)
+            {
+                SessionLog.Write("SERVIZIO nessun collegamento in arrivo in corso: tolgo il riquadro «comandato da» rimasto aperto");
+                _svcHosts = 0;
+                _incomingBanner.IsVisible = false;
+                _controlled?.Close();
+                _controlled = null;
+                RebuildHistory();
+            }
+            else if (kicked)
+            {
+                SessionLog.Write("SERVIZIO il collegamento in arrivo è ancora aperto 10 s dopo «Disconnetti»: richiedo la chiusura");
+                _svc?.Kick();
+            }
+        }
 
         private void ShowControlledCorner(bool full)
         {
@@ -1270,7 +1329,7 @@ namespace IpDeskCtrl.UI
             else if (_svc != null)
                 _controlled = Shell.Current.ShowCorner(Dialogs.Controlled(_controlledWho, _incomingInput.IsChecked == true,
                     on => { _incomingInput.IsChecked = on; },
-                    () => _svc?.Kick(),
+                    KickService,
                     () => _incomingBanner.IsVisible ? L.T("da ") + HostSession.Duration(DateTime.UtcNow - _svcHostStart) : null,
                     full));
         }

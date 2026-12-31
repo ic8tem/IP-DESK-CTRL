@@ -863,5 +863,6 @@
  "Il PC remoto si spegne o si riavvia": "الكمبيوتر البعيد يتوقف عن العمل أو يعيد التشغيل",
  "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "يتم إيقاف تشغيل Windows أو إعادة تشغيله على الكمبيوتر البعيد: سأعيد الاتصال فور عودته",
  "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "الكمبيوتر البعيد لا يستجيب: آخر إشارة له على الوسطاء كانت منذ {0} (عادةً يرسل إشارة كل 3 دقائق). من المحتمل أنه مطفأ أو متجمد أو بلا إنترنت.",
- "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "جلسة Windows على الكمبيوتر البعيد مفصولة عن الشاشة (سطح المكتب البعيد لـ Windows، RDP): مع تثبيت خدمة IP-DESK-CTRL على ذلك الكمبيوتر يمكن استعادتها من هنا، وإلا يجب تسجيل الدخول مجددًا أمام الكمبيوتر."
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "جلسة Windows على الكمبيوتر البعيد مفصولة عن الشاشة (سطح المكتب البعيد لـ Windows، RDP): مع تثبيت خدمة IP-DESK-CTRL على ذلك الكمبيوتر يمكن استعادتها من هنا، وإلا يجب تسجيل الدخول مجددًا أمام الكمبيوتر.",
+ "l'altro PC non risponde più da {0} s": "لم يعد الحاسوب الآخر يستجيب منذ {0} ث"
 }

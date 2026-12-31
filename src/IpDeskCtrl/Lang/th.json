@@ -863,5 +863,6 @@
  "Il PC remoto si spegne o si riavvia": "พีซีระยะไกลกำลังปิดหรือรีสตาร์ท",
  "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "Windows บนพีซีระยะไกลกำลังปิดหรือรีสตาร์ท: ฉันจะเชื่อมต่อใหม่ทันทีที่กลับมา",
  "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "พีซีระยะไกลไม่ตอบสนอง: สัญญาณล่าสุดบนโบรกเกอร์เมื่อ {0} ที่แล้ว (ปกติจะส่งสัญญาณทุก 3 นาที) น่าจะปิดอยู่ ค้าง หรือไม่มีอินเทอร์เน็ต",
- "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "เซสชัน Windows ของพีซีระยะไกลถูกตัดการเชื่อมต่อจากหน้าจอ (Windows Remote Desktop, RDP): ถ้าติดตั้งบริการ IP-DESK-CTRL บนพีซีเครื่องนั้นไว้ ก็ดึงกลับมาได้จากที่นี่ ไม่เช่นนั้นต้องลงชื่อเข้าใช้ใหม่ที่หน้าพีซี"
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "เซสชัน Windows ของพีซีระยะไกลถูกตัดการเชื่อมต่อจากหน้าจอ (Windows Remote Desktop, RDP): ถ้าติดตั้งบริการ IP-DESK-CTRL บนพีซีเครื่องนั้นไว้ ก็ดึงกลับมาได้จากที่นี่ ไม่เช่นนั้นต้องลงชื่อเข้าใช้ใหม่ที่หน้าพีซี",
+ "l'altro PC non risponde più da {0} s": "พีซีอีกเครื่องไม่ตอบสนองมา {0} วินาทีแล้ว"
 }

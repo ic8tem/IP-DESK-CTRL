@@ -863,5 +863,6 @@
  "Il PC remoto si spegne o si riavvia": "Удалённый ПК выключается или перезагружается",
  "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "Windows на удалённом ПК выключается или перезагружается: я переподключусь, как только он вернётся",
  "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "Удалённый ПК не отвечает: его последний сигнал на брокерах был {0} назад (обычно он отмечается каждые 3 минуты). Вероятно, он выключен, завис или без интернета.",
- "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "Сеанс Windows на удалённом ПК отключён от экрана (удалённый рабочий стол Windows, RDP): со службой IP-DESK-CTRL, установленной на том ПК, его можно вернуть отсюда, иначе нужно снова войти в систему перед ПК."
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "Сеанс Windows на удалённом ПК отключён от экрана (удалённый рабочий стол Windows, RDP): со службой IP-DESK-CTRL, установленной на том ПК, его можно вернуть отсюда, иначе нужно снова войти в систему перед ПК.",
+ "l'altro PC non risponde più da {0} s": "другой ПК не отвечает уже {0} с"
 }

@@ -879,11 +879,29 @@ namespace IpDeskCtrl.Screen
         private readonly object _lock = new();
         public bool Alive { get; private set; } = true;
 
+        // (miglioria di Claude) 31/12/2026: se il processo di supporto resta appeso dentro una richiesta (cattura,
+        // appunti, risoluzione…), chi aspettava il lucchetto restava fermo per sempre: i comandi di mouse e tastiera
+        // bloccavano la ricezione della sessione (anche l'«arrivederci» di chi comanda) e la chiusura si fermava qui,
+        // così «Disconnetti» non chiudeva niente e il riquadro «comandato da» restava (video di IK0NHT, 31/12/2026).
+        // Ora nessuno aspetta all'infinito: mouse e tastiera si saltano, la richiesta dopo 20 s dichiara il processo
+        // perso (riparte da solo con Revive) e la chiusura non aspetta il saluto.
+        private const int SendWaitMs = 2000, AskWaitMs = 20000, ByeWaitMs = 2000;
+        private volatile bool _stuck;
+        private int _stuckNoted;
+        private readonly int _pid;
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool GetNamedPipeServerProcessId(SafeHandle pipe, out uint processId);
+
         public HelperClient(NamedPipeClientStream pipe)
         {
             _pipe = pipe;
             _r = new BinaryReader(pipe);
             _w = new BinaryWriter(pipe);
+            // (miglioria di Claude) il numero del processo di supporto, per chiuderlo se resta appeso (si legge
+            // adesso, a pipe ferma: più tardi una lettura appesa bloccherebbe anche questa richiesta)
+            if (OperatingSystem.IsWindows())
+                try { if (GetNamedPipeServerProcessId(pipe.SafePipeHandle, out uint pid)) _pid = (int)pid; } catch { }
         }
 
         private static byte[] Payload(Action<BinaryWriter> f)
@@ -893,15 +911,28 @@ namespace IpDeskCtrl.Screen
             return ms.ToArray();
         }
 
+        private void WriteFrame(byte cmd, byte[] p) { _w.Write(cmd); _w.Write(p.Length); _w.Write(p); _w.Flush(); }
+
+        private void NoteStuck(string what)
+        {
+            if (Interlocked.Exchange(ref _stuckNoted, 1) == 0)
+                SessionLog.Write($"AIUTO il processo di sistema non risponde ({what}): non aspetto oltre");
+        }
+
         public void Send(byte cmd, Action<BinaryWriter>? f = null)
         {
             if (!Alive) return;
             byte[] p = f == null ? Array.Empty<byte>() : Payload(f);
-            lock (_lock)
+            // già visto appeso: i movimenti non aspettano (ognuno fermerebbe la ricezione), tasti e pulsanti poco
+            int wait = !_stuck ? SendWaitMs : cmd == WinHelper.CmdMove || cmd == WinHelper.CmdWheel ? 0 : 300;
+            if (!Monitor.TryEnter(_lock, wait)) { _stuck = true; NoteStuck("comando " + cmd + " saltato"); return; }
+            try
             {
-                try { _w.Write(cmd); _w.Write(p.Length); _w.Write(p); _w.Flush(); }
+                _stuck = false;
+                try { WriteFrame(cmd, p); }
                 catch { Alive = false; }
             }
+            finally { Monitor.Exit(_lock); }
         }
 
         /// <summary>Richiesta con risposta: (esito, dati). Esito 255 = processo di supporto perso.</summary>
@@ -909,24 +940,44 @@ namespace IpDeskCtrl.Screen
         {
             if (!Alive) return (255, Array.Empty<byte>());
             byte[] p = f == null ? Array.Empty<byte>() : Payload(f);
-            lock (_lock)
+            // un'altra richiesta è ferma da troppo: il processo di supporto è appeso, lo si dà per perso (riparte con Revive)
+            if (!Monitor.TryEnter(_lock, AskWaitMs)) { NoteStuck("richiesta " + cmd + " in attesa da 20 s"); Alive = false; return (255, Array.Empty<byte>()); }
+            try
             {
-                try
-                {
-                    _w.Write(cmd); _w.Write(p.Length); _w.Write(p); _w.Flush();
-                    byte st = _r.ReadByte();
-                    int len = _r.ReadInt32();
-                    return (st, len > 0 ? _r.ReadBytes(len) : Array.Empty<byte>());
-                }
-                catch { Alive = false; return (255, Array.Empty<byte>()); }
+                WriteFrame(cmd, p);
+                byte st = _r.ReadByte();
+                int len = _r.ReadInt32();
+                return (st, len > 0 ? _r.ReadBytes(len) : Array.Empty<byte>());
             }
+            catch { Alive = false; return (255, Array.Empty<byte>()); }
+            finally { Monitor.Exit(_lock); }
         }
 
         public void Dispose()
         {
-            Send(WinHelper.CmdBye);
+            // il saluto solo se il lucchetto si libera presto: con una richiesta appesa non si aspetta
+            bool got = Monitor.TryEnter(_lock, ByeWaitMs);
+            try
+            {
+                if (got && Alive) { try { WriteFrame(WinHelper.CmdBye, Array.Empty<byte>()); } catch { } }
+            }
+            finally { if (got) Monitor.Exit(_lock); }
             Alive = false;
+            if (!got) KillStuck();
             try { _pipe.Dispose(); } catch { }
+        }
+
+        /// <summary>(miglioria di Claude) Processo di supporto appeso: lo si chiude, così la richiesta ferma finisce.</summary>
+        private void KillStuck()
+        {
+            if (_pid <= 0 || _pid == Environment.ProcessId || !OperatingSystem.IsWindows()) return;
+            try
+            {
+                using var proc = Process.GetProcessById(_pid);
+                proc.Kill();
+                SessionLog.Write($"AIUTO processo di sistema appeso (pid {_pid}) chiuso: ne parte uno nuovo quando serve");
+            }
+            catch (Exception ex) { SessionLog.Write($"AIUTO processo di sistema appeso (pid {_pid}) non chiuso: " + ex.Message); }
         }
     }
 

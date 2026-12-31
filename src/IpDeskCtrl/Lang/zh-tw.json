@@ -863,5 +863,6 @@
  "Il PC remoto si spegne o si riavvia": "遠端電腦正在關機或重新啟動",
  "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "遠端電腦上的 Windows 正在關機或重新啟動：一旦回來我會重新連線",
  "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "遠端電腦沒有回應：它在代理伺服器上的最後訊號是 {0} 前（通常每 3 分鐘回報一次）。可能已關機、當機或沒有網路。",
- "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "遠端電腦的 Windows 工作階段已與螢幕中斷連線（Windows 遠端桌面，RDP）：若那台電腦已安裝 IP-DESK-CTRL 服務，可從這裡取回；否則必須在電腦前重新登入。"
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "遠端電腦的 Windows 工作階段已與螢幕中斷連線（Windows 遠端桌面，RDP）：若那台電腦已安裝 IP-DESK-CTRL 服務，可從這裡取回；否則必須在電腦前重新登入。",
+ "l'altro PC non risponde più da {0} s": "另一台電腦已 {0} 秒沒有回應"
 }

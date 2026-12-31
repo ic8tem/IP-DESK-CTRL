@@ -863,5 +863,6 @@
  "Il PC remoto si spegne o si riavvia": "המחשב המרוחק נכבה או מופעל מחדש",
  "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "Windows נכבה או מופעל מחדש במחשב המרוחק: אתחבר מחדש ברגע שיחזור",
  "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "המחשב המרוחק לא מגיב: האות האחרון שלו במתווכים היה לפני {0} (בדרך כלל הוא מדווח כל 3 דקות). כנראה שהוא כבוי, תקוע או ללא אינטרנט.",
- "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "סשן ה-Windows של המחשב המרוחק מנותק מהמסך (שולחן עבודה מרוחק של Windows, RDP): עם שירות IP-DESK-CTRL מותקן במחשב הזה אפשר להחזיר אותו מכאן, אחרת צריך להתחבר שוב מול המחשב."
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "סשן ה-Windows של המחשב המרוחק מנותק מהמסך (שולחן עבודה מרוחק של Windows, RDP): עם שירות IP-DESK-CTRL מותקן במחשב הזה אפשר להחזיר אותו מכאן, אחרת צריך להתחבר שוב מול המחשב.",
+ "l'altro PC non risponde più da {0} s": "המחשב השני לא מגיב כבר {0} שניות"
 }

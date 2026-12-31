@@ -153,12 +153,61 @@ namespace IpDeskCtrl.Core
             CloseReason = reason;
             Cts.Cancel();
             AbortTransfers();
-            try { OnClosing(); } catch (Exception ex) { ErrorLog.Write(ex.ToString()); }
-            var u = Interlocked.Exchange(ref _udp, null);
-            if (u != null && u != Link.UdpTransport) u.Dispose();    // quello del collegamento «solo UDP» lo chiude Link
-            Link.Dispose();
-            SessionLog.Write($"SESSIONE fine con {Identity.Format(PeerNumber)}: {reason}");
-            Closed?.Invoke(reason);
+            // (miglioria di Claude) 31/12/2026: la pulizia (schermo, video, input, processo di supporto…) poteva restare
+            // appesa e allora la sessione non finiva mai: niente riga «SESSIONE fine», il riquadro «comandato da» restava
+            // e «Disconnetti» non chiudeva più niente (video di IK0NHT). Dopo 8 s la sessione si chiude lo stesso;
+            // la pulizia, se si sblocca, finisce per conto suo.
+            int finished = 0;
+            void Finish()
+            {
+                if (Interlocked.Exchange(ref finished, 1) == 1) return;
+                var u = Interlocked.Exchange(ref _udp, null);
+                if (u != null && u != Link.UdpTransport) { try { u.Dispose(); } catch { } }    // quello del collegamento «solo UDP» lo chiude Link
+                try { Link.Dispose(); } catch { }
+                SessionLog.Write($"SESSIONE fine con {Identity.Format(PeerNumber)}: {reason}");
+                Closed?.Invoke(reason);
+            }
+            using (new System.Threading.Timer(_ =>
+            {
+                if (Volatile.Read(ref finished) == 1) return;
+                SessionLog.Write($"SESSIONE chiusura con {Identity.Format(PeerNumber)}: la pulizia non è finita in {CloseWaitSeconds} s, chiudo lo stesso");
+                Finish();
+            }, null, CloseWaitSeconds * 1000, Timeout.Infinite))
+            {
+                try { OnClosing(); } catch (Exception ex) { ErrorLog.Write(ex.ToString()); }
+            }
+            Finish();
+        }
+
+        /// <summary>(miglioria di Claude) Quanto si aspetta la pulizia prima di dare la sessione per chiusa.</summary>
+        private const int CloseWaitSeconds = 8;
+
+        /// <summary>(miglioria di Claude) Dopo quanto silenzio dell'altro PC la sessione si considera caduta.</summary>
+        public static readonly TimeSpan SilenceLimit = TimeSpan.FromSeconds(90);
+        private int _silenceWatch;
+
+        /// <summary>
+        /// (miglioria di Claude) 31/12/2026: i due PC si mandano un ping ogni 2 s. Se dall'altro non arriva più niente
+        /// per 90 s la sessione è morta anche quando il canale non dà errori (relè MQTT, solo UDP, PC sparito senza
+        /// chiudere, ricezione ferma): si chiude come caduta. Prima restava aperta per sempre: sul PC comandato il
+        /// riquadro «comandato da» non spariva e il visore non si ricollegava. Si avvia a sessione accettata.
+        /// </summary>
+        protected void StartSilenceWatch()
+        {
+            if (Interlocked.Exchange(ref _silenceWatch, 1) == 1) return;
+            _ = Task.Run(async () =>
+            {
+                while (!Cts.IsCancellationRequested && !IsClosed)
+                {
+                    try { await Task.Delay(5000, Cts.Token); } catch { break; }
+                    var quiet = DateTime.UtcNow - LastReceivedAt;
+                    if (quiet < SilenceLimit || IsClosed) continue;
+                    SessionLog.Write($"SESSIONE {Identity.Format(PeerNumber)} non manda più niente da {(int)quiet.TotalSeconds} s: la chiudo come caduta");
+                    Dropped = true;
+                    Close(L.F("l'altro PC non risponde più da {0} s", (int)SilenceLimit.TotalSeconds));
+                    break;
+                }
+            });
         }
 
         /// <summary>Le capacità dichiarate dall'altro PC (vuoto finché non si sanno).</summary>

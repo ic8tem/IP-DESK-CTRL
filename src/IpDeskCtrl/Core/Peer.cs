@@ -556,9 +556,16 @@ namespace IpDeskCtrl.Core
         /// <summary>Chiude tutti i collegamenti in arrivo (chi comanda e chi guarda).</summary>
         public void CloseIncoming(string why)
         {
-            List<HostSession> all;
-            lock (_hostLock) { all = _observers.ToList(); if (_host != null) all.Add(_host); }
-            foreach (var h in all) h.Close(why);
+            List<HostSession> others;
+            HostSession? main;
+            lock (_hostLock) { others = _observers.ToList(); main = _host; }
+            // (miglioria di Claude) 31/12/2026: le sessioni si chiudono insieme e si aspetta al massimo 3 s: prima una
+            // chiusura appesa fermava le altre e anche chi aveva premuto «Disconnetti» (la finestra o il servizio).
+            // Prima gli altri, poi il principale, così il comando non passa a uno che sta già chiudendo.
+            var tasks = others.Select(h => Task.Run(() => h.Close(why))).ToList();
+            SpinWait.SpinUntil(() => others.All(h => h.IsClosed), 500);
+            if (main is HostSession m) tasks.Add(Task.Run(() => m.Close(why)));
+            if (tasks.Count > 0) try { Task.WaitAll(tasks.ToArray(), 3000); } catch { }
         }
 
         private void StartHost(SecureLink link)

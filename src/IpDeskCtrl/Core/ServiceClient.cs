@@ -133,6 +133,13 @@ namespace IpDeskCtrl.Core
         public void SendSettings(bool accept, bool input, bool audio, bool resize = true, bool adminRun = false) =>
             Write($"SET {(accept ? 1 : 0)} {(input ? 1 : 0)} {(audio ? 1 : 0)} {(resize ? 1 : 0)} {(adminRun ? 1 : 0)}");
         public void Kick() => Write("KICK");
+
+        /// <summary>
+        /// (miglioria di Claude) 31/12/2026: chiede al servizio se c'è davvero una sessione in arrivo; la risposta arriva
+        /// con <see cref="StateReplied"/> (true = sì). I servizi prima della 0.7.6 non rispondono.
+        /// </summary>
+        public void AskState() => Write("STATE");
+        public event Action<bool>? StateReplied;
         public void SetInput(bool on) => Write("INPUT " + (on ? 1 : 0));
         public void Send(string line) => Write(line);
 
@@ -193,6 +200,9 @@ namespace IpDeskCtrl.Core
                         }
                         case "END" when p.Length >= 2:
                             HostEnded?.Invoke(p[1], p.Length == 3 ? p[2] : "");
+                            break;
+                        case "STATE" when p.Length >= 2:
+                            StateReplied?.Invoke(p[1] == "1");
                             break;
                     }
                 }

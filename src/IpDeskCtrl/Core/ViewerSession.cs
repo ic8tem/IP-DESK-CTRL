@@ -147,6 +147,7 @@ namespace IpDeskCtrl.Core
                     StateText = r.Str();
                     if (State == AcceptState.Accepted)
                     {
+                        StartSilenceWatch();     // (miglioria di Claude) PC remoto sparito senza chiudere: caduta dopo 90 s, poi ricollegamento
                         InputAllowed = StateText.Length == 0;
                         var h = P.S.Touch(PeerNumber, true, Convert.ToHexString(Link.PeerKey), PeerOs);
                         h.Version = PeerVersion;

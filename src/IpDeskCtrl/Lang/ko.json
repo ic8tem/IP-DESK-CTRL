@@ -863,5 +863,6 @@
  "Il PC remoto si spegne o si riavvia": "원격 PC가 종료되거나 다시 시작되는 중입니다",
  "Windows si spegne o si riavvia sul PC remoto: mi ricollego appena torna": "원격 PC에서 Windows가 종료되거나 다시 시작되는 중입니다: 돌아오는 즉시 다시 연결합니다",
  "Il PC remoto non risponde: il suo ultimo segnale sui broker è di {0} fa (di solito si fa sentire ogni 3 minuti). Probabilmente è spento, bloccato o senza internet.": "원격 PC가 응답하지 않습니다: 브로커에서의 마지막 신호는 {0} 전입니다(보통 3분마다 신호를 보냅니다). 꺼져 있거나 멈췄거나 인터넷에 연결되지 않았을 가능성이 큽니다.",
- "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "원격 PC의 Windows 세션이 화면에서 분리되었습니다(Windows 원격 데스크톱, RDP): 그 PC에 IP-DESK-CTRL 서비스가 설치되어 있으면 여기에서 되찾을 수 있고, 그렇지 않으면 PC 앞에서 다시 로그인해야 합니다."
+ "La sessione di Windows del PC remoto è scollegata dallo schermo (Desktop remoto di Windows, RDP): con il servizio di IP-DESK-CTRL installato su quel PC la si riprende da qui, altrimenti bisogna accedere di nuovo davanti al PC.": "원격 PC의 Windows 세션이 화면에서 분리되었습니다(Windows 원격 데스크톱, RDP): 그 PC에 IP-DESK-CTRL 서비스가 설치되어 있으면 여기에서 되찾을 수 있고, 그렇지 않으면 PC 앞에서 다시 로그인해야 합니다.",
+ "l'altro PC non risponde più da {0} s": "상대 PC가 {0}초 동안 응답하지 않습니다"
 }

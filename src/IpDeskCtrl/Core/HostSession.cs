@@ -237,6 +237,7 @@ namespace IpDeskCtrl.Core
                 var capture = new Thread(CaptureLoop) { IsBackground = true, Name = L.T("cattura schermo"), Priority = ThreadPriority.AboveNormal };
                 capture.Start();
                 _ = Task.Run(PingLoopAsync);
+                StartSilenceWatch();                 // (miglioria di Claude) visore sparito senza chiudere: sessione chiusa dopo 90 s
                 _ = Ffmpeg.EncodersAsync();          // prova dei codificatori video in sottofondo (una volta sola)
                 _ = Task.Run(MaintenanceLoopAsync);
                 _ = Task.Run(() => SendAccess(true));

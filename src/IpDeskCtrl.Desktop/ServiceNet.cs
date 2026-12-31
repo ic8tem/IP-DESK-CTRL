@@ -322,8 +322,22 @@ namespace IpDeskCtrl.Desktop
                             break;
                         }
                         case "KICK":
-                            _peer?.CloseIncoming("chiuso dall'utente dell'altro PC");
+                        {
+                            // (miglioria di Claude) 31/12/2026: la chiusura in sottofondo. Fatta qui, una sessione appesa
+                            // fermava anche questa pipe: i «Disconnetti» dopo non arrivavano più (video di IK0NHT).
+                            var pk = _peer;
+                            SessionLog.Write("SERVIZIO «Disconnetti» premuto nel programma dell'utente: chiudo i collegamenti in arrivo");
+                            if (pk != null) _ = Task.Run(() => pk.CloseIncoming("chiuso dall'utente dell'altro PC"));
                             break;
+                        }
+                        case "STATE":
+                        {
+                            // (miglioria di Claude) il programma chiede se c'è davvero una sessione in arrivo: se la fine
+                            // non gli è arrivata, il riquadro «comandato da» resterebbe aperto per sempre
+                            var cur = _peer?.CurrentHost;
+                            a.Write(cur != null && cur.IsActive ? $"STATE 1 {cur.PeerNumber}" : "STATE 0 -");
+                            break;
+                        }
                         case "INPUT" when p.Length >= 2:
                             _peer?.SetIncomingInput(p[1] == "1");
                             break;
