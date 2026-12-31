@@ -1,0 +1,19 @@
+PackageIdentifier: ic8tem.IP-DESK-CTRL
+PackageVersion: 0.7.6
+InstallerType: inno
+Scope: machine
+InstallModes: [interactive, silent, silentWithProgress]
+UpgradeBehavior: install
+ProductCode: '{3E8B1C55-9A2D-4C71-B0F4-6D2E5A7C9B13}_is1'
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.6/IP-DESK-CTRL-0.7.6-win-x64-setup.exe
+  InstallerSha256: F03EAA88849B07C78C4C1CAEAC1BADF15FB95CE1524C85C625C025E9EB53360B
+- Architecture: x86
+  InstallerUrl: https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.6/IP-DESK-CTRL-0.7.6-win-x86-setup.exe
+  InstallerSha256: 0765916AC8DBFC22FCB94B70AA4567A842283ED36A9C7136A800C84469FF356F
+- Architecture: arm64
+  InstallerUrl: https://github.com/ic8tem/IP-DESK-CTRL/releases/download/v0.7.6/IP-DESK-CTRL-0.7.6-win-arm64-setup.exe
+  InstallerSha256: 320388F032EA891913DE54603DFC4930C52C4E1822074783F5D793374E1750C0
+ManifestType: installer
+ManifestVersion: 1.6.0
